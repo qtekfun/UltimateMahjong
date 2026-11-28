@@ -11,11 +11,14 @@
 | T1.1 Rules study | Done | [#7](https://github.com/qtekfun/UltimateMahjong/pull/7) |
 | T1.2 Layout format study | Done | [#8](https://github.com/qtekfun/UltimateMahjong/pull/8) |
 | T1.3 Generator study | Done | [#9](https://github.com/qtekfun/UltimateMahjong/pull/9) |
+| T1.4 KMahjongg parser | Done | [#11](https://github.com/qtekfun/UltimateMahjong/pull/11) |
 
 ## Releases
 
 - 0.1.0: tagged `v0.1.0`. The Release workflow stopped at "Signing secrets missing", as expected. Once the secrets
   exist, re-run it with `gh run rerun 46152460636`.
+- 0.1.0 re-run with secrets: signing failed with "keystore password was incorrect". Waiting for the owner to fix the
+  secret.
 - The first CI run on `main` for 0.1.0 failed downloading the Kotlin Gradle plugin; re-running that job passed.
 
 ## Decisions
