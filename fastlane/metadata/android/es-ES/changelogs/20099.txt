@@ -1,0 +1,1 @@
+72 layouts clásicos incluidos y lector de ficheros de layout. Aún no se puede jugar.
