@@ -9,7 +9,7 @@
 | T0.3 CI workflows | Done | [#3](https://github.com/qtekfun/UltimateMahjong/pull/3) |
 | T0.4 Release pipeline | Done | [#5](https://github.com/qtekfun/UltimateMahjong/pull/5) |
 | T1.1 Rules study | Done | [#7](https://github.com/qtekfun/UltimateMahjong/pull/7) |
-| T1.2 Layout format study | Done | — |
+| T1.2 Layout format study | Done | [#8](https://github.com/qtekfun/UltimateMahjong/pull/8) |
 
 ## Releases
 
