@@ -13,11 +13,13 @@
 | T1.3 Generator study | Done | [#9](https://github.com/qtekfun/UltimateMahjong/pull/9) |
 | T1.4 KMahjongg parser | Done | [#11](https://github.com/qtekfun/UltimateMahjong/pull/11) |
 | T1.5 Layout import | Done | [#12](https://github.com/qtekfun/UltimateMahjong/pull/12) |
+| T2.1 RNG | Done | [#14](https://github.com/qtekfun/UltimateMahjong/pull/14) |
 
 ## Releases
 
 - 0.1.0: tagged `v0.1.0`. The Release workflow stopped at "Signing secrets missing", as expected. Once the secrets
   exist, re-run it with `gh run rerun 46152460636`.
+- 0.2.0: tagged `v0.2.0`; run `46156610641` failed with the same "keystore password was incorrect".
 - 0.1.0 re-run with secrets: signing failed with "keystore password was incorrect". Waiting for the owner to fix the
   secret.
 - The first CI run on `main` for 0.1.0 failed downloading the Kotlin Gradle plugin; re-running that job passed.
@@ -41,6 +43,10 @@
 - Owner, 2026-11-28 (Q4): boards with `N mod 4 = 2` take a single pair from one face group.
 - T1.5: `default.layout` is imported as `turtle` (Turtle / Tortuga), the name design §7.5 and §10.1 use.
 - T1.5: layout validation (T2.3) and the deal-order feasibility check (T3.1) are still `TODO` in the importer.
+- T2.1: PCG32 (not Xoshiro256**), default sequence 54; a fork takes seed and sequence from
+  `SplitMix64(state xor fnv1a64(label))`.
+- T2.1: generation code must use `StrictMath` for `exp` and `log`, because `kotlin.math` results may differ between
+  devices.
 
 ## Open questions
 
