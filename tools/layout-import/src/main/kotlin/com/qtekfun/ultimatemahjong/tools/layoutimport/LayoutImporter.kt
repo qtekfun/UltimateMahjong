@@ -8,6 +8,8 @@ import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
 import com.qtekfun.ultimatemahjong.engine.format.LayoutDocument
 import com.qtekfun.ultimatemahjong.engine.format.LayoutJson
 import com.qtekfun.ultimatemahjong.engine.format.toTriples
+import com.qtekfun.ultimatemahjong.engine.layout.LayoutValidation
+import com.qtekfun.ultimatemahjong.engine.model.Layout
 import java.io.File
 
 private const val LICENSE = "GPL-2.0-or-later"
@@ -51,17 +53,22 @@ fun importLayouts(directory: File): ImportReport {
     for (file in files.sortedBy { it.name }) {
         val stem = file.nameWithoutExtension
         val desktop = File(directory, "$stem.desktop")
-        // TODO(T2.3): run layout validation. TODO(T3.1): require RemovalOrderBuilder to succeed.
+        // TODO(T3.1): require RemovalOrderBuilder to succeed.
         val result = KmahjonggLayoutParser.parse(correct(stem, file.readText()))
         when {
             !desktop.isFile -> skipped[file.name] = "no .desktop file"
 
             result !is KmahjonggParseResult.Success -> skipped[file.name] = result.toString()
 
-            result.positions.isEmpty() || result.positions.size % 2 != 0 ->
-                skipped[file.name] = "odd or empty tile count: ${result.positions.size}"
-
-            else -> imported += toImported(file.name, stem, DesktopEntry.parse(desktop.readText()), result)
+            else -> {
+                // Imported layouts may have floating tiles, so support is not required (design §5.5).
+                val problem = LayoutValidation.check(Layout(result.positions), requireSupport = false)
+                if (problem != null) {
+                    skipped[file.name] = problem.toString()
+                } else {
+                    imported += toImported(file.name, stem, DesktopEntry.parse(desktop.readText()), result)
+                }
+            }
         }
     }
     val ids = imported.map { it.document.id }

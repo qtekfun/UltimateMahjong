@@ -15,6 +15,7 @@
 | T1.5 Layout import | Done | [#12](https://github.com/qtekfun/UltimateMahjong/pull/12) |
 | T2.1 RNG | Done | [#14](https://github.com/qtekfun/UltimateMahjong/pull/14) |
 | T2.2 Model | Done | [#15](https://github.com/qtekfun/UltimateMahjong/pull/15) |
+| T2.3 Topology and rules | Done | [#16](https://github.com/qtekfun/UltimateMahjong/pull/16) |
 
 ## Releases
 
@@ -43,7 +44,7 @@
 - Owner, 2026-11-28 (Q3): strict parser; the import tool corrects the typos in `castle` and `crab`.
 - Owner, 2026-11-28 (Q4): boards with `N mod 4 = 2` take a single pair from one face group.
 - T1.5: `default.layout` is imported as `turtle` (Turtle / Tortuga), the name design §7.5 and §10.1 use.
-- T1.5: layout validation (T2.3) and the deal-order feasibility check (T3.1) are still `TODO` in the importer.
+- T1.5: the deal-order feasibility check (T3.1) is still a `TODO` in the importer.
 - T2.1: PCG32 (not Xoshiro256**), default sequence 54; a fork takes seed and sequence from
   `SplitMix64(state xor fnv1a64(label))`.
 - T2.1: generation code must use `StrictMath` for `exp` and `log`, because `kotlin.math` results may differ between
