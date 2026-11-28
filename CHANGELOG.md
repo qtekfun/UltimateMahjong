@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Original tile artwork for the 42 faces (Classic theme) with a bundled font subset; a tile gallery in debug builds.
+
 ### Changed
 
 - Generator version 3: up to 96 candidates (was 48), reached sooner, which makes mid and late levels a little harder.
