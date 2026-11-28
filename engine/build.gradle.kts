@@ -22,6 +22,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // The tests read the bundled classic layouts.
+    inputs.dir(rootProject.file("app/src/main/assets/layouts/classic"))
 }
 
 kover {
