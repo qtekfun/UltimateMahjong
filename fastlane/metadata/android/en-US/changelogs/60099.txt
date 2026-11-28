@@ -1,0 +1,1 @@
+First playable version: tile art, board with zoom, hints, undo and automatic saving.
