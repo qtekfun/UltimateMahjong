@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Generator version 3: up to 96 candidates (was 48), reached sooner, which makes mid and late levels a little harder.
+  Levels differ from those of 0.5.0.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added

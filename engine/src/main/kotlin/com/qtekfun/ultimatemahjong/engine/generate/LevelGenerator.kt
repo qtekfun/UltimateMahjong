@@ -21,7 +21,7 @@ import kotlin.math.abs
  * Identifies the generator's output. Any change that alters the level produced for some seed and difficulty must raise
  * it and update the golden tests in the same change.
  */
-const val GENERATOR_VERSION = 2
+const val GENERATOR_VERSION = 3
 
 private const val LAYOUT_RETRIES = 20
 

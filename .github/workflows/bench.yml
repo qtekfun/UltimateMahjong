@@ -16,7 +16,7 @@ on:
         required: true
       samples:
         description: Levels per difficulty
-        default: "12"
+        default: "48"
         required: true
 
 permissions:
