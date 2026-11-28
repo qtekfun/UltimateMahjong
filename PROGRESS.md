@@ -15,7 +15,7 @@
 | T1.5 Layout import | Done | [#12](https://github.com/qtekfun/UltimateMahjong/pull/12) |
 | T2.1 RNG | Done | [#14](https://github.com/qtekfun/UltimateMahjong/pull/14) |
 | T2.2 Model | Done | [#15](https://github.com/qtekfun/UltimateMahjong/pull/15) |
-| T2.3 Topology and rules | Done | — |
+| T2.3 Topology and rules | Done | [#16](https://github.com/qtekfun/UltimateMahjong/pull/16) |
 
 ## Releases
 
