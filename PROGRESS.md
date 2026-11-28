@@ -27,7 +27,7 @@
 | T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
 | T4.4 Bench and calibration | Done; reviewed by the owner | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
 | T5.1 Tile faces | Done | [#32](https://github.com/qtekfun/UltimateMahjong/pull/32) |
-| T5.2 Board renderer | Done | — |
+| T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
 
 ## Releases
 
