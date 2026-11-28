@@ -29,6 +29,7 @@
 | T5.1 Tile faces | Done | [#32](https://github.com/qtekfun/UltimateMahjong/pull/32) |
 | T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
 | T5.3 Game screen | Done | [#34](https://github.com/qtekfun/UltimateMahjong/pull/34) |
+| T5.4 Auto-save and resume | Done | — |
 
 ## Releases
 
@@ -97,6 +98,9 @@
 - T5.3: provisional start screen (difficulty and random or turtle layout) until Phase 6. Undo is unlimited until the
   Settings screen (T9.1). Restart asks for confirmation; solving shows a plain notice until the end screen (T6.4).
 - T5.3: debug builds log `hint: <nodes> nodes in <ms> ms` with tag `Game`, for the device test.
+- T5.4: Room 2.8 with the schema in `app/schemas/`. If the player was on the game screen the app reopens it; after
+  Exit the start screen offers Continue. A solved game is deleted. The selected tile and a shown hint are not saved.
+- T5.4: `activeMs` is stored as 0 until T6.5.
 
 ## Open questions
 

@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   removal effects.
 - Playable game screen with hint, undo, redo, restart and the "No pairs left" dialog, in English and Spanish, with a
   provisional start screen.
+- The game is saved after every move and comes back as it was, also after the system closes the app.
 
 ### Changed
 

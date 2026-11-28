@@ -5,6 +5,7 @@
 -->
 <resources>
     <string name="app_name" translatable="false">UltimateMahjong</string>
+    <string name="start_continue">Continue game</string>
     <string name="start_difficulty">Difficulty</string>
     <string name="start_layout">Layout</string>
     <string name="start_layout_procedural">Random shape</string>
