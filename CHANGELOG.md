@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Engine: removal-order builder, which makes every generated deal solvable.
 - Engine: face group choice and face assignment, controlled by similarity and token spread.
+- Engine: difficulty parameters and a procedural generator of symmetric, supported layouts.
 
 ## [0.3.0] - 2026-11-28
 
