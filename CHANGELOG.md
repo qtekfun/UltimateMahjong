@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Engine: playout evaluator and hardness score.
 - Engine: exact solver with hints; imported levels that cannot be solved are rejected.
+- Difficulty bench (`tools/bench`), a workflow to run it on demand and a short run on every pull request.
 
 ### Changed
 

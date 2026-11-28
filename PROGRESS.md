@@ -25,6 +25,7 @@
 | T4.1 Playouts and hardness | Done | [#25](https://github.com/qtekfun/UltimateMahjong/pull/25) |
 | T4.2 Exact solver | Done | [#26](https://github.com/qtekfun/UltimateMahjong/pull/26) |
 | T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
+| T4.4 Bench and calibration | Done; waiting for the owner's review | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
 
 ## Releases
 
@@ -48,7 +49,7 @@
 - T0.1: the missing-secrets message in `ci-release.md` points to `RELEASING.md`.
 - T0.2: data extraction rules exclude cloud backup and device transfer. No lint baseline was needed.
 - T0.2: lint does not yet analyse `:engine` (it would need the `com.android.lint` plugin).
-- T0.3: `golden` and `bench-smoke` are stubs until T3.4 and T4.4 (`golden` is real since T3.4).
+- T0.3: `golden` and `bench-smoke` were stubs until T3.4 and T4.4; both are real now.
 - T0.3: the Dependabot refresh runs the full task list as well as `help`, because aapt2, ktlint and detekt resolve only at execution time.
 - T0.3: a commit pushed by the Dependabot refresh does not retrigger CI; close and reopen that PR to run the checks.
 - T0.4: the release runbook lives in `docs/RELEASING.md` (design §1).
@@ -78,8 +79,12 @@
   budget up to 2^18 entries (2 MB).
 - T4.3: `GENERATOR_VERSION` 2, goldens regenerated. Screening and full measurement use separate forks (`screen`,
   `measure`) of the candidate's stream.
+- T4.4: "generator operation count" (§6.6) is the number of moves played in the simulated games. A regression is a
+  window of ten difficulties whose mean falls more than 0.15 below any earlier window.
 
 ## Open questions
 
+- **Owner review of `docs/research/calibration-v1.md` (mandatory stop after Phase 4).** Proposals A to E there. The
+  specified bench run (12 samples) fails the monotonicity check through noise; with 48 samples it passes.
 - Dependabot [#4](https://github.com/qtekfun/UltimateMahjong/pull/4) bumps JUnit 5 to 6 (major, and design §2 asks for
   JUnit 5). Left for the owner.
