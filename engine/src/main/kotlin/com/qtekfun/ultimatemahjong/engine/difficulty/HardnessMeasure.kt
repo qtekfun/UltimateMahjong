@@ -5,11 +5,13 @@ package com.qtekfun.ultimatemahjong.engine.difficulty
 
 import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.rng.Pcg32
+import com.qtekfun.ultimatemahjong.engine.rules.Topology
 
-/** Scores how hard a deal is; higher is harder. */
+/** Measures how hard a deal is. The generator uses [PLAYOUT_HARDNESS]; tests substitute their own. */
 fun interface HardnessMeasure {
-    fun score(board: Board, params: DifficultyParams, rng: Pcg32): Double
+    fun measure(board: Board, topology: Topology, playouts: Int, similarity: Double, rng: Pcg32): Hardness
 }
 
-/** Placeholder until the playout evaluator exists (T4.1): every deal scores the same, so the first candidate wins. */
-val STUB_HARDNESS = HardnessMeasure { _, _, _ -> 0.0 }
+val PLAYOUT_HARDNESS = HardnessMeasure { board, topology, playouts, similarity, rng ->
+    Hardness.measure(board, playouts, similarity, rng, topology)
+}

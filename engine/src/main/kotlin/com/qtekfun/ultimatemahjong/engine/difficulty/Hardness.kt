@@ -5,6 +5,7 @@ package com.qtekfun.ultimatemahjong.engine.difficulty
 
 import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.rng.Pcg32
+import com.qtekfun.ultimatemahjong.engine.rules.Topology
 import com.qtekfun.ultimatemahjong.engine.solve.PlayoutEvaluator
 
 private const val BASE_TILES = 36.0
@@ -21,8 +22,14 @@ data class Hardness(
     val playouts: Int
 ) {
     companion object {
-        fun measure(board: Board, playouts: Int, similarity: Double, rng: Pcg32): Hardness {
-            val stats = PlayoutEvaluator(board).evaluate(playouts, rng)
+        fun measure(
+            board: Board,
+            playouts: Int,
+            similarity: Double,
+            rng: Pcg32,
+            topology: Topology = Topology(board.layout)
+        ): Hardness {
+            val stats = PlayoutEvaluator(board, topology).evaluate(playouts, rng)
             // Smoothed, so that a board never won still has a finite score.
             val successRate = (stats.wins + SMOOTHING) / (playouts + 1)
             val score = -log2(successRate) +

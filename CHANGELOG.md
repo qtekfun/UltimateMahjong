@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Engine: playout evaluator and hardness score.
 - Engine: exact solver with hints; imported levels that cannot be solved are rejected.
 
+### Changed
+
+- Generator version 2: the level generator now measures every candidate and picks the one closest to the target
+  difficulty, so the same seed and difficulty give a different level than in 0.4.0.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added

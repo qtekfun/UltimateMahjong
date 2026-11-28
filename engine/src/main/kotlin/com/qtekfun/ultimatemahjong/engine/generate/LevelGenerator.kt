@@ -5,8 +5,9 @@ package com.qtekfun.ultimatemahjong.engine.generate
 
 import com.qtekfun.ultimatemahjong.engine.difficulty.DifficultyCurve
 import com.qtekfun.ultimatemahjong.engine.difficulty.DifficultyParams
+import com.qtekfun.ultimatemahjong.engine.difficulty.Hardness
 import com.qtekfun.ultimatemahjong.engine.difficulty.HardnessMeasure
-import com.qtekfun.ultimatemahjong.engine.difficulty.STUB_HARDNESS
+import com.qtekfun.ultimatemahjong.engine.difficulty.PLAYOUT_HARDNESS
 import com.qtekfun.ultimatemahjong.engine.layout.LayoutSpec
 import com.qtekfun.ultimatemahjong.engine.layout.ProceduralLayoutGenerator
 import com.qtekfun.ultimatemahjong.engine.model.Board
@@ -20,9 +21,13 @@ import kotlin.math.abs
  * Identifies the generator's output. Any change that alters the level produced for some seed and difficulty must raise
  * it and update the golden tests in the same change.
  */
-const val GENERATOR_VERSION = 1
+const val GENERATOR_VERSION = 2
 
 private const val LAYOUT_RETRIES = 20
+
+/** Playouts of the first screening, and how many candidates go on to the full measurement (design §6.4). */
+internal const val SCREENING_PLAYOUTS = 32
+internal const val FINALISTS = 4
 
 data class LevelRequest(
     val seed: Long,
@@ -33,10 +38,12 @@ data class LevelRequest(
 )
 
 /** [order] clears the board, which proves the deal solvable. */
-data class GeneratedLevel(val board: Board, val order: List<TilePair>, val score: Double)
+data class GeneratedLevel(val board: Board, val order: List<TilePair>, val hardness: Hardness)
+
+private data class Candidate(val level: GeneratedLevel, val rng: Pcg32)
 
 /** Generates the level of a request, always the same for the same input (design §5.1). */
-class LevelGenerator(private val hardness: HardnessMeasure = STUB_HARDNESS) {
+class LevelGenerator(private val measure: HardnessMeasure = PLAYOUT_HARDNESS) {
     /** Throws [IllegalStateException] if the layout of the request cannot be cleared. */
     fun generate(request: LevelRequest): GeneratedLevel {
         val params = DifficultyCurve.params(request.difficulty, request.largeBoards)
@@ -56,20 +63,34 @@ class LevelGenerator(private val hardness: HardnessMeasure = STUB_HARDNESS) {
         }
     }
 
-    /** The candidate whose score is closest to the target, the earliest one on ties; null if none could be built. */
+    /**
+     * Screens every candidate cheaply, measures the best few in full and returns the one closest to the target, the
+     * earliest one on ties. Null if no candidate could be built.
+     */
     private fun bestCandidate(layout: Layout, params: DifficultyParams, rng: Pcg32): GeneratedLevel? {
-        val builder = RemovalOrderBuilder(Topology(layout), RemovalWeights(params.distanceBias, params.heightBias))
+        val topology = Topology(layout)
+        val builder = RemovalOrderBuilder(topology, RemovalWeights(params.distanceBias, params.heightBias))
         val faceWeights = FaceWeights(params.similarity, params.tokenSpread)
-        var best: GeneratedLevel? = null
-        for (candidate in 0 until params.candidates) {
-            val candidateRng = rng.fork("candidate-$candidate")
-            val order = builder.build(candidateRng.fork("order")) ?: continue
-            val board = Board(layout, FaceAssigner.assign(order, faceWeights, candidateRng.fork("faces")))
-            val score = hardness.score(board, params, candidateRng.fork("measure"))
-            if (best == null || abs(score - params.targetScore) < abs(best.score - params.targetScore)) {
-                best = GeneratedLevel(board, order, score)
+
+        fun measured(board: Board, playouts: Int, playoutRng: Pcg32) =
+            measure.measure(board, topology, playouts, params.similarity, playoutRng)
+
+        fun distance(level: GeneratedLevel) = abs(level.hardness.score - params.targetScore)
+
+        val screened = (0 until params.candidates).mapNotNull { index ->
+            val candidateRng = rng.fork("candidate-$index")
+            builder.build(candidateRng.fork("order"))?.let { order ->
+                val board = Board(layout, FaceAssigner.assign(order, faceWeights, candidateRng.fork("faces")))
+                val hardness = measured(board, SCREENING_PLAYOUTS, candidateRng.fork("screen"))
+                Candidate(GeneratedLevel(board, order, hardness), candidateRng)
             }
         }
-        return best
+        // Both sorts are stable, so ties keep the order of the candidates.
+        return screened
+            .sortedBy { distance(it.level) }
+            .take(FINALISTS)
+            .sortedBy { screened.indexOf(it) }
+            .map { it.level.copy(hardness = measured(it.level.board, params.playouts, it.rng.fork("measure"))) }
+            .minByOrNull { distance(it) }
     }
 }
