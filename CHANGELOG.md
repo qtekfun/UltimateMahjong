@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - Engine: deterministic random numbers (SplitMix64, PCG32 with forked streams).
+- Engine: board model (positions, faces, match classes, layouts, tile sets).
 
 ## [0.2.0] - 2026-11-28
 
