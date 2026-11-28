@@ -7,12 +7,22 @@ import com.qtekfun.ultimatemahjong.engine.format.LevelDocument
 import com.qtekfun.ultimatemahjong.engine.format.PackDocument
 import com.qtekfun.ultimatemahjong.engine.format.levelId
 import com.qtekfun.ultimatemahjong.engine.model.Board
+import com.qtekfun.ultimatemahjong.engine.solve.ExactSolver
+import com.qtekfun.ultimatemahjong.engine.solve.NodeBudget
+import com.qtekfun.ultimatemahjong.engine.solve.SolveResult
 
 /**
- * A level that passed validation. [id] is computed from the board, whatever the file says. [alreadyImported] marks a
- * duplicate, which the user may skip (design §7.3 step 6).
+ * A level that passed validation. [id] is computed from the board, whatever the file says. [verified] is false when the
+ * solver ran out of budget before finding a solution. [alreadyImported] marks a duplicate, which the user may skip
+ * (design §7.3 step 6).
  */
-data class ImportedLevel(val id: String, val board: Board, val document: LevelDocument, val alreadyImported: Boolean)
+data class ImportedLevel(
+    val id: String,
+    val board: Board,
+    val document: LevelDocument,
+    val verified: Boolean,
+    val alreadyImported: Boolean
+)
 
 sealed interface LevelImportResult {
     /** [packName] is null for a single level file or an unnamed pack. */
@@ -21,18 +31,15 @@ sealed interface LevelImportResult {
     data class Rejected(val problem: ImportProblem) : LevelImportResult
 }
 
-/**
- * Reads a level or pack file from an untrusted source (design §7.3). The solver check of step 5 is added with the
- * solver (T4.2).
- */
-object LevelImport {
-    private val VERSIONS = mapOf(
+/** Reads a level or pack file from an untrusted source (design §7.3). Slow for large files: not for the UI thread. */
+class LevelImport(private val solverBudget: Int = NodeBudget.IMPORT) {
+    private val versions = mapOf(
         LevelDocument.FORMAT to LevelDocument.VERSION,
         PackDocument.FORMAT to PackDocument.VERSION
     )
 
     fun read(text: String, existingIds: Set<String> = emptySet()): LevelImportResult {
-        val header = when (val result = DocumentReader.header(text, VERSIONS)) {
+        val header = when (val result = DocumentReader.header(text, versions)) {
             is Checked.Failed -> return LevelImportResult.Rejected(result.problem)
             is Checked.Passed -> result.value
         }
@@ -88,10 +95,22 @@ object LevelImport {
     private fun readLevel(document: LevelDocument, existingIds: Set<String>): Checked<ImportedLevel> =
         when (val board = BoardChecks.board(document.board)) {
             is Checked.Failed -> board
-
-            is Checked.Passed -> {
-                val id = levelId(board.value)
-                Checked.Passed(ImportedLevel(id, board.value, document, alreadyImported = id in existingIds))
-            }
+            is Checked.Passed -> solvable(board.value, document, existingIds)
         }
+
+    /** Steps 5 and 6. */
+    private fun solvable(board: Board, document: LevelDocument, existingIds: Set<String>): Checked<ImportedLevel> {
+        val result = ExactSolver(board).solve(solverBudget)
+        if (result == SolveResult.Unsolvable) return Checked.Failed(ImportProblem.Unsolvable)
+        val id = levelId(board)
+        val level = ImportedLevel(
+            id,
+            board,
+            document,
+            result is SolveResult.Solvable,
+            alreadyImported =
+                id in existingIds
+        )
+        return Checked.Passed(level)
+    }
 }

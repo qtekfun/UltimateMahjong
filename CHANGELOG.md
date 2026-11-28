@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - Engine: playout evaluator and hardness score.
+- Engine: exact solver with hints; imported levels that cannot be solved are rejected.
 
 ## [0.4.0] - 2026-11-28
 

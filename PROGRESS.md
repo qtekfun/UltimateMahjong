@@ -23,6 +23,7 @@
 | T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
 | T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
 | T4.1 Playouts and hardness | Done | [#25](https://github.com/qtekfun/UltimateMahjong/pull/25) |
+| T4.2 Exact solver | Done | — |
 
 ## Releases
 
@@ -72,6 +73,8 @@
 - T3.4: the golden file has 35 entries: path levels 1 to 30, four classic layouts in free mode and one large board.
   Until T4.3 every candidate scores the same, so the first one wins.
 - T3.4: if no candidate can be built for a procedural layout, a new layout is drawn from `layout-retry-k` (design §5.1).
+- T4.2: the solver tries moves on high tiles and those that open others first. The losing-state memo grows with the
+  budget up to 2^18 entries (2 MB).
 
 ## Open questions
 

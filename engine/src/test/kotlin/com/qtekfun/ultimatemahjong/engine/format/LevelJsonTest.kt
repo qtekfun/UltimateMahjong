@@ -43,7 +43,7 @@ class LevelJsonTest {
         board = BoardData.of(BOARD)
     )
 
-    private fun read(text: String, existing: Set<String> = emptySet()) = LevelImport.read(text, existing)
+    private fun read(text: String, existing: Set<String> = emptySet()) = LevelImport().read(text, existing)
 
     private fun problemOf(text: String) = read(text).shouldBeInstanceOf<LevelImportResult.Rejected>().problem
 
@@ -58,7 +58,7 @@ class LevelJsonTest {
             CANONICAL_BOARD.faces.reversed()
         )
         levelId(shuffled) shouldBe levelId(CANONICAL_BOARD)
-        LevelImport.read(LevelJson.encode(level)).shouldBeInstanceOf<LevelImportResult.Success>()
+        LevelImport().read(LevelJson.encode(level)).shouldBeInstanceOf<LevelImportResult.Success>()
         levelId(BOARD) shouldBe levelId(BOARD.copy())
     }
 
@@ -157,6 +157,17 @@ class LevelJsonTest {
         problemOf(levelWith(four, "[\"F1\",\"F2\",\"S1\",\"WE\"]")) shouldBe ImportProblem.UnpairedFace(Face.WE)
         problemOf(levelWith(two, "[\"S1\",\"WE\"]")) shouldBe ImportProblem.UnpairedFace(Face.WE)
         read(levelWith(two, "[\"S1\",\"S4\"]")).shouldBeInstanceOf<LevelImportResult.Success>()
+    }
+
+    @Test
+    fun `step 5 rejects unsolvable levels and marks unchecked ones`() {
+        val row = "[[0,0,0],[2,0,0],[4,0,0],[6,0,0]]"
+        problemOf(levelWith(row, "[\"WE\",\"WS\",\"WE\",\"WS\"]")) shouldBe ImportProblem.Unsolvable
+
+        val solved = read(LevelJson.encode(level)).shouldBeInstanceOf<LevelImportResult.Success>()
+        solved.levels.single().verified shouldBe true
+        val unchecked = LevelImport(solverBudget = 0).read(LevelJson.encode(level))
+        unchecked.shouldBeInstanceOf<LevelImportResult.Success>().levels.single().verified shouldBe false
     }
 
     @Test
