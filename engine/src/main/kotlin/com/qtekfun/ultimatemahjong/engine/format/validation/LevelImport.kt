@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: UltimateMahjong contributors
+
+package com.qtekfun.ultimatemahjong.engine.format.validation
+
+import com.qtekfun.ultimatemahjong.engine.format.LevelDocument
+import com.qtekfun.ultimatemahjong.engine.format.PackDocument
+import com.qtekfun.ultimatemahjong.engine.format.levelId
+import com.qtekfun.ultimatemahjong.engine.model.Board
+
+/**
+ * A level that passed validation. [id] is computed from the board, whatever the file says. [alreadyImported] marks a
+ * duplicate, which the user may skip (design §7.3 step 6).
+ */
+data class ImportedLevel(val id: String, val board: Board, val document: LevelDocument, val alreadyImported: Boolean)
+
+sealed interface LevelImportResult {
+    /** [packName] is null for a single level file or an unnamed pack. */
+    data class Success(val levels: List<ImportedLevel>, val packName: String? = null) : LevelImportResult
+
+    data class Rejected(val problem: ImportProblem) : LevelImportResult
+}
+
+/**
+ * Reads a level or pack file from an untrusted source (design §7.3). The solver check of step 5 is added with the
+ * solver (T4.2).
+ */
+object LevelImport {
+    private val VERSIONS = mapOf(
+        LevelDocument.FORMAT to LevelDocument.VERSION,
+        PackDocument.FORMAT to PackDocument.VERSION
+    )
+
+    fun read(text: String, existingIds: Set<String> = emptySet()): LevelImportResult {
+        val header = when (val result = DocumentReader.header(text, VERSIONS)) {
+            is Checked.Failed -> return LevelImportResult.Rejected(result.problem)
+            is Checked.Passed -> result.value
+        }
+        return if (header.format == PackDocument.FORMAT) {
+            when (val pack = DocumentReader.decode(header, PackDocument.serializer())) {
+                is Checked.Failed -> LevelImportResult.Rejected(pack.problem)
+                is Checked.Passed -> readPack(pack.value, existingIds)
+            }
+        } else {
+            when (val level = DocumentReader.decode(header, LevelDocument.serializer())) {
+                is Checked.Failed -> LevelImportResult.Rejected(level.problem)
+                is Checked.Passed -> readSingle(level.value, existingIds)
+            }
+        }
+    }
+
+    private fun readSingle(document: LevelDocument, existingIds: Set<String>): LevelImportResult =
+        when (val level = readLevel(document, existingIds)) {
+            is Checked.Failed -> LevelImportResult.Rejected(level.problem)
+            is Checked.Passed -> LevelImportResult.Success(listOf(level.value))
+        }
+
+    private fun readPack(pack: PackDocument, existingIds: Set<String>): LevelImportResult {
+        if (pack.levels.size !in 1..PackDocument.MAX_IMPORT_LEVELS) {
+            return LevelImportResult.Rejected(ImportProblem.BadLevelCount(pack.levels.size))
+        }
+        val seen = existingIds.toMutableSet()
+        val levels = mutableListOf<ImportedLevel>()
+        val problem = pack.levels.withIndex().firstNotNullOfOrNull { (index, document) ->
+            when (val level = readPackLevel(document, seen)) {
+                is Checked.Failed -> ImportProblem.InPack(index, level.problem)
+
+                is Checked.Passed -> {
+                    levels += level.value
+                    seen += level.value.id
+                    null
+                }
+            }
+        }
+        return problem?.let { LevelImportResult.Rejected(it) } ?: LevelImportResult.Success(levels, pack.name)
+    }
+
+    /** A level inside a pack states its own format and version. */
+    private fun readPackLevel(document: LevelDocument, existingIds: Set<String>): Checked<ImportedLevel> = when {
+        document.format != LevelDocument.FORMAT -> Checked.Failed(ImportProblem.UnknownFormat)
+
+        document.formatVersion > LevelDocument.VERSION ->
+            Checked.Failed(ImportProblem.NewerVersion(document.formatVersion))
+
+        else -> readLevel(document, existingIds)
+    }
+
+    private fun readLevel(document: LevelDocument, existingIds: Set<String>): Checked<ImportedLevel> =
+        when (val board = BoardChecks.board(document.board)) {
+            is Checked.Failed -> board
+
+            is Checked.Passed -> {
+                val id = levelId(board.value)
+                Checked.Passed(ImportedLevel(id, board.value, document, alreadyImported = id in existingIds))
+            }
+        }
+}
