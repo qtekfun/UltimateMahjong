@@ -25,4 +25,4 @@
 
 ## Open questions
 
-None.
+- Dependabot [#4](https://github.com/qtekfun/UltimateMahjong/pull/4) bumps JUnit 5 to 6 (major, and design §2 asks for JUnit 5). Left for the owner.

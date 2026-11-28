@@ -4,9 +4,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-28
+
 ### Added
 
 - Project skeleton: `:engine`, `:app`, `:tools:layout-import` and `:tools:bench` modules, with a placeholder screen.
 - Quality tooling: Spotless with ktlint, detekt, Android lint with warnings as errors, Kover thresholds, JUnit 5 and Kotest in `:engine`.
 - CI: six checks on pull requests and `main`, Dependabot, and Gradle dependency verification.
 - Release pipeline: signed APK published from `v*` tags, shrunk release build, version code derived from `appVersion`, store metadata.
+
+[Unreleased]: https://github.com/qtekfun/UltimateMahjong/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/qtekfun/UltimateMahjong/releases/tag/v0.1.0
