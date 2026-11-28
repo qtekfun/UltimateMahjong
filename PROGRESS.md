@@ -4,7 +4,7 @@
 
 | Task | Status | PR |
 |---|---|---|
-| T0.1 Project skeleton | In review | — |
+| T0.1 Project skeleton | Done | [#1](https://github.com/qtekfun/UltimateMahjong/pull/1) |
 
 ## Decisions
 
