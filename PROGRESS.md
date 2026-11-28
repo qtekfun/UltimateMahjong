@@ -47,6 +47,8 @@
   so far (0.1.0 to 0.5.0) stops at signing; once the password secrets are fixed, re-run each with `gh run rerun <id>`.
 - Stopped after Phase 4; the owner reviewed the calibration the same day.
 - Stopped after Phase 5 (0.6.0), as required, for the device test in `docs/HUMAN_TASKS.md`.
+- 0.6.0: tagged `v0.6.0`; run `46175483910` failed with the same "keystore password was incorrect". The device test can
+  use a debug build meanwhile.
 
 ## Decisions
 
