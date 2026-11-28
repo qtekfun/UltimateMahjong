@@ -26,6 +26,7 @@
 | T4.2 Exact solver | Done | [#26](https://github.com/qtekfun/UltimateMahjong/pull/26) |
 | T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
 | T4.4 Bench and calibration | Done; reviewed by the owner | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
+| T5.1 Tile faces | Done | [#32](https://github.com/qtekfun/UltimateMahjong/pull/32) |
 
 ## Releases
 
@@ -87,6 +88,8 @@
 - Owner, 2026-11-28, after calibration: A (up to 96 candidates, `min(96, 4 + d/2)`), C (full bench with 48 samples),
   D (no other constant until the play test), E (hint budget decided after timing on the Pixel 8). B not adopted.
   Phase 5 may start.
+- T5.1: glyphs come from Noto Serif CJK TC 2.003 at weight 700, converted to a static CFF font (9 KB).
+- T5.1: the gallery has its own launcher icon in debug builds. Index labels come with the other themes (T9.2).
 
 ## Open questions
 

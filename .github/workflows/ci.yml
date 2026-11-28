@@ -51,6 +51,12 @@ jobs:
           name: coverage
           path: "*/build/reports/kover/"
           retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots
+          path: app/build/outputs/screenshots/
+          retention-days: 14
 
   # Also part of the test job; a separate check makes a change of generator output obvious.
   golden:
