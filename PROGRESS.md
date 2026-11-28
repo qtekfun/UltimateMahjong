@@ -21,6 +21,7 @@
 | T3.1 RemovalOrderBuilder | Done | [#20](https://github.com/qtekfun/UltimateMahjong/pull/20) |
 | T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
 | T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
+| T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
 
 ## Releases
 
@@ -43,7 +44,7 @@
 - T0.1: the missing-secrets message in `ci-release.md` points to `RELEASING.md`.
 - T0.2: data extraction rules exclude cloud backup and device transfer. No lint baseline was needed.
 - T0.2: lint does not yet analyse `:engine` (it would need the `com.android.lint` plugin).
-- T0.3: `golden` and `bench-smoke` are stubs until T3.4 and T4.4.
+- T0.3: `golden` and `bench-smoke` are stubs until T3.4 and T4.4 (`golden` is real since T3.4).
 - T0.3: the Dependabot refresh runs the full task list as well as `help`, because aapt2, ktlint and detekt resolve only at execution time.
 - T0.3: a commit pushed by the Dependabot refresh does not retrigger CI; close and reopen that PR to run the checks.
 - T0.4: the release runbook lives in `docs/RELEASING.md` (design §1).
@@ -66,6 +67,9 @@
 - T3.3: `DifficultyCurve` (design §6.4) was added here, because the layout tests need its tile and layer counts.
 - T3.3: when the target rectangle of the bottom layer fills up it widens away from the axis; an upper layer with no
   adjacent candidate continues from the one nearest the centre of the layer below.
+- T3.4: the golden file has 35 entries: path levels 1 to 30, four classic layouts in free mode and one large board.
+  Until T4.3 every candidate scores the same, so the first one wins.
+- T3.4: if no candidate can be built for a procedural layout, a new layout is drawn from `layout-retry-k` (design §5.1).
 
 ## Open questions
 
