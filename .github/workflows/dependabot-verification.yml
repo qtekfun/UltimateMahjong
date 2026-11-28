@@ -44,8 +44,9 @@ jobs:
             echo "Verification metadata is up to date."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Reuse the identity of the commit being refreshed, so no address is written in this file.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
           git commit -m "build: refresh dependency verification metadata" gradle/verification-metadata.xml
           gh auth setup-git
           git push origin "HEAD:$BRANCH"
