@@ -19,7 +19,7 @@
 | T2.4 Game reducer | Done | [#17](https://github.com/qtekfun/UltimateMahjong/pull/17) |
 | T2.5 Level JSON | Done | [#19](https://github.com/qtekfun/UltimateMahjong/pull/19) |
 | T3.1 RemovalOrderBuilder | Done | [#20](https://github.com/qtekfun/UltimateMahjong/pull/20) |
-| T3.2 Face groups and FaceAssigner | Done | — |
+| T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
 
 ## Releases
 
