@@ -11,7 +11,7 @@
 | T1.1 Rules study | Done | [#7](https://github.com/qtekfun/UltimateMahjong/pull/7) |
 | T1.2 Layout format study | Done | [#8](https://github.com/qtekfun/UltimateMahjong/pull/8) |
 | T1.3 Generator study | Done | [#9](https://github.com/qtekfun/UltimateMahjong/pull/9) |
-| T1.4 KMahjongg parser | Done | — |
+| T1.4 KMahjongg parser | Done | [#11](https://github.com/qtekfun/UltimateMahjong/pull/11) |
 
 ## Releases
 
