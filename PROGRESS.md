@@ -22,7 +22,7 @@
 | T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
 | T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
 | T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
-| T4.1 Playouts and hardness | Done | — |
+| T4.1 Playouts and hardness | Done | [#25](https://github.com/qtekfun/UltimateMahjong/pull/25) |
 
 ## Releases
 
