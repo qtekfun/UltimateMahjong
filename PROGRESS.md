@@ -39,6 +39,9 @@
 - T2.5 reached `main` inside the 0.3.0 release PR (#19): its branch was cut from the T2.5 branch by mistake. #19 passed
   every check; #18 was closed. Its failed `quality` job was a failed plugin download, the second such failure.
 - 0.4.0: tagged `v0.4.0`; run `46162255898` failed with the same "keystore password was incorrect".
+- 0.5.0: tagged `v0.5.0`; run `46167529861` failed with the same "keystore password was incorrect". Every release
+  so far (0.1.0 to 0.5.0) stops at signing; once the password secrets are fixed, re-run each with `gh run rerun <id>`.
+- Stopped after Phase 4, as required. Phase 5 starts when the owner says so.
 
 ## Decisions
 
