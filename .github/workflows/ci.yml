@@ -109,8 +109,22 @@ jobs:
 
   bench-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     needs: test
     steps:
-      # TODO(T4.4): run :tools:bench with --from 1 --to 40 --samples 3 and upload report.md.
-      - run: echo "No bench yet."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      # Also validates the Gradle wrapper.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - run: ./gradlew :tools:bench:run --args="--from 1 --to 40 --samples 3 --out build/bench"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bench-smoke
+          path: build/bench/report.md
+          retention-days: 7

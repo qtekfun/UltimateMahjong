@@ -8,7 +8,7 @@ import com.qtekfun.ultimatemahjong.engine.rng.Pcg32
 import com.qtekfun.ultimatemahjong.engine.rules.Topology
 
 /** What a series of simulated games showed. */
-data class PlayoutStats(val wins: Int, val playouts: Int, val meanBranching: Double)
+data class PlayoutStats(val wins: Int, val playouts: Int, val meanBranching: Double, val steps: Long)
 
 /** Plays simulated games on one board (design §6.1). Not thread safe: it reuses its buffers. */
 class PlayoutEvaluator(board: Board, topology: Topology = Topology(board.layout)) {
@@ -28,7 +28,7 @@ class PlayoutEvaluator(board: Board, topology: Topology = Topology(board.layout)
             if (play(careful = game % 2 == 1, rng)) wins++
         }
         val branching = if (steps == 0L) 0.0 else branches.toDouble() / steps
-        return PlayoutStats(wins, playouts, branching)
+        return PlayoutStats(wins, playouts, branching, steps)
     }
 
     /** Plays one game to the end and reports whether it cleared the board. */

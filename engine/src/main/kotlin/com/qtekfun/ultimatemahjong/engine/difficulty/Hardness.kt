@@ -19,7 +19,9 @@ data class Hardness(
     val successRate: Double,
     val meanBranching: Double,
     val wins: Int,
-    val playouts: Int
+    val playouts: Int,
+    /** Moves played in all the simulated games: the measure of the work done. */
+    val steps: Long = 0
 ) {
     companion object {
         fun measure(
@@ -35,7 +37,7 @@ data class Hardness(
             val score = -log2(successRate) +
                 SIZE_WEIGHT * log2(board.size / BASE_TILES) +
                 SIMILARITY_WEIGHT * similarity
-            return Hardness(score, successRate, stats.meanBranching, stats.wins, playouts)
+            return Hardness(score, successRate, stats.meanBranching, stats.wins, playouts, stats.steps)
         }
 
         // StrictMath gives the same bits on every device.

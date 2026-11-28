@@ -38,7 +38,7 @@ class PlayoutEvaluatorTest {
         val row = board(*Array(8) { Position(it * 2, 0, 0) to listOf(Face.B1, Face.D1, Face.D1, Face.B1)[it % 4] })
         val flat = board(*Array(8) { Position(it * 4, 0, 0) to Face.entries[it / 2] })
 
-        PlayoutEvaluator(flat).evaluate(50, Pcg32(1)) shouldBe PlayoutStats(50, 50, 2.5)
+        PlayoutEvaluator(flat).evaluate(50, Pcg32(1)) shouldBe PlayoutStats(50, 50, 2.5, steps = 200)
         PlayoutEvaluator(row).evaluate(50, Pcg32(1)).wins shouldBe 50
         Hardness.measure(flat, 64, similarity = 0.0, Pcg32(1)).successRate shouldBe (64.5 / 65)
     }
@@ -59,7 +59,7 @@ class PlayoutEvaluatorTest {
     fun `a board that cannot be cleared is never won`() {
         val dead = board(Position(0, 0, 0) to Face.B1, Position(0, 0, 1) to Face.B1)
 
-        PlayoutEvaluator(dead).evaluate(10, Pcg32(1)) shouldBe PlayoutStats(0, 10, 0.0)
+        PlayoutEvaluator(dead).evaluate(10, Pcg32(1)) shouldBe PlayoutStats(0, 10, 0.0, steps = 0)
         shouldThrow<IllegalArgumentException> { PlayoutEvaluator(dead).evaluate(0, Pcg32(1)) }
     }
 
