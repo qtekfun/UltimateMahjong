@@ -16,7 +16,7 @@ Coordinates are in half-tile units in all three descriptions below.
 |---|---|---|
 | KMahjongg (`GameScene::isSelectable`, `src/gamescene.cpp`; again in `GameData::findMove`, `src/gamedata.cpp`) | any tile on layer `z+1` with `\|dx\| ≤ 1` and `\|dy\| ≤ 1` | tiles at `x−2` **and** at `x+2` on the same layer, with `\|dy\| ≤ 1` |
 | GNOME (`Tile.selectable` and `Game.create_tiles`, `src/game.vala`) | any tile on **any higher layer** with `\|dx\| ≤ 1` and `\|dy\| ≤ 1` | same as KMahjongg |
-| `design.md` §3.2 | same as KMahjongg | same as both |
+| `design.md` §3.2 at the time of the study | same as KMahjongg | same as both |
 
 ### Difference: layers above `z+1`
 
@@ -26,7 +26,7 @@ The two rules differ only when a tile at `z+2` or higher overlaps a tile that no
 - Procedural layouts with half offsets can produce it. Example: tiles at `(0,0,0)`, `(2,0,1)` and `(1,0,2)`. The top tile
   rests on the middle one and visibly overlaps the bottom one, yet under §3.2 the bottom tile counts as uncovered.
 
-This is open question Q1 in `PROGRESS.md`. §3.2 stays in force until the owner decides.
+**Decision (Q1):** the owner chose the GNOME rule (any higher layer). `design.md` §3.2 now says so.
 
 ## Matching
 

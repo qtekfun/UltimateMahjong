@@ -16,9 +16,9 @@ Source: [KMahjongg](https://invent.kde.org/games/kmahjongg) at `5137130`, `src/b
 Details that matter for our parser:
 
 - KMahjongg counts only the `1` marks. It never checks the other three quarters, so inconsistent files load there.
-- `castle.layout` (two tiles) and `crab.layout` (one tile) have a `2` where a `3` belongs, in the bottom-right quarter
-  (`castle` lines 44 and 61, `crab` line 44, column 16). The position is still unambiguous. §8.1 asks us to report
-  inconsistencies, so a strict parser rejects both files (open question Q3).
+- `castle.layout` (two tiles) and `crab.layout` (one tile) have bottom quarters reading `32` instead of `43`, under
+  the top marks on `castle` lines 44 and 61 and `crab` line 44, columns 16 and 17. The position is still unambiguous.
+  The parser rejects them as §8.1 asks, and the import tool corrects these known typos (decision on Q3).
 - Any character other than `1`–`4` is empty.
 - Names come from the matching `.desktop` file (`Name`, `Name[es]`, `FileName`).
 
@@ -27,8 +27,8 @@ Details that matter for our parser:
 - All have an even number of tiles, and no two tiles overlap on a layer.
 - Every tile above the bottom layer overlaps a tile directly below it: none has floating tiles.
 - 14 have more than 144 tiles (up to 228).
-- **19 have a tile count that is not a multiple of 4.** `design.md` §5.3 assumes it always is, so these cannot be dealt
-  as designed (open question Q4).
+- **19 have a tile count that is not a multiple of 4.** One face group contributes a single pair in them
+  (§5.3, decision on Q4).
 
 ## Licence
 
@@ -43,88 +43,87 @@ What does exist, at project level:
 - History: the layouts credited to "alchark" (Alexey Charkov) entered in commit `73892a2` (2009); the rest are credited
   to "KDE Games team" and appear in `0b5bbbd` (1999) or `5b21a59` (2009).
 
-It is reasonable to infer that the layouts are covered by the project licence, but nothing says so file by file.
-§8.2 says that anything unclear is skipped and listed for the owner, so **no layout is marked importable** until the
-owner decides (open question Q2).
+Nothing says so file by file. **Decision (Q2):** the owner takes the layouts under the project licence,
+GPL-2.0-or-later, with attribution. All 72 are importable.
 
 GNOME Mahjongg's `data/maps/mahjongg.map` (10 layouts, none above 144 tiles) does carry an explicit GPL-3.0-or-later
 header. It is a different, XML-like format and is not in the scope of §8; it is noted here as an alternative.
 
 ## Layouts
 
-"Importable" is **pending** for every row (Q2). "Notes" lists what else would affect an import.
+"Notes" lists what the import has to handle.
 
 | File | Name | Format | Tiles | Layers | Credited author | Licence in file | Importable | Notes |
 |---|---|---|---|---|---|---|---|---|
-| `4_winds.layout` | 4 Winds | v1.0 | 128 | 4 | KDE Games team | none | pending | – |
-| `alien.layout` | Alien | v1.0 | 152 | 5 | KDE Games team | none | pending | over 144 |
-| `altar.layout` | Altar | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `arena.layout` | Arena | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `arrow.layout` | Arrow | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `atlantis.layout` | Atlantis | v1.0 | 132 | 4 | KDE Games team | none | pending | – |
-| `aztec.layout` | Aztec | v1.0 | 142 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `balance.layout` | Balance | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `bat.layout` | Bat | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `bug.layout` | Bug | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `castle.layout` | Castle | v1.1 | 156 | 4 | alchark | none | pending | bad quarter marks, over 144 |
-| `castle2.layout` | Castle View | v1.0 | 146 | 5 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `cat.layout` | Cat | v1.1 | 144 | 4 | alchark | none | pending | – |
-| `chains.layout` | Chains | v1.0 | 120 | 3 | KDE Games team | none | pending | – |
-| `checkered.layout` | Checkered | v1.0 | 144 | 2 | KDE Games team | none | pending | – |
-| `chip.layout` | Chip | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `clubs.layout` | Clubs | v1.0 | 74 | 2 | KDE Games team | none | pending | not a multiple of 4 |
-| `columns.layout` | Columns | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `crab.layout` | Crab | v1.1 | 144 | 4 | alchark | none | pending | bad quarter marks |
-| `cross.layout` | Cross | v1.0 | 222 | 4 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `default.layout` | Default | v1.1 | 144 | 5 | KDE Games team | none | pending | – |
-| `dragon.layout` | Dragon | v1.1 | 144 | 4 | alchark | none | pending | – |
-| `eagle.layout` | Eagle | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `enterprise.layout` | Enterprise | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `explosion.layout` | Explosion | v1.0 | 138 | 4 | KDE Games team | none | pending | not a multiple of 4 |
-| `flowers.layout` | Flowers | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `future.layout` | Future | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `galaxy.layout` | Galaxy | v1.0 | 140 | 5 | KDE Games team | none | pending | – |
-| `garden.layout` | Garden | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `girl.layout` | Girl | v1.0 | 178 | 5 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `glade.layout` | Glade | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `grid.layout` | Grid | v1.0 | 134 | 4 | KDE Games team | none | pending | not a multiple of 4 |
-| `helios.layout` | Helios | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `hole.layout` | Hole | v1.0 | 208 | 5 | KDE Games team | none | pending | over 144 |
-| `inner_circle.layout` | Inner Circle | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `key.layout` | Key | v1.0 | 130 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `km.layout` | KM | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `labyrinth.layout` | Labyrinth | v1.0 | 110 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `mask.layout` | Mask | v1.0 | 168 | 4 | KDE Games team | none | pending | over 144 |
-| `maya.layout` | Maya | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `maze.layout` | Maze | v1.0 | 194 | 2 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `mesh.layout` | Mesh | v1.0 | 144 | 2 | KDE Games team | none | pending | – |
-| `moth.layout` | Moth | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `order.layout` | Order | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `pattern.layout` | Pattern | v1.0 | 144 | 3 | KDE Games team | none | pending | – |
-| `penta.layout` | Penta | v1.0 | 130 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `pillars.layout` | Pillars | v1.0 | 118 | 2 | KDE Games team | none | pending | not a multiple of 4 |
-| `pirates.layout` | Pirates | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `pyramid.layout` | Pyramid | v1.0 | 204 | 5 | KDE Games team | none | pending | over 144 |
-| `rocket.layout` | Rocket | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `shield.layout` | Shield | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `spider.layout` | Spider | v1.1 | 144 | 4 | alchark | none | pending | – |
-| `squares.layout` | Squares | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `squaring.layout` | Squaring | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `stadion.layout` | Stadion | v1.0 | 128 | 5 | KDE Games team | none | pending | – |
-| `stairs.layout` | Stairs | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `star.layout` | Star | v1.0 | 122 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `star_ship.layout` | Star Ship | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `stax.layout` | Stacks | v1.0 | 164 | 5 | KDE Games team | none | pending | over 144 |
-| `swirl.layout` | Swirl | v1.0 | 122 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `temple.layout` | Temple | v1.0 | 144 | 4 | KDE Games team | none | pending | – |
-| `the_door.layout` | The Door | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `theatre.layout` | Theatre | v1.0 | 154 | 5 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `time_tunnel.layout` | Time Tunnel | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `tomb.layout` | Tomb | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `totem.layout` | Totem | v1.0 | 114 | 5 | KDE Games team | none | pending | not a multiple of 4 |
-| `tower.layout` | Tower | v1.0 | 228 | 5 | KDE Games team | none | pending | over 144 |
-| `triangle.layout` | Triangle | v1.0 | 190 | 5 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `up&down.layout` | Up&Down | v1.0 | 222 | 5 | KDE Games team | none | pending | not a multiple of 4, over 144 |
-| `Vi.layout` | Vi | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `well.layout` | Well | v1.0 | 144 | 5 | KDE Games team | none | pending | – |
-| `X_shaped.layout` | X-shaped | v1.0 | 134 | 5 | KDE Games team | none | pending | not a multiple of 4 |
+| `4_winds.layout` | 4 Winds | v1.0 | 128 | 4 | KDE Games team | none | yes | – |
+| `alien.layout` | Alien | v1.0 | 152 | 5 | KDE Games team | none | yes | over 144 |
+| `altar.layout` | Altar | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `arena.layout` | Arena | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `arrow.layout` | Arrow | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `atlantis.layout` | Atlantis | v1.0 | 132 | 4 | KDE Games team | none | yes | – |
+| `aztec.layout` | Aztec | v1.0 | 142 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `balance.layout` | Balance | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `bat.layout` | Bat | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `bug.layout` | Bug | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `castle.layout` | Castle | v1.1 | 156 | 4 | alchark | none | yes | bad quarter marks, over 144 |
+| `castle2.layout` | Castle View | v1.0 | 146 | 5 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `cat.layout` | Cat | v1.1 | 144 | 4 | alchark | none | yes | – |
+| `chains.layout` | Chains | v1.0 | 120 | 3 | KDE Games team | none | yes | – |
+| `checkered.layout` | Checkered | v1.0 | 144 | 2 | KDE Games team | none | yes | – |
+| `chip.layout` | Chip | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `clubs.layout` | Clubs | v1.0 | 74 | 2 | KDE Games team | none | yes | not a multiple of 4 |
+| `columns.layout` | Columns | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `crab.layout` | Crab | v1.1 | 144 | 4 | alchark | none | yes | bad quarter marks |
+| `cross.layout` | Cross | v1.0 | 222 | 4 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `default.layout` | Default | v1.1 | 144 | 5 | KDE Games team | none | yes | – |
+| `dragon.layout` | Dragon | v1.1 | 144 | 4 | alchark | none | yes | – |
+| `eagle.layout` | Eagle | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `enterprise.layout` | Enterprise | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `explosion.layout` | Explosion | v1.0 | 138 | 4 | KDE Games team | none | yes | not a multiple of 4 |
+| `flowers.layout` | Flowers | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `future.layout` | Future | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `galaxy.layout` | Galaxy | v1.0 | 140 | 5 | KDE Games team | none | yes | – |
+| `garden.layout` | Garden | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `girl.layout` | Girl | v1.0 | 178 | 5 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `glade.layout` | Glade | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `grid.layout` | Grid | v1.0 | 134 | 4 | KDE Games team | none | yes | not a multiple of 4 |
+| `helios.layout` | Helios | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `hole.layout` | Hole | v1.0 | 208 | 5 | KDE Games team | none | yes | over 144 |
+| `inner_circle.layout` | Inner Circle | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `key.layout` | Key | v1.0 | 130 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `km.layout` | KM | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `labyrinth.layout` | Labyrinth | v1.0 | 110 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `mask.layout` | Mask | v1.0 | 168 | 4 | KDE Games team | none | yes | over 144 |
+| `maya.layout` | Maya | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `maze.layout` | Maze | v1.0 | 194 | 2 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `mesh.layout` | Mesh | v1.0 | 144 | 2 | KDE Games team | none | yes | – |
+| `moth.layout` | Moth | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `order.layout` | Order | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `pattern.layout` | Pattern | v1.0 | 144 | 3 | KDE Games team | none | yes | – |
+| `penta.layout` | Penta | v1.0 | 130 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `pillars.layout` | Pillars | v1.0 | 118 | 2 | KDE Games team | none | yes | not a multiple of 4 |
+| `pirates.layout` | Pirates | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `pyramid.layout` | Pyramid | v1.0 | 204 | 5 | KDE Games team | none | yes | over 144 |
+| `rocket.layout` | Rocket | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `shield.layout` | Shield | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `spider.layout` | Spider | v1.1 | 144 | 4 | alchark | none | yes | – |
+| `squares.layout` | Squares | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `squaring.layout` | Squaring | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `stadion.layout` | Stadion | v1.0 | 128 | 5 | KDE Games team | none | yes | – |
+| `stairs.layout` | Stairs | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `star.layout` | Star | v1.0 | 122 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `star_ship.layout` | Star Ship | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `stax.layout` | Stacks | v1.0 | 164 | 5 | KDE Games team | none | yes | over 144 |
+| `swirl.layout` | Swirl | v1.0 | 122 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `temple.layout` | Temple | v1.0 | 144 | 4 | KDE Games team | none | yes | – |
+| `the_door.layout` | The Door | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `theatre.layout` | Theatre | v1.0 | 154 | 5 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `time_tunnel.layout` | Time Tunnel | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `tomb.layout` | Tomb | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `totem.layout` | Totem | v1.0 | 114 | 5 | KDE Games team | none | yes | not a multiple of 4 |
+| `tower.layout` | Tower | v1.0 | 228 | 5 | KDE Games team | none | yes | over 144 |
+| `triangle.layout` | Triangle | v1.0 | 190 | 5 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `up&down.layout` | Up&Down | v1.0 | 222 | 5 | KDE Games team | none | yes | not a multiple of 4, over 144 |
+| `Vi.layout` | Vi | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `well.layout` | Well | v1.0 | 144 | 5 | KDE Games team | none | yes | – |
+| `X_shaped.layout` | X-shaped | v1.0 | 134 | 5 | KDE Games team | none | yes | not a multiple of 4 |
