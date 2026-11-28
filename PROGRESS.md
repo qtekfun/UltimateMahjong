@@ -12,7 +12,7 @@
 | T1.2 Layout format study | Done | [#8](https://github.com/qtekfun/UltimateMahjong/pull/8) |
 | T1.3 Generator study | Done | [#9](https://github.com/qtekfun/UltimateMahjong/pull/9) |
 | T1.4 KMahjongg parser | Done | [#11](https://github.com/qtekfun/UltimateMahjong/pull/11) |
-| T1.5 Layout import | Done | — |
+| T1.5 Layout import | Done | [#12](https://github.com/qtekfun/UltimateMahjong/pull/12) |
 
 ## Releases
 
