@@ -7,7 +7,7 @@
 | T0.1 Project skeleton | Done | [#1](https://github.com/qtekfun/UltimateMahjong/pull/1) |
 | T0.2 Quality tooling | Done | [#2](https://github.com/qtekfun/UltimateMahjong/pull/2) |
 | T0.3 CI workflows | Done | [#3](https://github.com/qtekfun/UltimateMahjong/pull/3) |
-| T0.4 Release pipeline | Done; `v0.1.0` tagged after the release PR | — |
+| T0.4 Release pipeline | Done; `v0.1.0` tagged after the release PR | [#5](https://github.com/qtekfun/UltimateMahjong/pull/5) |
 
 ## Decisions
 
