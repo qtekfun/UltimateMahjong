@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: UltimateMahjong contributors
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#B9A77C"
+        android:pathData="M42,32h30a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-30a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
+    <path
+        android:fillColor="#F6F0DE"
+        android:pathData="M37,27h30a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-30a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
+    <path
+        android:fillColor="#B3261E"
+        android:pathData="M52,41a11,11 0,1 1,0 22a11,11 0,1 1,0 -22z" />
+    <path
+        android:fillColor="#F6F0DE"
+        android:pathData="M52,47a5,5 0,1 1,0 10a5,5 0,1 1,0 -10z" />
+</vector>

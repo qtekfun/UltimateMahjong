@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: UltimateMahjong contributors
+
+*.jks
+*.keystore
+*.pem
+*.p12
+local.properties
+.gradle/
+build/
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+captures/
+.cxx/
+*.zip
+# Crash dumps
+core.[0-9]*
