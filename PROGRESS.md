@@ -9,6 +9,7 @@
 | T0.3 CI workflows | Done | [#3](https://github.com/qtekfun/UltimateMahjong/pull/3) |
 | T0.4 Release pipeline | Done | [#5](https://github.com/qtekfun/UltimateMahjong/pull/5) |
 | T1.1 Rules study | Done | [#7](https://github.com/qtekfun/UltimateMahjong/pull/7) |
+| T1.2 Layout format study | Done | [#8](https://github.com/qtekfun/UltimateMahjong/pull/8) |
 
 ## Releases
 
@@ -34,4 +35,10 @@
 
 - Q1 (rules, `docs/research/rules.md`): §3.2 only looks at layer `z+1`; GNOME counts any higher layer. They differ only
   with half-offset stacks, which procedural layouts can produce.
+- Q2 (licence, `docs/research/layouts.md`): no KMahjongg layout file states a licence; only the project does
+  (GPL-2.0-or-later). Import them under the project licence, ask KDE, or use other layouts? Blocks T1.5.
+- Q3: `castle.layout` and `crab.layout` have inconsistent quarter marks. Reject them (strict, as in §8.1), or accept
+  the `1` mark as KMahjongg does?
+- Q4: 19 layouts have a tile count that is not a multiple of 4, which §5.3 requires. Skip them, or allow one face
+  group to contribute a single pair?
 - Dependabot [#4](https://github.com/qtekfun/UltimateMahjong/pull/4) bumps JUnit 5 to 6 (major, and design §2 asks for JUnit 5). Left for the owner.
