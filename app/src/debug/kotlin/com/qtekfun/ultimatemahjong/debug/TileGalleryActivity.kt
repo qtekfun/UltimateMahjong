@@ -10,7 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.ui.Modifier
 
-/** Debug builds only: opens the tile gallery from its own launcher icon. */
+/** Debug builds only: shows the tile gallery. Started from the IDE; it has no launcher icon. */
 class TileGalleryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
