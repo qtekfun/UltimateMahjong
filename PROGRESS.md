@@ -24,6 +24,7 @@
 | T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
 | T4.1 Playouts and hardness | Done | [#25](https://github.com/qtekfun/UltimateMahjong/pull/25) |
 | T4.2 Exact solver | Done | [#26](https://github.com/qtekfun/UltimateMahjong/pull/26) |
+| T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
 
 ## Releases
 
@@ -75,6 +76,8 @@
 - T3.4: if no candidate can be built for a procedural layout, a new layout is drawn from `layout-retry-k` (design §5.1).
 - T4.2: the solver tries moves on high tiles and those that open others first. The losing-state memo grows with the
   budget up to 2^18 entries (2 MB).
+- T4.3: `GENERATOR_VERSION` 2, goldens regenerated. Screening and full measurement use separate forks (`screen`,
+  `measure`) of the candidate's stream.
 
 ## Open questions
 
