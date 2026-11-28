@@ -36,6 +36,9 @@ sealed interface ImportProblem {
      */
     data object UnpairedFlowers : ImportProblem
 
+    /** "This level cannot be solved". */
+    data object Unsolvable : ImportProblem
+
     data class BadLevelCount(val count: Int) : ImportProblem
 
     /** The first invalid level of a pack. */
