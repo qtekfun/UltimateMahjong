@@ -399,7 +399,7 @@ Measured with `SystemClock.elapsedRealtime()` deltas while the game screen is `R
 
 - Compute bounding box of positions; tile face width `tw`, height `th = 1.3 * tw`; one grid unit = `tw/2` × `th/2`; layer offset `(−0.12*tw, −0.12*tw)` per z, so side faces show on the right and bottom.
 - Fit to the available area at zoom 1; pinch-zoom 1×–4×, pan clamped to the board.
-- Draw order: sort by `(z, y, x)` ascending. Hit test: reverse draw order, first tile whose **top face** rect contains the point. Verify visually with the turtle layout in Phase 5 and adjust ordering if overlaps look wrong (document the final rule).
+- Draw order: sort by `(z, x + y, y)` ascending (final rule from Phase 5: with `(z, y, x)` a tile half a row lower drew its side face over its right neighbour). Each tile also casts a soft shadow, which shows only on lower layers and makes them readable. Hit test: reverse draw order, first tile whose **top face** rect contains the point. Verify visually with the turtle layout in Phase 5 and adjust ordering if overlaps look wrong (document the final rule).
 - Draw tiles into an `ImageBitmap` cache per face and theme at the current tile size; redraw cache only on size/theme change, to keep 60 fps.
 - Selection: thicker accent outline + slight lift. Hint: both tiles get a soft pulsing outline until next action. Removal: 150 ms fade/scale out.
 
