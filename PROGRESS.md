@@ -19,6 +19,7 @@
 | T2.4 Game reducer | Done | [#17](https://github.com/qtekfun/UltimateMahjong/pull/17) |
 | T2.5 Level JSON | Done | [#19](https://github.com/qtekfun/UltimateMahjong/pull/19) |
 | T3.1 RemovalOrderBuilder | Done | [#20](https://github.com/qtekfun/UltimateMahjong/pull/20) |
+| T3.2 Face groups and FaceAssigner | Done | — |
 
 ## Releases
 
@@ -59,6 +60,8 @@
 - T2.5: with an even tile count, an odd number of seasons always comes with another odd class, which is the one
   reported. Import also rejects files nested deeper than 32 levels, so a crafted file cannot overflow the parser.
 - T3.1: `maxDist` in the pair weight is the extent of the layout (x + y + 4 z).
+- T3.2: similarity runs only along the three numbered suits (the higher neighbour first). On large boards the group
+  choice starts over after 36 groups.
 
 ## Open questions
 
