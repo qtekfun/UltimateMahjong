@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: UltimateMahjong contributors
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Tag matches appVersion
+        run: |
+          version="$(sed -n 's/^appVersion=//p' gradle.properties)"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match appVersion $version" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >>"$GITHUB_ENV"
+
+      - name: Release notes
+        run: scripts/release-notes.sh "$VERSION" >"$RUNNER_TEMP/notes.md"
+
+      - name: Decode the signing key
+        env:
+          UM_KEYSTORE_BASE64: ${{ secrets.UM_KEYSTORE_BASE64 }}
+          UM_KEYSTORE_PASSWORD: ${{ secrets.UM_KEYSTORE_PASSWORD }}
+          UM_KEY_ALIAS: ${{ secrets.UM_KEY_ALIAS }}
+          UM_KEY_PASSWORD: ${{ secrets.UM_KEY_PASSWORD }}
+        run: |
+          for name in UM_KEYSTORE_BASE64 UM_KEYSTORE_PASSWORD UM_KEY_ALIAS UM_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Signing secrets missing — see docs/RELEASING.md"
+              exit 1
+            fi
+          done
+          base64 --decode <<<"$UM_KEYSTORE_BASE64" >"$RUNNER_TEMP/release.jks"
+          echo "UM_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >>"$GITHUB_ENV"
+
+      - name: Check and build the signed APK
+        env:
+          UM_KEYSTORE_PASSWORD: ${{ secrets.UM_KEYSTORE_PASSWORD }}
+          UM_KEY_ALIAS: ${{ secrets.UM_KEY_ALIAS }}
+          UM_KEY_PASSWORD: ${{ secrets.UM_KEY_PASSWORD }}
+        run: ./gradlew --no-configuration-cache check assembleRelease
+
+      - name: Delete the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Permissions of the signed APK
+        run: scripts/check-permissions.sh app/build/outputs/apk/release/app-release.apk
+
+      - name: Package
+        run: |
+          mkdir dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/UltimateMahjong-$VERSION.apk"
+          (cd dist && sha256sum "UltimateMahjong-$VERSION.apk" >SHA256SUMS.txt)
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          [[ "$VERSION" == *-rc.* ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" "dist/UltimateMahjong-$VERSION.apk" dist/SHA256SUMS.txt \
+            --title "UltimateMahjong $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}"

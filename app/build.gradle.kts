@@ -7,6 +7,26 @@ plugins {
     alias(libs.plugins.kover)
 }
 
+/**
+ * `appVersion` in gradle.properties is the only place the version lives: X.Y.Z or X.Y.Z-rc.N.
+ * The formula is documented in docs/RELEASING.md.
+ */
+val appVersion: String = providers.gradleProperty("appVersion").get()
+
+fun versionCodeOf(version: String): Int {
+    val match = requireNotNull(Regex("""(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?""").matchEntire(version)) {
+        "appVersion must be X.Y.Z or X.Y.Z-rc.N, got: $version"
+    }
+    val (major, minor, patch, rc) = match.destructured
+    require(minor.toInt() < 100 && patch.toInt() < 100) { "minor and patch must be below 100: $version" }
+    require(rc.isEmpty() || rc.toInt() in 1..98) { "rc number must be between 1 and 98: $version" }
+    val suffix = if (rc.isEmpty()) 99 else rc.toInt()
+    return major.toInt() * 1_000_000 + minor.toInt() * 10_000 + patch.toInt() * 100 + suffix
+}
+
+/** Release signing comes from the environment; without it the release APK is unsigned. */
+val releaseKeystore: String? = System.getenv("UM_KEYSTORE_FILE")
+
 android {
     namespace = "com.qtekfun.ultimatemahjong"
     compileSdk {
@@ -17,8 +37,25 @@ android {
         applicationId = "com.qtekfun.ultimatemahjong"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.0.0"
+        versionCode = versionCodeOf(appVersion)
+        versionName = appVersion
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("UM_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("UM_KEY_ALIAS")
+                keyPassword = System.getenv("UM_KEY_PASSWORD")
+            }
+        }
+    }
+
+    // F-Droid: no encrypted dependency metadata inside the APK.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     buildFeatures {
@@ -28,6 +65,12 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 
