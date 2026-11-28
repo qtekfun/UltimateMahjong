@@ -7,12 +7,17 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.qtekfun.ultimatemahjong.BuildConfig
+import com.qtekfun.ultimatemahjong.data.GameAutosave
 import com.qtekfun.ultimatemahjong.data.LevelSource
 import com.qtekfun.ultimatemahjong.data.NewGame
+import com.qtekfun.ultimatemahjong.data.SavedGame
+import com.qtekfun.ultimatemahjong.data.origin
+import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
 import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.rules.Deal
 import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.GameState
+import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
 import com.qtekfun.ultimatemahjong.engine.rules.UndoPolicy
 import com.qtekfun.ultimatemahjong.engine.rules.reduce
 import com.qtekfun.ultimatemahjong.engine.solve.ExactSolver
@@ -31,8 +36,8 @@ private const val TAG = "Game"
 private const val NANOS_PER_MILLI = 1_000_000.0
 
 sealed interface GameUiState {
-    /** No game open. */
-    data object Idle : GameUiState
+    /** No game open. [canContinue] says whether there is one to go back to. */
+    data class Idle(val canContinue: Boolean = false) : GameUiState
 
     /** The level is being generated. */
     data object Preparing : GameUiState
@@ -50,32 +55,73 @@ sealed interface GameUiState {
 class GameViewModel(
     private val levels: LevelSource,
     private val undoPolicy: UndoPolicy = UndoPolicy.Unlimited,
-    private val background: CoroutineDispatcher = Dispatchers.Default
+    private val background: CoroutineDispatcher = Dispatchers.Default,
+    private val autosave: GameAutosave? = null
 ) : ViewModel() {
-    private val mutableState = MutableStateFlow<GameUiState>(GameUiState.Idle)
+    private val mutableState = MutableStateFlow<GameUiState>(
+        if (autosave == null) GameUiState.Idle() else GameUiState.Preparing
+    )
     val state: StateFlow<GameUiState> = mutableState.asStateFlow()
 
     private var preparing: Job? = null
     private var hinting: Job? = null
     private var shakes = 0
 
+    /** The origin of the open or saved game, and the saved game the player has left. */
+    private var origin: LevelOrigin? = null
+    private var left: GameState? = null
+
+    init {
+        if (autosave != null) {
+            preparing = viewModelScope.launch { restore(autosave) }
+        }
+    }
+
+    /** Goes back to the saved game: at once if the player was in it, otherwise it is offered. */
+    private suspend fun restore(autosave: GameAutosave) {
+        val saved = autosave.load()
+        val restored = saved?.let { withContext(background) { it.restore() } }
+        origin = restored?.second
+        val game = restored?.first
+        if (game != null && saved.open) {
+            mutableState.value = playing(game)
+        } else {
+            left = game
+            mutableState.value = GameUiState.Idle(canContinue = game != null)
+        }
+    }
+
     fun newGame(choice: NewGame) {
         exit()
         mutableState.value = GameUiState.Preparing
         preparing = viewModelScope.launch {
-            play(withContext(background) { levels.board(choice) })
+            play(withContext(background) { levels.board(choice) }, choice.origin())
         }
     }
 
     /** Opens [board] as a game from the start. */
-    fun play(board: Board) {
-        mutableState.value = playing(GameState.start(Deal(board)))
+    fun play(board: Board, from: LevelOrigin? = null) {
+        origin = from
+        left = null
+        show(GameState.start(Deal(board)))
+    }
+
+    /** Goes back to the game that was left. */
+    fun resume() {
+        val game = left ?: return
+        left = null
+        show(game)
     }
 
     fun exit() {
         preparing?.cancel()
         hinting?.cancel()
-        mutableState.value = GameUiState.Idle
+        val game = (mutableState.value as? GameUiState.Playing)?.game
+        if (game != null && game.status != GameStatus.Won) {
+            left = game
+            autosave?.save(SavedGame.of(game, origin, open = false))
+        }
+        mutableState.value = GameUiState.Idle(canContinue = left != null)
     }
 
     fun tap(index: Int) {
@@ -87,12 +133,6 @@ class GameViewModel(
             mutableState.value = current.copy(shake = Shake(index, ++shakes))
         }
     }
-
-    fun undo() = act(GameAction.Undo)
-
-    fun redo() = act(GameAction.Redo)
-
-    fun restart() = act(GameAction.Restart)
 
     /** Hints are computed only when asked for (R-HELP-1). */
     fun hint() {
@@ -116,10 +156,21 @@ class GameViewModel(
         }
     }
 
-    private fun act(action: GameAction) {
+    /** Applies a move such as undo, redo or restart; taps go through [tap]. */
+    fun act(action: GameAction) {
         val current = mutableState.value as? GameUiState.Playing ?: return
         val next = reduce(current.game, action, undoPolicy)
-        if (next !== current.game) mutableState.value = playing(next)
+        if (next !== current.game) show(next)
+    }
+
+    /** Shows [game] and saves it; a solved game is not kept (R-GAME-7). */
+    private fun show(game: GameState) {
+        mutableState.value = playing(game)
+        if (game.status == GameStatus.Won) {
+            autosave?.clear()
+        } else {
+            autosave?.save(SavedGame.of(game, origin, open = true))
+        }
     }
 
     private fun playing(game: GameState) = GameUiState.Playing(

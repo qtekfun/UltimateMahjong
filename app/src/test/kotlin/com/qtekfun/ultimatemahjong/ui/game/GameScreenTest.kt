@@ -22,6 +22,7 @@ import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.model.Face
 import com.qtekfun.ultimatemahjong.engine.model.Layout
 import com.qtekfun.ultimatemahjong.engine.model.Position
+import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
 import com.qtekfun.ultimatemahjong.engine.rules.TilePair
 import com.qtekfun.ultimatemahjong.engine.rules.UndoPolicy
@@ -53,8 +54,14 @@ class GameScreenTest {
     private fun show(board: Board, undoPolicy: UndoPolicy = UndoPolicy.Unlimited) {
         model = GameViewModel({ _: NewGame -> board }, undoPolicy, Dispatchers.Main.immediate)
         model.play(board)
-        val actions =
-            GameActions(model::tap, model::hint, model::undo, model::redo, model::restart, model::exit)
+        val actions = GameActions(
+            model::tap,
+            model::hint,
+            { model.act(GameAction.Undo) },
+            { model.act(GameAction.Redo) },
+            { model.act(GameAction.Restart) },
+            model::exit
+        )
         compose.setContent {
             val state by model.state.collectAsStateWithLifecycle()
             GameScreen(state, actions)
@@ -181,7 +188,7 @@ class GameScreenTest {
 
         compose.onNodeWithText("Exit").performClick()
 
-        assertEquals(GameUiState.Idle, model.state.value)
+        assertEquals(GameUiState.Idle(canContinue = true), model.state.value)
     }
 
     @Test

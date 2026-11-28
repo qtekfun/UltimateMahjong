@@ -38,7 +38,11 @@ const val TURTLE = "turtle"
  * replace it.
  */
 @Composable
-fun StartScreen(onStart: (difficulty: Int, layoutId: String?) -> Unit, modifier: Modifier = Modifier) {
+fun StartScreen(
+    onStart: (difficulty: Int, layoutId: String?) -> Unit,
+    modifier: Modifier = Modifier,
+    onContinue: (() -> Unit)? = null
+) {
     var difficulty by rememberSaveable { mutableIntStateOf(DEFAULT_DIFFICULTY) }
     var turtle by rememberSaveable { mutableStateOf(false) }
     Surface(modifier.fillMaxSize()) {
@@ -47,6 +51,7 @@ fun StartScreen(onStart: (difficulty: Int, layoutId: String?) -> Unit, modifier:
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
+            onContinue?.let { Button(onClick = it) { Text(stringResource(R.string.start_continue)) } }
             Text(stringResource(R.string.start_difficulty))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DIFFICULTIES.forEach {
