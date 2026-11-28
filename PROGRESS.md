@@ -17,6 +17,7 @@
 | T2.2 Model | Done | [#15](https://github.com/qtekfun/UltimateMahjong/pull/15) |
 | T2.3 Topology and rules | Done | [#16](https://github.com/qtekfun/UltimateMahjong/pull/16) |
 | T2.4 Game reducer | Done | [#17](https://github.com/qtekfun/UltimateMahjong/pull/17) |
+| T2.5 Level JSON | Done | — |
 
 ## Releases
 
@@ -52,6 +53,8 @@
   devices.
 - T2.4: Restart starts a new game, so hint and undo counters (and the undo limit) reset. Redo is not available when
   undo is Off, and there is no undo after winning.
+- T2.5: with an even tile count, an odd number of seasons always comes with another odd class, which is the one
+  reported. Import also rejects files nested deeper than 32 levels, so a crafted file cannot overflow the parser.
 
 ## Open questions
 

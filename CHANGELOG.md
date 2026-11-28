@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Engine: board model (positions, faces, match classes, layouts, tile sets).
 - Engine: free-tile rules, matchable pairs and layout validation.
 - Engine: game state and reducer with selection, hints, undo and redo.
+- Engine: level, pack and layout JSON with canonical level ids and import validation.
 
 ## [0.2.0] - 2026-11-28
 
