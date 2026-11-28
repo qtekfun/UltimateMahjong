@@ -5,7 +5,7 @@
 | Task | Status | PR |
 |---|---|---|
 | T0.1 Project skeleton | Done | [#1](https://github.com/qtekfun/UltimateMahjong/pull/1) |
-| T0.2 Quality tooling | Local only, waiting for #1 to merge | — |
+| T0.2 Quality tooling | Done | — |
 
 ## Decisions
 
