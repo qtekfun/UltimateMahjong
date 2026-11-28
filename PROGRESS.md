@@ -28,6 +28,7 @@
 | T4.4 Bench and calibration | Done; reviewed by the owner | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
 | T5.1 Tile faces | Done | [#32](https://github.com/qtekfun/UltimateMahjong/pull/32) |
 | T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
+| T5.3 Game screen | Done | — |
 
 ## Releases
 
@@ -93,6 +94,9 @@
 - T5.1: the gallery has its own launcher icon in debug builds. Index labels come with the other themes (T9.2).
 - T5.2: draw order changed to `(z, x + y, y)` and tiles cast a shadow (design §10.1 updated). Cached pictures are
   redrawn at 1×, 2× and 4× as the zoom grows.
+- T5.3: provisional start screen (difficulty and random or turtle layout) until Phase 6. Undo is unlimited until the
+  Settings screen (T9.1). Restart asks for confirmation; solving shows a plain notice until the end screen (T6.4).
+- T5.3: debug builds log `hint: <nodes> nodes in <ms> ms` with tag `Game`, for the device test.
 
 ## Open questions
 
