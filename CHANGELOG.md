@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Debug builds no longer add a second launcher icon for the tile gallery.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added
