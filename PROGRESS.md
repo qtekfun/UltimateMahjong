@@ -24,7 +24,7 @@
 | T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
 | T4.1 Playouts and hardness | Done | [#25](https://github.com/qtekfun/UltimateMahjong/pull/25) |
 | T4.2 Exact solver | Done | [#26](https://github.com/qtekfun/UltimateMahjong/pull/26) |
-| T4.3 Candidate selection | Done | — |
+| T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
 
 ## Releases
 
