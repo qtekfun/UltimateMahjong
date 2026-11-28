@@ -21,7 +21,7 @@
 | T3.1 RemovalOrderBuilder | Done | [#20](https://github.com/qtekfun/UltimateMahjong/pull/20) |
 | T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
 | T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
-| T3.4 LevelGenerator | Done | — |
+| T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
 
 ## Releases
 
