@@ -83,6 +83,27 @@ Recommendation: **A, C, D and E**. B is optional.
 A limit that tuning does not remove: with 144 tiles the score tops out at 11 and typical levels sit near 8 to 9 even with
 four times as many candidates. Levels past about d = 100 will not feel much harder than each other.
 
+## Owner decision and result (generator version 3)
+
+The owner accepted A, C, D and E. Full bench again, 48 samples per difficulty:
+
+| d | Mean score, version 2 | Mean score, version 3 |
+|---|---|---|
+| 11–15 | 3.86 | 4.10 |
+| 21–30 | 5.56 | 5.89 |
+| 41–50 | 6.66 | 7.20 |
+| 76–100 | 7.32 | 7.85 |
+| 126–150 | 7.79 | 8.19 |
+
+- The gain is **0.4 to 0.5**, a little under the estimate of 0.6 at the top.
+- Generation: median 65 ms, p95 108 ms, worst 142 ms on this machine (was 43, 66, 117).
+- **The monotonicity check fails** with 48 samples: windows d 99–108 and 100–109 average 7.86 after an earlier 8.01,
+  and d 127–136 average 8.02 after 8.18. Each is just past the 0.15 tolerance, on the flat part of the curve. The text
+  above expected 48 samples to be enough; with these constants it is not. The tolerance is unchanged, and the CI smoke
+  run passes. How to treat the plateau is an open question in `PROGRESS.md`.
+
+The reports below are from generator version 2.
+
 ## Report of the specified run
 
 `./gradlew :tools:bench:run --args="--from 1 --to 150 --samples 12 --out build/bench"`

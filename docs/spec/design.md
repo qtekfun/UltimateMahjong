@@ -247,7 +247,7 @@ All calibration constants live in one object, `DifficultyCurve`, so Phase 4 can 
 | `heightBias` | `1.0` (constant) |
 | `tokenSpread` | `clamp(0.1 + d / 60, 0.1, 0.9)` |
 | `halfOffsets` | `d ≥ 20` (procedural layouts may offset rows/peaks by half a tile) |
-| `candidates` M | `min(48, 4 + floor(d / 4))` |
+| `candidates` M | `min(96, 4 + floor(d / 2))` |
 | `playouts` K | `min(256, 64 + 2*d)`; candidates are first screened with K=32 and only the best 4 are measured with full K |
 | `targetScore` | `4.0 * ln(1 + d / 5.0)` (unbounded, strictly increasing) |
 
@@ -263,7 +263,8 @@ Total work must stay within R-NFR-1. If it does not, reduce `candidates`/`playou
 
 ### 6.6 Bench (`tools/bench`)
 
-`./gradlew :tools:bench:run --args="--from 1 --to 150 --samples 12 --out build/bench"`:
+`./gradlew :tools:bench:run --args="--from 1 --to 150 --samples 48 --out build/bench"` (48 samples, so that the
+monotonicity check measures the curve rather than noise; owner decision after `calibration-v1.md`):
 
 - For each `d`, generate `samples` levels with seeds `pathSeed(d*1000+s)`, record N, layers, score, successRate, branching, generator operation count, and JVM ms.
 - Write `report.csv` and `report.md` (table per d: mean/min/max score; a text sparkline; flagged regressions).

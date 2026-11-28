@@ -25,7 +25,7 @@
 | T4.1 Playouts and hardness | Done | [#25](https://github.com/qtekfun/UltimateMahjong/pull/25) |
 | T4.2 Exact solver | Done | [#26](https://github.com/qtekfun/UltimateMahjong/pull/26) |
 | T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
-| T4.4 Bench and calibration | Done; waiting for the owner's review | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
+| T4.4 Bench and calibration | Done; reviewed by the owner | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
 
 ## Releases
 
@@ -84,10 +84,14 @@
   `measure`) of the candidate's stream.
 - T4.4: "generator operation count" (§6.6) is the number of moves played in the simulated games. A regression is a
   window of ten difficulties whose mean falls more than 0.15 below any earlier window.
+- Owner, 2026-11-28, after calibration: A (up to 96 candidates, `min(96, 4 + d/2)`), C (full bench with 48 samples),
+  D (no other constant until the play test), E (hint budget decided after timing on the Pixel 8). B not adopted.
+  Phase 5 may start.
 
 ## Open questions
 
-- **Owner review of `docs/research/calibration-v1.md` (mandatory stop after Phase 4).** Proposals A to E there. The
-  specified bench run (12 samples) fails the monotonicity check through noise; with 48 samples it passes.
+- Bench monotonicity (generator version 3): the full run with 48 samples fails by a hair on the plateau (d 99-109 and
+  127-136, see `calibration-v1.md`). Options: accept it as noise, use more samples, or compare only up to d = 100.
+  The tolerance is unchanged; the CI smoke run passes.
 - Dependabot [#4](https://github.com/qtekfun/UltimateMahjong/pull/4) bumps JUnit 5 to 6 (major, and design §2 asks for
   JUnit 5). Left for the owner.

@@ -39,7 +39,7 @@ object DifficultyCurve {
             heightBias = 1.0,
             tokenSpread = (0.1 + d / 60.0).coerceIn(0.1, 0.9),
             halfOffsets = d >= 20,
-            candidates = minOf(48, 4 + d / 4),
+            candidates = minOf(96, 4 + d / 2),
             playouts = minOf(256, 64 + 2 * d),
             // StrictMath gives the same bits on every device.
             targetScore = 4.0 * StrictMath.log(1.0 + difficulty / 5.0)

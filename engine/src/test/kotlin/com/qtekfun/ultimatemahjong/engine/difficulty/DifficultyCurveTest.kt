@@ -36,7 +36,7 @@ class DifficultyCurveTest {
         d20.similarity shouldBe 0.25
         d20.distanceBias shouldBe 0.5
         d20.halfOffsets shouldBe true
-        d20.candidates shouldBe 9
+        d20.candidates shouldBe 14
 
         val huge = DifficultyCurve.params(Int.MAX_VALUE)
         huge.tileCount shouldBe 144
@@ -44,7 +44,7 @@ class DifficultyCurveTest {
         huge.similarity shouldBe 1.0
         huge.distanceBias shouldBe 1.5
         huge.tokenSpread shouldBe 0.9
-        huge.candidates shouldBe 48
+        huge.candidates shouldBe 96
         huge.playouts shouldBe 256
     }
 
