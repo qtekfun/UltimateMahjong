@@ -14,6 +14,7 @@
 | T1.4 KMahjongg parser | Done | [#11](https://github.com/qtekfun/UltimateMahjong/pull/11) |
 | T1.5 Layout import | Done | [#12](https://github.com/qtekfun/UltimateMahjong/pull/12) |
 | T2.1 RNG | Done | [#14](https://github.com/qtekfun/UltimateMahjong/pull/14) |
+| T2.2 Model | Done | [#15](https://github.com/qtekfun/UltimateMahjong/pull/15) |
 
 ## Releases
 
