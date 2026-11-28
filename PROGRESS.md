@@ -107,6 +107,9 @@
 - T5.4: Room 2.8 with the schema in `app/schemas/`. If the player was on the game screen the app reopens it; after
   Exit the start screen offers Continue. A solved game is deleted. The selected tile and a shown hint are not saved.
 - T5.4: `activeMs` is stored as 0 until T6.5.
+- Phase 5 device test, "the board looks very small": immersive game screen and side columns in landscape. On a
+  1080×2400 emulator with the turtle layout a tile goes from 63 to 103 px wide in landscape. In portrait it stays at
+  71 px, because the 15 columns of the layout already span the whole width.
 
 ## Open questions
 

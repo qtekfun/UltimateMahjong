@@ -7,10 +7,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.AlertDialog
@@ -49,10 +49,13 @@ data class GameActions(
     val exit: () -> Unit
 )
 
-/** The board and its controls. No timer, score or counter is shown while playing (R-AA-3). */
+/**
+ * The board and its controls, with the system bars hidden. No timer, score or counter is shown while playing (R-AA-3).
+ */
 @Composable
 fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Modifier) {
     BackHandler(onBack = actions.exit)
+    ImmersiveMode()
     Surface(modifier.fillMaxSize()) {
         when (state) {
             is GameUiState.Playing -> Playing(state, actions)
@@ -70,25 +73,47 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
 @Composable
 private fun Playing(state: GameUiState.Playing, actions: GameActions) {
     var confirmRestart by rememberSaveable { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = actions.exit) { Text(stringResource(R.string.game_exit)) }
-            TextButton(onClick = { confirmRestart = true }) { Text(stringResource(R.string.game_restart)) }
+    // With the system bars hidden, what is left to keep clear of is the display cutout.
+    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+        val landscape = maxWidth > maxHeight
+        GameLayout(
+            landscape = landscape,
+            before = { MenuBar(landscape, actions.exit) { confirmRestart = true } },
+            after = { MoveBar(landscape, state, actions) }
+        ) {
+            val game = state.game
+            BoardView(
+                BoardContent(game.deal.board, game.present, BoardMarks(game.selected, game.hint, state.shake)),
+                onTap = actions.tap,
+                modifier = Modifier.fillMaxSize().background(FELT)
+            )
         }
-        val game = state.game
-        BoardView(
-            BoardContent(game.deal.board, game.present, BoardMarks(game.selected, game.hint, state.shake)),
-            onTap = actions.tap,
-            modifier = Modifier.fillMaxWidth().weight(1f).background(FELT)
-        )
-        Controls(state, actions)
     }
     GameDialogs(state, actions, confirmRestart) { confirmRestart = false }
 }
 
+/** Exit and restart: a row above the board, or a column at its start with the two far apart. */
 @Composable
-private fun Controls(state: GameUiState.Playing, actions: GameActions) {
-    Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+private fun MenuBar(landscape: Boolean, exit: () -> Unit, restart: () -> Unit) {
+    val buttons = @Composable {
+        TextButton(onClick = exit) { Text(stringResource(R.string.game_exit)) }
+        TextButton(onClick = restart) { Text(stringResource(R.string.game_restart)) }
+    }
+    if (landscape) {
+        Column(
+            Modifier.padding(4.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) { buttons() }
+    } else {
+        Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) { buttons() }
+    }
+}
+
+/** Undo, hint and redo: a row below the board, or a column at its end. */
+@Composable
+private fun MoveBar(landscape: Boolean, state: GameUiState.Playing, actions: GameActions) {
+    val buttons = @Composable {
         if (state.undoAllowed) {
             FilledTonalButton(onClick = actions.undo, enabled = state.canUndo) {
                 Text(stringResource(R.string.game_undo))
@@ -101,6 +126,17 @@ private fun Controls(state: GameUiState.Playing, actions: GameActions) {
             FilledTonalButton(onClick = actions.redo, enabled = state.canRedo) {
                 Text(stringResource(R.string.game_redo))
             }
+        }
+    }
+    if (landscape) {
+        Column(
+            Modifier.padding(4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) { buttons() }
+    } else {
+        Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+            buttons()
         }
     }
 }

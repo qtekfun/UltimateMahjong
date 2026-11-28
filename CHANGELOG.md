@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The tile gallery is no longer part of any build. Debug builds had a second icon for it, and after opening it the
   game's own icon showed the gallery too, because both shared one Android task.
+- The board is larger. The game screen hides the system bars (a swipe from an edge shows them for a moment) and stays
+  clear of the display cutout. In landscape the buttons are in a column at each side, so the board takes the whole
+  height.
 
 ## [0.6.0] - 2026-11-28
 
