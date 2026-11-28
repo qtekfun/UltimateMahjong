@@ -1,0 +1,7 @@
+Mahjong solitaire that respects your time.
+
+* Fully offline: no network permission
+* No ads, no tracking
+* Designed not to be addictive: no streaks, rewards or notifications
+
+In early development.

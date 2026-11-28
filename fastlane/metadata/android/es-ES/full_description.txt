@@ -1,0 +1,7 @@
+Un Mahjong solitario que respeta tu tiempo.
+
+* Totalmente sin conexión: no pide permiso de red
+* Sin anuncios ni rastreo
+* Diseñado para no ser adictivo: sin rachas, premios ni notificaciones
+
+En desarrollo inicial.
