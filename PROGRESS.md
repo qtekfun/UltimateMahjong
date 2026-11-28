@@ -45,7 +45,8 @@
 - 0.4.0: tagged `v0.4.0`; run `46162255898` failed with the same "keystore password was incorrect".
 - 0.5.0: tagged `v0.5.0`; run `46167529861` failed with the same "keystore password was incorrect". Every release
   so far (0.1.0 to 0.5.0) stops at signing; once the password secrets are fixed, re-run each with `gh run rerun <id>`.
-- Stopped after Phase 4, as required. Phase 5 starts when the owner says so.
+- Stopped after Phase 4; the owner reviewed the calibration the same day.
+- Stopped after Phase 5 (0.6.0), as required, for the device test in `docs/HUMAN_TASKS.md`.
 
 ## Decisions
 

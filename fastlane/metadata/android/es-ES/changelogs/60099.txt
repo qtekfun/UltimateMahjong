@@ -1,0 +1,1 @@
+Primera versión jugable: fichas propias, tablero con zoom, pistas, deshacer y guardado automático.
