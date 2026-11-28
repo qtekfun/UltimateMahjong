@@ -17,7 +17,7 @@
 | T2.2 Model | Done | [#15](https://github.com/qtekfun/UltimateMahjong/pull/15) |
 | T2.3 Topology and rules | Done | [#16](https://github.com/qtekfun/UltimateMahjong/pull/16) |
 | T2.4 Game reducer | Done | [#17](https://github.com/qtekfun/UltimateMahjong/pull/17) |
-| T2.5 Level JSON | Done | — |
+| T2.5 Level JSON | Done | [#18](https://github.com/qtekfun/UltimateMahjong/pull/18) |
 
 ## Releases
 
