@@ -56,13 +56,13 @@ No networking, analytics, crash-reporting, ads or Google Play Services libraries
 
 Precompute once per layout in `Topology`:
 
-- `above[i]`: indices `j` with `z_j = z_i + 1`, `|x_j − x_i| < 2`, `|y_j − y_i| < 2`.
+- `above[i]`: indices `j` with `z_j > z_i` (any higher layer), `|x_j − x_i| < 2`, `|y_j − y_i| < 2`.
 - `left[i]`: indices `j` with `z_j = z_i`, `x_j = x_i − 2`, `|y_j − y_i| < 2`.
 - `right[i]`: indices `j` with `z_j = z_i`, `x_j = x_i + 2`, `|y_j − y_i| < 2`.
 
 Tile `i` present in set `P` is **free** iff no `j ∈ above[i]` is in `P`, and (no `j ∈ left[i]` is in `P` or no `j ∈ right[i]` is in `P`).
 
-Phase 1 must confirm this rule matches KMahjongg/GNOME (some implementations also check `z+1` tiles with `|dx| < 2` only, others count any higher layer). If they differ, document both in `docs/research/rules.md` and use the rule above unless the owner decides otherwise.
+KMahjongg only looks at layer `z + 1`; GNOME Mahjongg counts any higher layer. The owner chose the GNOME rule, so that a visibly covered tile is never free (see `docs/research/rules.md`).
 
 ### 3.3 Faces and matching
 
@@ -153,7 +153,7 @@ w(a,b) = exp( params.distanceBias * dist(a,b) / maxDist
 
 ### 5.3 Face groups for a board of N tiles
 
-`N` is a multiple of 4. Number of face groups `g = N / 4`.
+`N` is even. Number of face groups `g = ceil(N / 4)`. Generated tile counts are multiples of 4; some classic layouts are not (`N mod 4 = 2`), and then the last chosen group contributes a single pair (for flowers and seasons, two of the four faces).
 
 - Choose which groups to use with `rng.fork("groups")`: sort all 36 groups (34 faces + FLOWER + SEASON) by a **similarity ordering** controlled by `params.similarity ∈ [0,1]`:
   - `similarity = 0`: pick groups maximising visual distinctness (round-robin over suits/honours: D, B, C, winds, dragons, flowers, seasons, then next number).
@@ -355,7 +355,8 @@ d5           # depth (layers)
 ### 8.2 Importer and licensing
 
 - `tools/layout-import` reads `.layout` + `.desktop` pairs and writes `app/src/main/assets/layouts/classic/<id>.json` (§7.5) plus `NOTICE.md` listing source file, copyright and licence for each.
-- Import only layouts whose licence (from the KMahjongg repo's REUSE metadata / `LICENSES/` / file headers) is GPL-2.0-or-later or another GPL-3.0-compatible licence. Anything unclear → skip and list in `docs/research/layouts.md` for the owner.
+- Import only layouts whose licence is GPL-2.0-or-later or another GPL-3.0-compatible licence. No KMahjongg layout file states one; the owner decided that they are taken under the project licence, GPL-2.0-or-later, with attribution (`docs/research/layouts.md`). A layout from any other source with an unclear licence is skipped and listed for the owner.
+- The parser stays strict. `tools/layout-import` corrects the known quarter-mark typos in `castle` and `crab` before parsing, from an explicit list.
 - Each imported layout must pass layout validation and `RemovalOrderBuilder` must succeed at least once in 200 attempts with default params; failures are listed and skipped.
 - The same parser runs in the app for user-imported `.layout` files (R-EXP-5).
 
