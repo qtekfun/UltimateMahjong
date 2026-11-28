@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Engine: playout evaluator and hardness score.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added

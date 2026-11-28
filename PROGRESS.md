@@ -22,6 +22,7 @@
 | T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
 | T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
 | T3.4 LevelGenerator | Done | [#23](https://github.com/qtekfun/UltimateMahjong/pull/23) |
+| T4.1 Playouts and hardness | Done | — |
 
 ## Releases
 
@@ -34,6 +35,7 @@
 - 0.3.0: tagged `v0.3.0`; run `46159411026` failed with the same "keystore password was incorrect".
 - T2.5 reached `main` inside the 0.3.0 release PR (#19): its branch was cut from the T2.5 branch by mistake. #19 passed
   every check; #18 was closed. Its failed `quality` job was a failed plugin download, the second such failure.
+- 0.4.0: tagged `v0.4.0`; run `46162255898` failed with the same "keystore password was incorrect".
 
 ## Decisions
 
