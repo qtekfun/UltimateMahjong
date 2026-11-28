@@ -7,7 +7,14 @@
 | T0.1 Project skeleton | Done | [#1](https://github.com/qtekfun/UltimateMahjong/pull/1) |
 | T0.2 Quality tooling | Done | [#2](https://github.com/qtekfun/UltimateMahjong/pull/2) |
 | T0.3 CI workflows | Done | [#3](https://github.com/qtekfun/UltimateMahjong/pull/3) |
-| T0.4 Release pipeline | Done; `v0.1.0` tagged after the release PR | [#5](https://github.com/qtekfun/UltimateMahjong/pull/5) |
+| T0.4 Release pipeline | Done | [#5](https://github.com/qtekfun/UltimateMahjong/pull/5) |
+| T1.1 Rules study | Done | [#7](https://github.com/qtekfun/UltimateMahjong/pull/7) |
+
+## Releases
+
+- 0.1.0: tagged `v0.1.0`. The Release workflow stopped at "Signing secrets missing", as expected. Once the secrets
+  exist, re-run it with `gh run rerun 46152460636`.
+- The first CI run on `main` for 0.1.0 failed downloading the Kotlin Gradle plugin; re-running that job passed.
 
 ## Decisions
 
@@ -25,4 +32,6 @@
 
 ## Open questions
 
+- Q1 (rules, `docs/research/rules.md`): §3.2 only looks at layer `z+1`; GNOME counts any higher layer. They differ only
+  with half-offset stacks, which procedural layouts can produce.
 - Dependabot [#4](https://github.com/qtekfun/UltimateMahjong/pull/4) bumps JUnit 5 to 6 (major, and design §2 asks for JUnit 5). Left for the owner.
