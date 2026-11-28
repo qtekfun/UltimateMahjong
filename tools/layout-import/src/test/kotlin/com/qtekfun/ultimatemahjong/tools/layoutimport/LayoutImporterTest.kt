@@ -7,6 +7,8 @@ import com.qtekfun.ultimatemahjong.engine.format.KmahjonggLayoutParser
 import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
 import com.qtekfun.ultimatemahjong.engine.format.LayoutDocument
 import com.qtekfun.ultimatemahjong.engine.format.toTriples
+import com.qtekfun.ultimatemahjong.engine.model.Layout
+import com.qtekfun.ultimatemahjong.engine.model.Position
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
@@ -49,6 +51,12 @@ class LayoutImporterTest {
         notice shouldContain "| `turtle` | `default.layout` | Alexey Charkov | GPL-2.0-or-later |"
         notice shouldContain "abc123"
         notice shouldNotContain "someone"
+    }
+
+    @Test
+    fun `a layout that can never be cleared is not dealt`() {
+        canBeDealt(Layout(listOf(Position(0, 0, 0), Position(0, 0, 1))), "tower") shouldBe false
+        canBeDealt(Layout(listOf(Position(0, 0, 0), Position(4, 0, 0))), "pair") shouldBe true
     }
 
     @Test

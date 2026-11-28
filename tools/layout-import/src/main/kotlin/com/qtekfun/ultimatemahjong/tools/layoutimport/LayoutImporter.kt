@@ -8,8 +8,13 @@ import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
 import com.qtekfun.ultimatemahjong.engine.format.LayoutDocument
 import com.qtekfun.ultimatemahjong.engine.format.LayoutJson
 import com.qtekfun.ultimatemahjong.engine.format.toTriples
+import com.qtekfun.ultimatemahjong.engine.generate.RemovalOrderBuilder
+import com.qtekfun.ultimatemahjong.engine.generate.RemovalWeights
 import com.qtekfun.ultimatemahjong.engine.layout.LayoutValidation
 import com.qtekfun.ultimatemahjong.engine.model.Layout
+import com.qtekfun.ultimatemahjong.engine.rng.Pcg32
+import com.qtekfun.ultimatemahjong.engine.rng.fnv1a64
+import com.qtekfun.ultimatemahjong.engine.rules.Topology
 import java.io.File
 
 private const val LICENSE = "GPL-2.0-or-later"
@@ -41,6 +46,12 @@ data class DesktopEntry(val names: Map<String, String>, val author: String) {
     }
 }
 
+/** Design §8.2: a layout must get a removal order at least once with the default weights. */
+fun canBeDealt(layout: Layout, name: String): Boolean {
+    val builder = RemovalOrderBuilder(Topology(layout), RemovalWeights(distanceBias = 0.0, heightBias = 1.0))
+    return builder.build(Pcg32(fnv1a64(name))) != null
+}
+
 fun layoutId(fileName: String): String = fileName.lowercase().replace(Regex("[^a-z0-9_]+"), "-")
 
 /** Reads every `.layout` file of [directory] with its `.desktop` file. Results are sorted by id. */
@@ -53,7 +64,6 @@ fun importLayouts(directory: File): ImportReport {
     for (file in files.sortedBy { it.name }) {
         val stem = file.nameWithoutExtension
         val desktop = File(directory, "$stem.desktop")
-        // TODO(T3.1): require RemovalOrderBuilder to succeed.
         val result = KmahjonggLayoutParser.parse(correct(stem, file.readText()))
         when {
             !desktop.isFile -> skipped[file.name] = "no .desktop file"
@@ -65,6 +75,8 @@ fun importLayouts(directory: File): ImportReport {
                 val problem = LayoutValidation.check(Layout(result.positions), requireSupport = false)
                 if (problem != null) {
                     skipped[file.name] = problem.toString()
+                } else if (!canBeDealt(Layout(result.positions), stem)) {
+                    skipped[file.name] = "no removal order found"
                 } else {
                     imported += toImported(file.name, stem, DesktopEntry.parse(desktop.readText()), result)
                 }
