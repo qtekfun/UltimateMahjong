@@ -1,0 +1,1 @@
+Difficulty is now measured by simulating games, and a solver powers hints. Nothing playable yet.
