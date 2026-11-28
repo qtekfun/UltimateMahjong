@@ -13,7 +13,11 @@ data class TileColors(
     val blue: Color,
     val green: Color,
     val red: Color,
-    val ink: Color
+    val ink: Color,
+    /** Outline of the selected tile. */
+    val selection: Color,
+    /** Pulsing outline of a hinted pair. */
+    val hint: Color
 ) {
     companion object {
         /** Ivory tiles with a green side. */
@@ -24,7 +28,9 @@ data class TileColors(
             blue = Color(0xFF1F4E9C),
             green = Color(0xFF1E7A43),
             red = Color(0xFFB3261E),
-            ink = Color(0xFF222222)
+            ink = Color(0xFF222222),
+            selection = Color(0xFFF57C00),
+            hint = Color(0xFF8E24AA)
         )
     }
 }

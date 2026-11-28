@@ -27,6 +27,7 @@
 | T4.3 Candidate selection | Done | [#27](https://github.com/qtekfun/UltimateMahjong/pull/27) |
 | T4.4 Bench and calibration | Done; reviewed by the owner | [#28](https://github.com/qtekfun/UltimateMahjong/pull/28) |
 | T5.1 Tile faces | Done | [#32](https://github.com/qtekfun/UltimateMahjong/pull/32) |
+| T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
 
 ## Releases
 
@@ -90,6 +91,8 @@
   Phase 5 may start.
 - T5.1: glyphs come from Noto Serif CJK TC 2.003 at weight 700, converted to a static CFF font (9 KB).
 - T5.1: the gallery has its own launcher icon in debug builds. Index labels come with the other themes (T9.2).
+- T5.2: draw order changed to `(z, x + y, y)` and tiles cast a shadow (design §10.1 updated). Cached pictures are
+  redrawn at 1×, 2× and 4× as the zoom grows.
 
 ## Open questions
 
