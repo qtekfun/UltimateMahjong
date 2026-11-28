@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
 ### Added
 
 - Engine: level generator and the endless path, pinned by golden tests (generator version 1).
@@ -37,7 +39,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - CI: six checks on pull requests and `main`, Dependabot, and Gradle dependency verification.
 - Release pipeline: signed APK published from `v*` tags, shrunk release build, version code derived from `appVersion`, store metadata.
 
-[Unreleased]: https://github.com/qtekfun/UltimateMahjong/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/qtekfun/UltimateMahjong/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/qtekfun/UltimateMahjong/releases/tag/v0.1.0
