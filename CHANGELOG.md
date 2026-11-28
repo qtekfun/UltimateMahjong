@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Original tile artwork for the 42 faces (Classic theme) with a bundled font subset; a tile gallery in debug builds.
 - Board renderer: fitted to the screen, pinch zoom up to 4×, pan, tap on the topmost tile, selection, hint, shake and
   removal effects.
+- Playable game screen with hint, undo, redo, restart and the "No pairs left" dialog, in English and Spanish, with a
+  provisional start screen.
 
 ### Changed
 

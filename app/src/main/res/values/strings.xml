@@ -3,7 +3,25 @@
   SPDX-License-Identifier: GPL-3.0-or-later
   SPDX-FileCopyrightText: UltimateMahjong contributors
 -->
-
 <resources>
     <string name="app_name" translatable="false">UltimateMahjong</string>
+    <string name="start_difficulty">Difficulty</string>
+    <string name="start_layout">Layout</string>
+    <string name="start_layout_procedural">Random shape</string>
+    <string name="start_layout_turtle">Turtle</string>
+    <string name="start_play">Play</string>
+    <string name="game_preparing">Preparing the level…</string>
+    <string name="game_exit">Exit</string>
+    <string name="game_restart">Restart</string>
+    <string name="game_restart_question">Start this level again? Your moves will be lost.</string>
+    <string name="game_restart_confirm">Start again</string>
+    <string name="game_cancel">Cancel</string>
+    <string name="game_undo">Undo</string>
+    <string name="game_redo">Redo</string>
+    <string name="game_hint">Hint</string>
+    <string name="stuck_title">No pairs left</string>
+    <string name="stuck_undo">Undo</string>
+    <string name="stuck_restart">Restart level</string>
+    <string name="stuck_exit">Exit</string>
+    <string name="solved_title">Level solved</string>
 </resources>
