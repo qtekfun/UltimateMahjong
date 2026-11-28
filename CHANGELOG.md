@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Engine: deterministic random numbers (SplitMix64, PCG32 with forked streams).
 - Engine: board model (positions, faces, match classes, layouts, tile sets).
 - Engine: free-tile rules, matchable pairs and layout validation.
+- Engine: game state and reducer with selection, hints, undo and redo.
 
 ## [0.2.0] - 2026-11-28
 

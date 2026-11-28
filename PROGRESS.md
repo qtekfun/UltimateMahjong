@@ -16,6 +16,7 @@
 | T2.1 RNG | Done | [#14](https://github.com/qtekfun/UltimateMahjong/pull/14) |
 | T2.2 Model | Done | [#15](https://github.com/qtekfun/UltimateMahjong/pull/15) |
 | T2.3 Topology and rules | Done | [#16](https://github.com/qtekfun/UltimateMahjong/pull/16) |
+| T2.4 Game reducer | Done | [#17](https://github.com/qtekfun/UltimateMahjong/pull/17) |
 
 ## Releases
 
@@ -49,6 +50,8 @@
   `SplitMix64(state xor fnv1a64(label))`.
 - T2.1: generation code must use `StrictMath` for `exp` and `log`, because `kotlin.math` results may differ between
   devices.
+- T2.4: Restart starts a new game, so hint and undo counters (and the undo limit) reset. Redo is not available when
+  undo is Off, and there is no undo after winning.
 
 ## Open questions
 
