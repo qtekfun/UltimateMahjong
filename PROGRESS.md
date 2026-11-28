@@ -20,7 +20,7 @@
 | T2.5 Level JSON | Done | [#19](https://github.com/qtekfun/UltimateMahjong/pull/19) |
 | T3.1 RemovalOrderBuilder | Done | [#20](https://github.com/qtekfun/UltimateMahjong/pull/20) |
 | T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
-| T3.3 ProceduralLayoutGenerator | Done | — |
+| T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
 
 ## Releases
 
