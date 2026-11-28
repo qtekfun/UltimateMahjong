@@ -20,6 +20,7 @@
 | T2.5 Level JSON | Done | [#19](https://github.com/qtekfun/UltimateMahjong/pull/19) |
 | T3.1 RemovalOrderBuilder | Done | [#20](https://github.com/qtekfun/UltimateMahjong/pull/20) |
 | T3.2 Face groups and FaceAssigner | Done | [#21](https://github.com/qtekfun/UltimateMahjong/pull/21) |
+| T3.3 ProceduralLayoutGenerator | Done | [#22](https://github.com/qtekfun/UltimateMahjong/pull/22) |
 
 ## Releases
 
@@ -62,6 +63,9 @@
 - T3.1: `maxDist` in the pair weight is the extent of the layout (x + y + 4 z).
 - T3.2: similarity runs only along the three numbered suits (the higher neighbour first). On large boards the group
   choice starts over after 36 groups.
+- T3.3: `DifficultyCurve` (design §6.4) was added here, because the layout tests need its tile and layer counts.
+- T3.3: when the target rectangle of the bottom layer fills up it widens away from the axis; an upper layer with no
+  adjacent candidate continues from the one nearest the centre of the layer below.
 
 ## Open questions
 
