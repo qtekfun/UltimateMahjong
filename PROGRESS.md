@@ -12,6 +12,7 @@
 | T1.2 Layout format study | Done | [#8](https://github.com/qtekfun/UltimateMahjong/pull/8) |
 | T1.3 Generator study | Done | [#9](https://github.com/qtekfun/UltimateMahjong/pull/9) |
 | T1.4 KMahjongg parser | Done | [#11](https://github.com/qtekfun/UltimateMahjong/pull/11) |
+| T1.5 Layout import | Done | — |
 
 ## Releases
 
@@ -38,6 +39,8 @@
 - Owner, 2026-11-28 (Q2): KMahjongg layouts are used under the project licence (GPL-2.0-or-later), with attribution.
 - Owner, 2026-11-28 (Q3): strict parser; the import tool corrects the typos in `castle` and `crab`.
 - Owner, 2026-11-28 (Q4): boards with `N mod 4 = 2` take a single pair from one face group.
+- T1.5: `default.layout` is imported as `turtle` (Turtle / Tortuga), the name design §7.5 and §10.1 use.
+- T1.5: layout validation (T2.3) and the deal-order feasibility check (T3.1) are still `TODO` in the importer.
 
 ## Open questions
 
