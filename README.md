@@ -9,7 +9,7 @@ Status: early development. Nothing playable yet.
 Needs JDK 21 and the Android SDK (platform 37.1).
 
 ```bash
-./gradlew assembleDebug test
+./gradlew spotlessCheck detekt lint test koverVerify assembleDebug
 ```
 
 ## Layout
