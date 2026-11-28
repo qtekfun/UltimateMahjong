@@ -95,8 +95,10 @@
   D (no other constant until the play test), E (hint budget decided after timing on the Pixel 8). B not adopted.
   Phase 5 may start.
 - T5.1: glyphs come from Noto Serif CJK TC 2.003 at weight 700, converted to a static CFF font (9 KB).
-- T5.1: the gallery is a debug-only activity. Index labels come with the other themes (T9.2).
-- Phase 5 device test: the gallery's launcher icon was removed, as it was mistaken for the game.
+- T5.1: the gallery is a debug-source composable rendered by its test (picture uploaded by CI), with no activity: this
+  departs from "debug screen" in the task. Index labels come with the other themes (T9.2).
+- Phase 5 device test: with the gallery activity, the game's icon opened the gallery (shared task). Reproduced on the
+  emulator and fixed by removing the activity.
 - T5.2: draw order changed to `(z, x + y, y)` and tiles cast a shadow (design §10.1 updated). Cached pictures are
   redrawn at 1×, 2× and 4× as the zoom grows.
 - T5.3: provisional start screen (difficulty and random or turtle layout) until Phase 6. Undo is unlimited until the

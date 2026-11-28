@@ -6,7 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
-- Debug builds no longer add a second launcher icon for the tile gallery.
+- The tile gallery is no longer part of any build. Debug builds had a second icon for it, and after opening it the
+  game's own icon showed the gallery too, because both shared one Android task.
 
 ## [0.6.0] - 2026-11-28
 
