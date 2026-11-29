@@ -38,7 +38,15 @@
     <string name="stuck_undo">Deshacer</string>
     <string name="stuck_restart">Reiniciar el nivel</string>
     <string name="stuck_exit">Salir</string>
-    <string name="solved_title">Nivel resuelto</string>
+    <string name="end_title">Nivel resuelto</string>
+    <string name="end_title_path">Nivel %1$s resuelto</string>
+    <string name="end_details">Esta partida</string>
+    <string name="end_time">Tiempo</string>
+    <string name="end_hints">Pistas usadas</string>
+    <string name="end_undos">Usos de deshacer</string>
+    <string name="end_continue">Continuar</string>
+    <string name="end_exit">Salir</string>
+    <string name="end_export">Exportar el nivel</string>
     <string name="home_continue_path">Continuar el camino (nivel %1$d)</string>
     <string name="back">Atrás</string>
     <string name="path_list_title">Niveles resueltos</string>

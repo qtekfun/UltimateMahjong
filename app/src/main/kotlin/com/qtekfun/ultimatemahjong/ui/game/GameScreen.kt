@@ -37,6 +37,7 @@ import com.qtekfun.ultimatemahjong.ui.board.felt
 
 /**
  * The board and its controls, with the system bars hidden. No timer, score or counter is shown while playing (R-AA-3).
+ * A solved game goes on to the end screen, which the caller shows.
  */
 @Composable
 fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Modifier) {
@@ -137,8 +138,6 @@ private fun GameDialogs(
     when {
         state.game.status == GameStatus.Stuck -> StuckDialog(state.canUndo, actions)
 
-        state.game.status == GameStatus.Won -> SolvedDialog(actions.exit)
-
         confirmRestart -> AlertDialog(
             onDismissRequest = dismissRestart,
             text = { Text(stringResource(R.string.game_restart_question)) },
@@ -169,15 +168,5 @@ private fun StuckDialog(canUndo: Boolean, actions: GameActions) {
                 TextButton(onClick = actions.exit) { Text(stringResource(R.string.stuck_exit)) }
             }
         }
-    )
-}
-
-/** A plain notice until the end screen of Phase 6. Nothing advances by itself. */
-@Composable
-private fun SolvedDialog(exit: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(stringResource(R.string.solved_title)) },
-        confirmButton = { TextButton(onClick = exit) { Text(stringResource(R.string.game_exit)) } }
     )
 }

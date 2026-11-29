@@ -13,10 +13,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -25,11 +23,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.di.AppContainer
-import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.ui.free.FreeSetup
 import com.qtekfun.ultimatemahjong.ui.free.freeMode
-import com.qtekfun.ultimatemahjong.ui.game.GameActions
-import com.qtekfun.ultimatemahjong.ui.game.GameScreen
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
 import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
 import com.qtekfun.ultimatemahjong.ui.home.HomeScreen
@@ -59,7 +54,7 @@ fun AppNavigation(game: GameViewModel, container: AppContainer, nav: NavHostCont
         freeMode(nav, setup, container.classicLayouts) { choices ->
             choices.toGame(container::newSeed)?.let(game::newGame)
         }
-        composable(Routes.GAME) { Game(game, state.value) }
+        composable(Routes.GAME) { GameDestination(nav, game, state.value, setup) }
     }
     val open = state.value !is GameUiState.Idle
     LaunchedEffect(open) {
@@ -113,33 +108,3 @@ private fun NavGraphBuilder.pathList(nav: NavHostController, game: GameViewModel
             onBack = { nav.popBackStack(Routes.HOME, inclusive = false) }
         )
     }
-
-@Composable
-private fun Game(game: GameViewModel, state: GameUiState) {
-    // Resumed only while this screen is the one in front, so time does not count under another screen (design §9.4).
-    LifecycleResumeEffect(game) {
-        game.setScreenResumed(true)
-        onPauseOrDispose { game.setScreenResumed(false) }
-    }
-    val actions = remember(game) {
-        GameActions(
-            tap = game::tap,
-            hint = game::hint,
-            undo = { game.act(GameAction.Undo) },
-            redo = { game.act(GameAction.Redo) },
-            restart = { game.act(GameAction.Restart) },
-            exit = game::exit
-        )
-    }
-    // A game that was just left stays as it was while the screen fades out.
-    val shown = rememberLast(state.takeUnless { it is GameUiState.Idle })
-    GameScreen(shown ?: GameUiState.Preparing, actions)
-}
-
-/** The latest value that was not null. */
-@Composable
-private fun <T : Any> rememberLast(value: T?): T? {
-    val last = remember { mutableStateOf(value) }
-    if (value != null) last.value = value
-    return last.value
-}
