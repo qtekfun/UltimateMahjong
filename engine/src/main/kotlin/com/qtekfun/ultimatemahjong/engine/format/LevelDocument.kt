@@ -52,7 +52,9 @@ data class LevelDocument(
     val app: AppInfo? = null,
     val origin: LevelOrigin? = null,
     val metrics: LevelMetrics? = null,
-    val board: BoardData
+    val board: BoardData,
+    /** Only in backups: whether an imported level was proven solvable (design §7.3 step 5). */
+    val verified: Boolean? = null
 ) {
     companion object {
         const val FORMAT = "ultimatemahjong-level"

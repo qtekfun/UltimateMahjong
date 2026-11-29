@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - Import of KMahjongg `.layout` files as your own layouts, offered in the free mode layout list at any difficulty.
+- Backup of all the data in one file (settings, language, path progress, history, imported levels and layouts), and
+  restoring it after asking, from *Import and export*.
 
 ## [0.8.0] - 2026-11-29
 
