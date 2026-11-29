@@ -4,17 +4,14 @@
 package com.qtekfun.ultimatemahjong.ui.game
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,8 +62,9 @@ fun GameScreen(
 @Composable
 private fun Playing(state: GameUiState.Playing, actions: GameActions, style: BoardStyle) {
     var confirmRestart by rememberSaveable { mutableStateOf(false) }
+    // The table covers the whole screen; the controls and the board lie on it.
     // With the system bars hidden, what is left to keep clear of is the display cutout.
-    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+    BoxWithConstraints(Modifier.fillMaxSize().felt(style.colors).safeDrawingPadding()) {
         val landscape = maxWidth > maxHeight
         GameLayout(
             landscape = landscape,
@@ -77,62 +75,12 @@ private fun Playing(state: GameUiState.Playing, actions: GameActions, style: Boa
             BoardView(
                 BoardContent(game.deal.board, game.present, BoardMarks(game.selected, game.hint, state.shake)),
                 onTap = actions.tap,
-                modifier = Modifier.fillMaxSize().felt(style.colors),
+                modifier = Modifier.fillMaxSize(),
                 style = style
             )
         }
     }
     GameDialogs(state, actions, confirmRestart) { confirmRestart = false }
-}
-
-/** Exit, export and restart: a row above the board, or a column at its start, spread apart. */
-@Composable
-private fun MenuBar(landscape: Boolean, actions: GameActions, restart: () -> Unit) {
-    val buttons = @Composable {
-        TextButton(onClick = actions.exit) { Text(stringResource(R.string.game_exit)) }
-        TextButton(onClick = actions.export) { Text(stringResource(R.string.game_export)) }
-        TextButton(onClick = restart) { Text(stringResource(R.string.game_restart)) }
-    }
-    if (landscape) {
-        Column(
-            Modifier.padding(4.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) { buttons() }
-    } else {
-        Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) { buttons() }
-    }
-}
-
-/** Undo, hint and redo: a row below the board, or a column at its end. */
-@Composable
-private fun MoveBar(landscape: Boolean, state: GameUiState.Playing, actions: GameActions) {
-    val buttons = @Composable {
-        if (state.undoAllowed) {
-            FilledTonalButton(onClick = actions.undo, enabled = state.canUndo) {
-                Text(stringResource(R.string.game_undo))
-            }
-        }
-        FilledTonalButton(onClick = actions.hint, enabled = state.game.status == GameStatus.Playing) {
-            Text(stringResource(R.string.game_hint))
-        }
-        if (state.undoAllowed) {
-            FilledTonalButton(onClick = actions.redo, enabled = state.canRedo) {
-                Text(stringResource(R.string.game_redo))
-            }
-        }
-    }
-    if (landscape) {
-        Column(
-            Modifier.padding(4.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) { buttons() }
-    } else {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            buttons()
-        }
-    }
 }
 
 @Composable

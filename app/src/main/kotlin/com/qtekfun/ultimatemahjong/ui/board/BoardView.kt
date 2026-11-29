@@ -185,10 +185,10 @@ private fun DrawScope.drawBoardTile(pen: TilePen, index: Int, face: Face, look: 
     if (look.dimmed) wash(shown, Color.Black.copy(alpha = DIM))
     if (look.selected) {
         wash(shown, pen.colors.selection.copy(alpha = SELECTION_WASH))
-        outline(shown.topLeft, shown.size, width * 0.09f, pen.colors.selection)
+        glow(shown, width * 0.09f, pen.colors.selection)
     }
     look.hint?.let {
-        outline(shown.topLeft, shown.size, width * 0.09f, pen.colors.hint.copy(alpha = 0.35f + 0.65f * it))
+        glow(shown, width * 0.09f, pen.colors.hint.copy(alpha = 0.35f + 0.65f * it))
     }
 }
 

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: UltimateMahjong contributors
 
+@file:Suppress("MagicNumber") // The widths of the halo.
+
 package com.qtekfun.ultimatemahjong.ui.board
 
 import androidx.compose.ui.geometry.CornerRadius
@@ -24,4 +26,12 @@ internal fun DrawScope.wash(front: Rect, color: Color) {
 
 internal fun DrawScope.outline(topLeft: Offset, size: Size, stroke: Float, color: Color) {
     drawRoundRect(color, topLeft, size, CornerRadius(size.width * CORNER), style = Stroke(stroke))
+}
+
+/** An outline with a halo around it. */
+internal fun DrawScope.glow(front: Rect, stroke: Float, color: Color) {
+    listOf(2.6f to 0.18f, 1.8f to 0.28f).forEach { (width, alpha) ->
+        outline(front.topLeft, front.size, stroke * width, color.copy(alpha = color.alpha * alpha))
+    }
+    outline(front.topLeft, front.size, stroke, color)
 }

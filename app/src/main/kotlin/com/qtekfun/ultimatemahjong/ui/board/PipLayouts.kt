@@ -73,13 +73,22 @@ internal fun bambooPips(rank: Int): List<Pip> = when (rank) {
 
 /** Radius of a dot as a fraction of the face width. */
 internal fun dotRadius(rank: Int): Float = when (rank) {
-    1 -> 0.38f
-    2, 3, 4 -> 0.18f
-    5, 6 -> 0.165f
-    7 -> 0.125f
-    8 -> 0.12f
-    else -> 0.14f
+    1 -> 0.42f
+    2 -> 0.22f
+    3, 4 -> 0.2f
+    5, 6 -> 0.18f
+    7 -> 0.14f
+    8 -> 0.135f
+    else -> 0.155f
+}
+
+/** Width of a bamboo stick as a fraction of the face width. */
+internal fun stickWidth(rank: Int): Float = when (rank) {
+    2, 3 -> 0.2f
+    4, 5 -> 0.18f
+    8 -> 0.13f
+    else -> 0.16f
 }
 
 /** Height of a bamboo stick as a fraction of the face height. */
-internal fun stickHeight(rank: Int): Float = if (rank == 7 || rank == 9) 0.28f else 0.4f
+internal fun stickHeight(rank: Int): Float = if (rank == 7 || rank == 9) 0.29f else 0.41f

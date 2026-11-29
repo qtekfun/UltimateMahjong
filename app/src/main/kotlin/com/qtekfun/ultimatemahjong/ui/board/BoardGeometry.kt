@@ -11,10 +11,10 @@ import com.qtekfun.ultimatemahjong.engine.model.Position
 import com.qtekfun.ultimatemahjong.engine.model.TileSet
 
 /** Tile height over tile width. */
-private const val ASPECT = 1.3f
+private const val ASPECT = 1.32f
 
 /** Thickness of a tile, as a fraction of its width. Each layer is shifted up and left by this much. */
-private const val DEPTH = 0.12f
+private const val DEPTH = 0.15f
 
 /**
  * Where each tile of a layout goes inside an area of [size] pixels (design §10.1), fitted and centred. One grid unit is
