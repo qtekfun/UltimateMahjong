@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -26,8 +27,12 @@ import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
 import com.qtekfun.ultimatemahjong.engine.rules.TilePair
 import com.qtekfun.ultimatemahjong.engine.rules.UndoPolicy
+import com.qtekfun.ultimatemahjong.engine.solve.ExactSolver
+import com.qtekfun.ultimatemahjong.engine.solve.NodeBudget
+import com.qtekfun.ultimatemahjong.engine.solve.SolveResult
 import com.qtekfun.ultimatemahjong.ui.board.BOARD_TAG
 import com.qtekfun.ultimatemahjong.ui.board.BoardGeometry
+import java.time.Duration
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -37,6 +42,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowSystemClock
 
 /** A row of touching tiles: only the two ends are free. */
 internal fun rowOf(vararg faces: Face) = Board(Layout(List(faces.size) { Position(it * 2, 0, 0) }), faces.toList())
@@ -165,6 +171,41 @@ class GameScreenTest {
         compose.onAllNodesWithText("Undo").onLast().performClick()
         compose.onNodeWithText("No pairs left").assertDoesNotExist()
         assertEquals(6, playing.game.present.size)
+    }
+
+    // covers R-GAME-4 R-HELP-1
+    @Test
+    fun aPositionThatCannotBeWonIsNotSpokenOfWhilePairsRemain() {
+        // Only one line of play, and it ends with four tiles and no pair.
+        val board = rowOf(Face.B2, Face.B1, Face.C1, Face.D1, Face.C1, Face.D1, Face.B1, Face.B2)
+        assertEquals(SolveResult.Unsolvable, ExactSolver(board).solve(NodeBudget.HINT))
+        show(board)
+        tapTile(0)
+        tapTile(7)
+        val before = playing
+
+        ShadowSystemClock.advanceBy(Duration.ofMinutes(10))
+        compose.mainClock.advanceTimeBy(Duration.ofMinutes(10).toMillis())
+        compose.waitForIdle()
+
+        assertEquals(before, playing)
+        assertEquals(GameStatus.Playing, playing.game.status)
+        assertEquals(null, playing.game.hint)
+        assertEquals(0, playing.game.hintsUsed)
+        compose.onNode(isDialog()).assertDoesNotExist()
+    }
+
+    // covers R-GAME-4
+    @Test
+    fun withUndoOffTheStuckDialogDoesNotOfferIt() {
+        show(rowOf(Face.B1, Face.C1, Face.D1, Face.C1, Face.D1, Face.B1), UndoPolicy.Off)
+
+        tapTile(0)
+        tapTile(5)
+
+        compose.onNodeWithText("No pairs left").assertIsDisplayed()
+        compose.onNodeWithText("Restart level").assertIsDisplayed()
+        compose.onNodeWithText("Undo").assertDoesNotExist()
     }
 
     @Test

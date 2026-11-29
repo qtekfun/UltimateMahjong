@@ -3,6 +3,8 @@
 
 package com.qtekfun.ultimatemahjong.ui.home
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -54,6 +56,29 @@ class HomeScreenTest {
         node("Continue game").assertDoesNotExist()
         node("Solved levels").assertDoesNotExist()
         node("Free mode").assertIsDisplayed()
+    }
+
+    @Test
+    fun theHomeScreenShowsTheseTextsAndNothingElse() {
+        show(canContinue = true, level = 8)
+
+        val shown = compose
+            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
+            .fetchSemanticsNodes()
+            .flatMap { node -> node.config[SemanticsProperties.Text].map { it.text } }
+
+        // No badge, counter or "new" mark anywhere: the only number is the path level of R-AA-5.
+        val expected = listOf(
+            "Continue game",
+            "Continue path (level 8)",
+            "Free mode",
+            "Import",
+            "Settings",
+            "Solved levels",
+            "Statistics",
+            "UltimateMahjong"
+        )
+        assertEquals(expected, shown.sorted())
     }
 
     @Test

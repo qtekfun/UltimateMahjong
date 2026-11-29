@@ -28,6 +28,13 @@ class ReducerTest {
     /** B1 D1 D1 B1: remove the ends, then the middle. */
     private val nested = row(Face.B1, Face.D1, Face.D1, Face.B1)
 
+    // covers R-GAME-5
+    @Test
+    fun `these are all the actions on a game, and none of them shuffles`() {
+        GameAction::class.java.declaredClasses.map { it.simpleName }.sorted() shouldBe
+            listOf("Hint", "Redo", "Restart", "Tap", "Undo")
+    }
+
     @Test
     fun `tapping selects, moves the selection and deselects`() {
         val state = row(Face.B1, Face.D1, Face.C1, Face.D1)
