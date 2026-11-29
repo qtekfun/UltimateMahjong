@@ -5,8 +5,10 @@
 
 package com.qtekfun.ultimatemahjong.ui.board
 
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -18,6 +20,25 @@ import androidx.compose.ui.graphics.lerp
  * The pictures of the flower and season tiles. Each one fills a wide area in the upper part of the face; the glyph goes
  * below it.
  */
+
+/** Where the glyph of a flower or season sits, below its picture. */
+internal const val SEAL_CENTER = 0.81f
+
+/**
+ * The band behind the glyph. It tells the two groups apart at a glance, by colour and by shape: every flower has the
+ * same round band and every season the same square one, and any tile of a group matches any other of it.
+ */
+internal fun DrawScope.seal(area: Rect, color: Color, round: Boolean) {
+    val half = area.height * 0.19f
+    val middle = area.top + area.height * SEAL_CENTER
+    val corner = if (round) half else area.width * 0.04f
+    drawRoundRect(
+        color,
+        Offset(area.left, middle - half),
+        Size(area.width, half * 2),
+        CornerRadius(corner)
+    )
+}
 
 private val TileColors.wood: Color get() = lerp(lerp(red, gold, 0.5f), ink, 0.55f)
 private val TileColors.pink: Color get() = lerp(red, body, 0.28f)
