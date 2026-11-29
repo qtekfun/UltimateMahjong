@@ -28,6 +28,16 @@ class MainActivity : ComponentActivity() {
         viewModelFactory { initializer { GameViewModel(container.levels, autosave = container.autosave) } }
     }
 
+    override fun onResume() {
+        super.onResume()
+        game.setScreenResumed(true)
+    }
+
+    override fun onPause() {
+        game.setScreenResumed(false)
+        super.onPause()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

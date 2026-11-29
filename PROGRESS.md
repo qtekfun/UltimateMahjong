@@ -30,6 +30,7 @@
 | T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
 | T5.3 Game screen | Done | [#34](https://github.com/qtekfun/UltimateMahjong/pull/34) |
 | T5.4 Auto-save and resume | Done | [#35](https://github.com/qtekfun/UltimateMahjong/pull/35) |
+| T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 
 ## Releases
 
@@ -110,9 +111,14 @@
 - Phase 5 device test, "the board looks very small": immersive game screen and side columns in landscape. On a
   1080×2400 emulator with the turtle layout a tile goes from 63 to 103 px wide in landscape. In portrait it stays at
   71 px, because the 15 columns of the layout already span the whole width.
+- T6.5: no schema change (the column already existed). Time counts while the activity is resumed and an unsolved game is
+  open, including its dialogs; not while the level is generated. The UI state carries it only once the game is solved.
+  A restart starts it again from zero, like the hint and undo counters (T2.4). Games saved before this have 0.
 
 ## Open questions
 
+- T6.5: should *Restart* really reset the active time? The spec does not say; it matters for the end screen and for
+  statistics (R-STAT-1).
 - Bench monotonicity (generator version 3): the full run with 48 samples fails by a hair on the plateau (d 99-109 and
   127-136, see `calibration-v1.md`). Options: accept it as noise, use more samples, or compare only up to d = 100.
   The tolerance is unchanged; the CI smoke run passes.
