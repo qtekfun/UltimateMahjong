@@ -35,8 +35,11 @@ private const val TAG = "Game"
 private const val NANOS_PER_MILLI = 1_000_000.0
 
 sealed interface GameUiState {
-    /** No game open. [canContinue] says whether there is one to go back to. */
-    data class Idle(val canContinue: Boolean = false) : GameUiState
+    /**
+     * No game open. [canContinue] says whether there is one to go back to, and [pathLevel] which path level that one
+     * is, if it is one.
+     */
+    data class Idle(val canContinue: Boolean = false, val pathLevel: Int? = null) : GameUiState
 
     /** The level is being generated. */
     data object Preparing : GameUiState
@@ -47,6 +50,8 @@ sealed interface GameUiState {
         val canRedo: Boolean,
         val undoAllowed: Boolean,
         val shake: Shake? = null,
+        /** Which level this is, if it is known. */
+        val origin: LevelOrigin? = null,
         /** Set only once the game is solved, so that no time can be shown during play (R-AA-3). */
         val activeMs: Long? = null
     ) : GameUiState
@@ -88,18 +93,27 @@ class GameViewModel(
         if (game != null) session.restore(saved, restored.second)
         if (game != null && saved.open) {
             session.time.inPlay = true
-            mutableState.value = playing(game, undoPolicy)
+            mutableState.value = playing(game, undoPolicy).copy(origin = session.origin)
         } else {
             left = game
-            mutableState.value = GameUiState.Idle(canContinue = game != null)
+            mutableState.value = idle(left, session.origin)
         }
     }
 
+    /** Generates and opens a game. Asking for the path level that was left goes back to it instead. */
     fun newGame(choice: NewGame) {
         exit()
+        if (choice.pathLevel != null && choice.pathLevel == (state.value as GameUiState.Idle).pathLevel) {
+            resume()
+            return
+        }
         mutableState.value = GameUiState.Preparing
         preparing = viewModelScope.launch {
-            play(withContext(background) { levels.board(choice) }, choice.origin())
+            val (board, origin) = withContext(background) {
+                val resolved = levels.resolve(choice)
+                levels.board(resolved) to resolved.origin()
+            }
+            play(board, origin)
         }
     }
 
@@ -127,7 +141,7 @@ class GameViewModel(
             session.save(game, open = false)
         }
         session.time.inPlay = false
-        mutableState.value = GameUiState.Idle(canContinue = left != null)
+        mutableState.value = idle(left, session.origin)
     }
 
     fun tap(index: Int) {
@@ -188,10 +202,15 @@ class GameViewModel(
     private fun show(game: GameState) {
         val won = game.status == GameStatus.Won
         session.time.inPlay = !won
-        mutableState.value = playing(game, undoPolicy, session.time.millis.takeIf { won })
+        val activeMs = session.time.millis.takeIf { won }
+        mutableState.value = playing(game, undoPolicy, activeMs).copy(origin = session.origin)
         if (won) session.solved(game) else session.save(game, open = true)
     }
 }
+
+/** No game open; [left] is the one that can be continued, with the [origin] it came from. */
+private fun idle(left: GameState?, origin: LevelOrigin?) =
+    GameUiState.Idle(canContinue = left != null, pathLevel = origin?.pathLevel.takeIf { left != null })
 
 private fun playing(game: GameState, undoPolicy: UndoPolicy, activeMs: Long? = null) = GameUiState.Playing(
     game = game,

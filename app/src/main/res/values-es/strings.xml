@@ -25,4 +25,10 @@
     <string name="stuck_restart">Reiniciar el nivel</string>
     <string name="stuck_exit">Salir</string>
     <string name="solved_title">Nivel resuelto</string>
+    <string name="home_continue_path">Continuar el camino (nivel %1$d)</string>
+    <string name="back">Atrás</string>
+    <string name="path_list_title">Niveles resueltos</string>
+    <string name="path_list_empty">Aquí aparecerán los niveles del camino que resuelvas, para volver a jugarlos.</string>
+    <string name="path_level">Nivel %1$d</string>
+    <string name="path_solved_on">Resuelto el %1$s</string>
 </resources>

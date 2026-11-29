@@ -21,3 +21,7 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 12 | The result is *no pairs left* whenever the game given up had no matchable pair, however it was left; otherwise *exited*. | R-STAT-1 and design §9.3 need to tell a lost game from an unfinished one. |
 | 13 | `saved_game` gains the start time and whether the seed was typed. | Both are needed after the app is closed: for the record and for returning to the free mode setup (R-END-3). |
 | 14 | `room-testing` is added as a test dependency. | Design §9.1 asks for `MigrationTestHelper`, which lives there. |
+| 15 | The home screen shows *Continue path (level n)* and, separately, *Continue game* when the saved game is something else. The path button alone goes back to the saved game when that is the level it is at. | R-AA-5 names the path button; R-GAME-7 asks that any game can be resumed. |
+| 16 | Starting another game replaces the saved one without asking. | There is one saved game (design §9.1), and the app asks nothing it does not need to. |
+| 17 | The list of solved levels is reached from the home screen once a level has been solved, latest level first. It keeps the date of the first time each level was solved. | R-MODE-3: a plain list of number and date. |
+| 18 | *Exit* on the game screen returns to the home screen, wherever the game was started from. | The home screen is where a left game is continued. |

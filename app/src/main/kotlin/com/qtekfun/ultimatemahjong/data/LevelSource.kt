@@ -8,27 +8,60 @@ import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutImport
 import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutImportResult
 import com.qtekfun.ultimatemahjong.engine.generate.LevelGenerator
 import com.qtekfun.ultimatemahjong.engine.generate.LevelRequest
+import com.qtekfun.ultimatemahjong.engine.generate.PathLevels
 import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.model.Layout
 
 /** What the player asked to play. A null [layoutId] means a procedural layout. */
-data class NewGame(val difficulty: Int, val seed: Long, val layoutId: String? = null)
+data class NewGame(val difficulty: Int, val seed: Long, val layoutId: String? = null, val pathLevel: Int? = null) {
+    companion object {
+        /** Level [level] of the path. Its layout is filled in by [LevelSource.resolve]. */
+        fun path(level: Int) = NewGame(difficulty = level, seed = PathLevels.seed(level), pathLevel = level)
+    }
+}
 
 /** Produces the deal of a new game. Slow: call it off the main thread. */
 fun interface LevelSource {
     fun board(game: NewGame): Board
+
+    /** Completes a choice with what only the source knows: the classic layout of a path level, if it has one. */
+    fun resolve(game: NewGame): NewGame = game
 }
 
-/** Generates levels, reading classic layouts from the bundled assets. */
-class GeneratedLevels(private val assets: AssetManager) : LevelSource {
+/** One of the bundled layouts. [names] are by language code and always include "en". */
+data class ClassicLayout(val id: String, val names: Map<String, String>, val layout: Layout) {
+    fun name(language: String): String = names[language] ?: names["en"] ?: id
+}
+
+private const val CLASSIC_FOLDER = "layouts/classic"
+
+/** The bundled layouts, read from the assets. Reading them all is slow: do it off the main thread. */
+class ClassicLayouts(private val assets: AssetManager) {
+    val all: List<ClassicLayout> by lazy {
+        assets.list(CLASSIC_FOLDER).orEmpty()
+            .filter { it.endsWith(".json") }
+            .sorted()
+            .map { read(it.removeSuffix(".json")) }
+    }
+
+    fun read(id: String): ClassicLayout {
+        val text = assets.open("$CLASSIC_FOLDER/$id.json").bufferedReader().use { it.readText() }
+        val read = LayoutImport.read(text) as LayoutImportResult.Success
+        return ClassicLayout(id, read.document.name, read.layout)
+    }
+}
+
+/** Generates levels, with classic layouts from [layouts]. */
+class GeneratedLevels(private val layouts: ClassicLayouts) : LevelSource {
     override fun board(game: NewGame): Board {
-        val layout = game.layoutId?.let(::classicLayout)
+        val layout = game.layoutId?.let { layouts.read(it).layout }
         val request = LevelRequest(seed = game.seed, difficulty = game.difficulty, layout = layout)
         return LevelGenerator().generate(request).board
     }
 
-    private fun classicLayout(id: String): Layout {
-        val text = assets.open("layouts/classic/$id.json").bufferedReader().use { it.readText() }
-        return (LayoutImport.read(text) as LayoutImportResult.Success).layout
+    override fun resolve(game: NewGame): NewGame {
+        val number = game.pathLevel ?: return game
+        val level = PathLevels.level(number, layouts.all.associate { it.id to it.layout })
+        return NewGame(level.request.difficulty, level.request.seed, level.classicLayoutId, number)
     }
 }

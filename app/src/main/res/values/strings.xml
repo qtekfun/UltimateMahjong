@@ -26,4 +26,10 @@
     <string name="stuck_restart">Restart level</string>
     <string name="stuck_exit">Exit</string>
     <string name="solved_title">Level solved</string>
+    <string name="home_continue_path">Continue path (level %1$d)</string>
+    <string name="back">Back</string>
+    <string name="path_list_title">Solved levels</string>
+    <string name="path_list_empty">The levels you solve on the path will be listed here, to play again.</string>
+    <string name="path_level">Level %1$d</string>
+    <string name="path_solved_on">Solved %1$s</string>
 </resources>

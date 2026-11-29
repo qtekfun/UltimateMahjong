@@ -38,7 +38,11 @@ class HomeScreenPictureTest {
         val onContinue: () -> Unit = {}
         compose.setContent {
             UltimateMahjongTheme(dynamicColor = dynamicColor) {
-                HomeScreen(onStart = { _, _ -> }, onContinue = onContinue.takeIf { canContinue })
+                HomeScreen(
+                    onStart = { _, _ -> },
+                    onContinue = onContinue.takeIf { canContinue },
+                    path = PathEntry(level = 12, onContinue = {}, onList = {})
+                )
             }
         }
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()

@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Path mode: an endless sequence of levels, the same on every device, with *Continue path* on the home screen.
+  Only solving the current level moves on. Solved levels are listed with their date and can be played again.
 - A history of games, kept on the device: every solved or given up game with its mode, difficulty, seed, layout,
   dates, active time, hints, undos and result. Nothing of it is shown during play. The saved game of earlier
   versions is kept when the database is upgraded.
@@ -14,7 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - A Material 3 Expressive theme for the whole app, light and dark, in jade colours, serif titles, rounded shapes
   and shared buttons, cards and choice groups.
 - The time actually spent on a game is measured while the app is in the foreground and kept with the saved game. It is
-  not shown during play.
+  not shown during play, and does not count while another screen covers the game.
 - Tiles with visible thickness, a soft shadow and a felt table under them.
 - Dark and high-contrast tile themes, optional index labels and optional dimming of blocked tiles, ready for the
   settings screen.

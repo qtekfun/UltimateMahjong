@@ -54,6 +54,8 @@ class ActiveTimeLifecycleTest {
             compose.onAllNodesWithText("Play").fetchSemanticsNodes().isNotEmpty()
         }
         scenario.onActivity { it.game.play(rowOf(Face.B1, Face.D1, Face.D1, Face.B1)) }
+        // The game screen opens; time counts from then on.
+        compose.waitForIdle()
 
         ShadowSystemClock.advanceBy(Duration.ofSeconds(10))
         scenario.moveToState(Lifecycle.State.STARTED)
