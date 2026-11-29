@@ -101,6 +101,8 @@ class PathModeTest {
 
     @Test
     fun anotherGameThatWasLeftHasItsOwnButton() {
+        app.waitFor("Free mode")
+        compose.onNodeWithText("Free mode").performScrollTo().performClick()
         app.waitFor("Play")
         compose.onNodeWithText("Play").performScrollTo().performClick()
         app.waitForBoard()

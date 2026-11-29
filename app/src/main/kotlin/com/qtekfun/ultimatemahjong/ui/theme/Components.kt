@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
@@ -80,11 +81,15 @@ fun ScreenColumn(modifier: Modifier = Modifier, content: @Composable ColumnScope
     )
 }
 
-/** The top of a screen that was opened from another: the way back and the title. */
+/**
+ * The top of a screen that was opened from another: the way back and the title. [wide] lines it up with content that
+ * uses the whole width.
+ */
 @Composable
-fun ScreenHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun ScreenHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, wide: Boolean = false) {
     Row(
-        modifier.contentWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier.then(if (wide) Modifier.fillMaxWidth() else Modifier.contentWidth())
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -132,15 +137,21 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
  * weigh the same (R-END-2), give all of them the same value.
  */
 @Composable
-fun LargeButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, prominent: Boolean = true) {
+fun LargeButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    prominent: Boolean = true,
+    enabled: Boolean = true
+) {
     val sized = modifier.fillMaxWidth().heightIn(min = ButtonDefaults.MediumContainerHeight)
     val label: @Composable () -> Unit = {
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
     if (prominent) {
-        Button(onClick = onClick, shapes = ButtonDefaults.shapes(), modifier = sized) { label() }
+        Button(onClick = onClick, shapes = ButtonDefaults.shapes(), modifier = sized, enabled = enabled) { label() }
     } else {
-        FilledTonalButton(onClick = onClick, shapes = ButtonDefaults.shapes(), modifier = sized) { label() }
+        FilledTonalButton(onClick, ButtonDefaults.shapes(), sized, enabled) { label() }
     }
 }
 
@@ -190,13 +201,17 @@ private fun Choice(text: String, selected: Boolean, modifier: Modifier, onSelect
 
 /** A piece of the game table, lit softly from above. */
 @Composable
-fun FeltPanel(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+fun FeltPanel(
+    modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.extraLarge,
+    content: @Composable BoxScope.() -> Unit
+) {
     // Read from the scheme, so that a theme chosen by hand counts too.
     val dark = MaterialTheme.colorScheme.surface.luminance() < DARK_BELOW
     val felt = if (dark) FeltDark else FeltLight
     Box(
         modifier
-            .clip(MaterialTheme.shapes.extraLarge)
+            .clip(shape)
             .background(Brush.radialGradient(listOf(lerp(felt, Color.White, FELT_SHEEN), felt))),
         content = content
     )

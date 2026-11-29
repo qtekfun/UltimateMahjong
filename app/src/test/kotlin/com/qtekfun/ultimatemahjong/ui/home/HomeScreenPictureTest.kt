@@ -39,7 +39,7 @@ class HomeScreenPictureTest {
         compose.setContent {
             UltimateMahjongTheme(dynamicColor = dynamicColor) {
                 HomeScreen(
-                    onStart = { _, _ -> },
+                    onFreeMode = {},
                     onContinue = onContinue.takeIf { canContinue },
                     path = PathEntry(level = 12, onContinue = {}, onList = {})
                 )

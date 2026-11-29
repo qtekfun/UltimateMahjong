@@ -32,6 +32,9 @@ internal class GameSession(private val autosave: GameAutosave?, private val cloc
     private var typedSeed = false
     private var startedAt = 0L
 
+    /** Adds to [state] what is known about the game it shows. */
+    fun describe(state: GameUiState.Playing) = state.copy(origin = origin, typedSeed = typedSeed)
+
     fun start(from: LevelOrigin?, typed: Boolean) {
         origin = from
         typedSeed = typed

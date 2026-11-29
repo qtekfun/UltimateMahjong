@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: UltimateMahjong contributors
+
+package com.qtekfun.ultimatemahjong.ui.free
+
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
+import com.qtekfun.ultimatemahjong.data.NewGame
+import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
+import com.qtekfun.ultimatemahjong.engine.format.parseSeed
+
+private const val DEFAULT_DIFFICULTY = 5
+private const val CLASSIC_PREFIX = "classic:"
+
+/**
+ * What the player has chosen on the free mode setup (R-MODE-4), with the fields as typed. A null [layoutId] is a
+ * procedural layout.
+ */
+data class FreeSetup(
+    val difficultyText: String = "$DEFAULT_DIFFICULTY",
+    val layoutId: String? = null,
+    val randomSeed: Boolean = true,
+    val seedText: String = ""
+) {
+    /** Any whole number from 1 up, or null. */
+    val difficulty: Int? get() = difficultyText.toIntOrNull()?.takeIf { it >= 1 }
+
+    /** The typed seed, decimal or as written in level files ("0x…"), or null if it is neither. */
+    val typedSeed: Long? get() = parseSeed(seedText.trim()) ?: seedText.trim().toLongOrNull()
+
+    val complete: Boolean get() = difficulty != null && (randomSeed || typedSeed != null)
+
+    /** The game of these choices, or null while they are incomplete. [newSeed] is asked only for a random seed. */
+    fun toGame(newSeed: () -> Long, largeBoards: Boolean = false): NewGame? {
+        val level = difficulty
+        val seed = if (randomSeed) null else typedSeed
+        return if (level == null || !complete) {
+            null
+        } else {
+            NewGame(level, seed ?: newSeed(), layoutId, typedSeed = !randomSeed, largeBoards = largeBoards)
+        }
+    }
+
+    companion object {
+        /** The choices that led to a free game, so that the setup can offer them again (R-END-3). */
+        fun of(origin: LevelOrigin?, typed: Boolean): FreeSetup {
+            val seed = origin?.seed?.let(::parseSeed).takeIf { typed }
+            return FreeSetup(
+                difficultyText = "${origin?.difficulty ?: DEFAULT_DIFFICULTY}",
+                layoutId = origin?.layout?.takeIf { it.startsWith(CLASSIC_PREFIX) }?.removePrefix(CLASSIC_PREFIX),
+                randomSeed = seed == null,
+                seedText = seed?.toString().orEmpty()
+            )
+        }
+
+        val Saver: Saver<FreeSetup, Any> = listSaver(
+            save = { listOf(it.difficultyText, it.layoutId, it.randomSeed, it.seedText) },
+            restore = {
+                FreeSetup(
+                    difficultyText = it[0] as String,
+                    layoutId = it[1] as String?,
+                    randomSeed = it[2] as Boolean,
+                    seedText = it[3] as String
+                )
+            }
+        )
+    }
+}

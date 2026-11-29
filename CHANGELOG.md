@@ -6,13 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Free mode setup: any difficulty (typed, or a slider up to 100), a random shape or one of the 72 classic
+  layouts picked from a list with their shapes, and a random or typed seed.
 - Path mode: an endless sequence of levels, the same on every device, with *Continue path* on the home screen.
   Only solving the current level moves on. Solved levels are listed with their date and can be played again.
 - A history of games, kept on the device: every solved or given up game with its mode, difficulty, seed, layout,
   dates, active time, hints, undos and result. Nothing of it is shown during play. The saved game of earlier
   versions is kept when the database is upgraded.
 - Home screen in place of the provisional start screen: a still picture of tiles on felt, Continue when there is a
-  game to go back to, and a free mode card to choose difficulty and layout.
+  game to go back to, and free mode.
 - A Material 3 Expressive theme for the whole app, light and dark, in jade colours, serif titles, rounded shapes
   and shared buttons, cards and choice groups.
 - The time actually spent on a game is measured while the app is in the foreground and kept with the saved game. It is

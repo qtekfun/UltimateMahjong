@@ -37,7 +37,7 @@ class CoveredGameTest {
 
     @Test
     fun timeDoesNotCountWhileAnotherScreenCoversTheGame() {
-        val path = (RuntimeEnvironment.getApplication() as UltimateMahjongApp).container.path
+        val container = (RuntimeEnvironment.getApplication() as UltimateMahjongApp).container
         val model = GameViewModel(
             levels = { _: NewGame -> board },
             autosave = store.autosave(),
@@ -46,7 +46,7 @@ class CoveredGameTest {
         lateinit var nav: NavHostController
         compose.setContent {
             nav = rememberNavController()
-            AppNavigation(model, path, { 1 }, nav)
+            AppNavigation(model, container, nav)
         }
         compose.waitForIdle()
         compose.runOnUiThread { model.play(board) }

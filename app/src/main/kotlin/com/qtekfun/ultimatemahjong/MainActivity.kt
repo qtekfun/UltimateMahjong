@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             UltimateMahjongTheme {
-                AppNavigation(game, container.path, container::newSeed)
+                AppNavigation(game, container)
             }
         }
     }

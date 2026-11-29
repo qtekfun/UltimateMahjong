@@ -4,9 +4,6 @@
 package com.qtekfun.ultimatemahjong.ui.home
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -28,16 +25,18 @@ class HomeScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val started = mutableListOf<Pair<Int, String?>>()
-    private var continued = 0
+    private val chosen = mutableListOf<String>()
 
-    private fun show(canContinue: Boolean = false) {
-        val onContinue: () -> Unit = { continued++ }
+    private fun show(canContinue: Boolean = false, level: Int? = null) {
+        val onContinue: () -> Unit = { chosen += "continue" }
         compose.setContent {
             UltimateMahjongTheme {
                 HomeScreen(
-                    onStart = { difficulty, layout -> started += difficulty to layout },
-                    onContinue = onContinue.takeIf { canContinue }
+                    onFreeMode = { chosen += "free" },
+                    onContinue = onContinue.takeIf { canContinue },
+                    path = level?.let {
+                        PathEntry(it, { chosen += "path" }, { chosen += "list" }.takeIf { _ -> level > 1 })
+                    }
                 )
             }
         }
@@ -49,91 +48,48 @@ class HomeScreenTest {
 
     @Test
     fun withoutASavedGameThereIsNothingToContinue() {
-        show()
+        show(level = 1)
 
         node("Continue game").assertDoesNotExist()
+        node("Solved levels").assertDoesNotExist()
         node("Free mode").assertIsDisplayed()
-        node("Play").assertIsDisplayed()
         // Destinations that do not exist yet are not offered.
         listOf("Statistics", "Import", "Settings").forEach { node(it).assertDoesNotExist() }
     }
 
     @Test
-    fun aSavedGameCanBeContinued() {
-        show(canContinue = true)
+    fun everyChoiceLeadsWhereItSays() {
+        show(canContinue = true, level = 8)
 
         click("Continue game")
+        click("Continue path (level 8)")
+        click("Free mode")
+        click("Solved levels")
 
-        assertEquals(1, continued)
-        assertEquals(emptyList<Pair<Int, String?>>(), started)
-    }
-
-    @Test
-    fun playStartsWithTheDefaultsAndThenWithTheChoices() {
-        show()
-
-        click("Play")
-        click("40")
-        click("Turtle")
-        click("Play")
-        click("Random shape")
-        click("Play")
-
-        assertEquals(listOf(5 to null, 40 to "turtle", 40 to null), started)
-    }
-
-    @Test
-    fun exactlyOneOptionOfEachChoiceIsOn() {
-        show()
-        node("5").assertIsOn()
-        node("Random shape").assertIsOn()
-
-        click("20")
-        // Choosing it again does not turn it off.
-        click("20")
-
-        node("20").assertIsOn()
-        node("5").assertIsOff()
-        node("Turtle").assertIsOff()
-    }
-
-    @Test
-    fun theChoicesSurviveARecreation() {
-        val restoration = StateRestorationTester(compose)
-        restoration.setContent { HomeScreen(onStart = { difficulty, layout -> started += difficulty to layout }) }
-        click("80")
-        click("Turtle")
-
-        restoration.emulateSavedInstanceStateRestore()
-
-        node("80").assertIsOn()
-        node("Turtle").assertIsOn()
-        click("Play")
-        assertEquals(listOf(80 to "turtle"), started)
+        assertEquals(listOf("continue", "path", "free", "list"), chosen)
     }
 
     @Test
     @Config(qualifiers = "w800dp-h360dp-land-xhdpi")
     fun everythingCanBeReachedInLandscape() {
-        show(canContinue = true)
+        show(canContinue = true, level = 8)
 
-        node("Continue game").assertIsDisplayed()
-        click("150")
-        click("Play")
+        click("Continue game")
+        click("Solved levels")
 
-        assertEquals(listOf(150 to null), started)
+        assertEquals(listOf("continue", "list"), chosen)
     }
 
     @Test
     @Config(qualifiers = "es-w320dp-h480dp-xhdpi")
-    fun aSmallScreenScrollsToPlayInSpanish() {
-        show(canContinue = true)
+    fun aSmallScreenScrollsToEverythingInSpanish() {
+        show(canContinue = true, level = 8)
 
         click("Continuar la partida")
-        click("Tortuga")
-        click("Jugar")
+        click("Continuar el camino (nivel 8)")
+        click("Modo libre")
+        click("Niveles resueltos")
 
-        assertEquals(1, continued)
-        assertEquals(listOf(5 to "turtle"), started)
+        assertEquals(listOf("continue", "path", "free", "list"), chosen)
     }
 }

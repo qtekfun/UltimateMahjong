@@ -6,11 +6,25 @@
 <resources>
     <string name="home_continue">Continuar la partida</string>
     <string name="home_free_mode">Modo libre</string>
-    <string name="home_difficulty">Dificultad</string>
-    <string name="home_layout">Tablero</string>
-    <string name="home_layout_procedural">Forma aleatoria</string>
-    <string name="home_layout_turtle">Tortuga</string>
-    <string name="home_play">Jugar</string>
+    <string name="free_difficulty">Dificultad</string>
+    <string name="free_difficulty_help">El deslizador llega hasta 100; puedes escribir un número mayor.</string>
+    <string name="free_difficulty_error">Escribe 1 o más.</string>
+    <string name="free_layout">Tablero</string>
+    <string name="free_layout_procedural">Forma aleatoria</string>
+    <string name="free_layout_classic">Clásico</string>
+    <string name="free_layout_change">Cambiar</string>
+    <string name="free_seed">Semilla</string>
+    <string name="free_seed_random">Aleatoria</string>
+    <string name="free_seed_typed">Escrita</string>
+    <string name="free_seed_help">La misma semilla, dificultad y tablero dan el mismo nivel.</string>
+    <string name="free_seed_error">Escribe un número entero.</string>
+    <string name="free_play">Jugar</string>
+    <string name="layouts_title">Tableros clásicos</string>
+    <plurals name="tile_count">
+        <item quantity="one">%1$d ficha</item>
+        <item quantity="many">%1$d fichas</item>
+        <item quantity="other">%1$d fichas</item>
+    </plurals>
     <string name="game_preparing">Preparando el nivel…</string>
     <string name="game_exit">Salir</string>
     <string name="game_restart">Reiniciar</string>
