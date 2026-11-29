@@ -17,6 +17,7 @@ import com.qtekfun.ultimatemahjong.data.ExportCache
 import com.qtekfun.ultimatemahjong.data.GameAutosave
 import com.qtekfun.ultimatemahjong.data.GameDatabase
 import com.qtekfun.ultimatemahjong.data.GeneratedLevels
+import com.qtekfun.ultimatemahjong.data.ImportedLevels
 import com.qtekfun.ultimatemahjong.data.LevelExports
 import com.qtekfun.ultimatemahjong.data.LevelSource
 import com.qtekfun.ultimatemahjong.data.MIGRATION_1_2
@@ -61,6 +62,8 @@ class AppContainer(context: Context) {
         ),
         settingsScope
     )
+
+    val imported = ImportedLevels(database.importedLevels())
 
     val documents = Documents(application.contentResolver)
 

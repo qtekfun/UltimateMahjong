@@ -14,6 +14,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   third-party software.
 - Export of a level as a file, from the game and the end screen: save it with the system file picker or share it. The
   app needs no permission for either.
+- Export of a range of up to 500 path levels as one level pack.
+- Import of level and pack files, from *Import* on the home screen. Every file is checked first, and a refused one says
+  why. Imported levels are listed, played like free levels, exported again or deleted.
 
 ## [0.7.0] - 2026-11-29
 

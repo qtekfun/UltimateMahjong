@@ -29,10 +29,12 @@ import com.qtekfun.ultimatemahjong.ui.free.FreeSetup
 import com.qtekfun.ultimatemahjong.ui.free.freeMode
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
 import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
+import com.qtekfun.ultimatemahjong.ui.home.HomeEntries
 import com.qtekfun.ultimatemahjong.ui.home.HomeScreen
 import com.qtekfun.ultimatemahjong.ui.home.PathEntry
 import com.qtekfun.ultimatemahjong.ui.io.ExportDialogs
 import com.qtekfun.ultimatemahjong.ui.io.exportViewModel
+import com.qtekfun.ultimatemahjong.ui.io.files
 import com.qtekfun.ultimatemahjong.ui.path.PathListScreen
 import com.qtekfun.ultimatemahjong.ui.settings.SettingsFlow
 
@@ -70,6 +72,7 @@ fun AppNavigation(
         composable(Routes.SETTINGS) {
             SettingsFlow(current.value, container.settings) { nav.popBackStack(Routes.HOME, inclusive = false) }
         }
+        files(nav, game, container, export)
         composable(Routes.GAME) {
             GameDestination(nav, GameModels(game, export), state.value, setup, current.value)
         }
@@ -104,7 +107,10 @@ private fun NavGraphBuilder.home(
     HomeScreen(
         onFreeMode = { nav.navigate(Routes.FREE) { launchSingleTop = true } },
         onContinue = game::resume.takeIf { otherGame },
-        onSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
+        entries = HomeEntries(
+            onImport = { nav.navigate(Routes.FILES) { launchSingleTop = true } },
+            onSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } }
+        ),
         path = level?.let {
             PathEntry(
                 level = it,

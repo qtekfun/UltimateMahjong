@@ -11,4 +11,5 @@ object Routes {
     const val LAYOUTS = "layouts"
     const val GAME = "game"
     const val SETTINGS = "settings"
+    const val FILES = "files"
 }

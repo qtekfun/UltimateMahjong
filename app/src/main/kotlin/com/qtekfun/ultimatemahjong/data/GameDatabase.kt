@@ -60,6 +60,8 @@ abstract class GameDatabase : RoomDatabase() {
 
     abstract fun path(): PathDao
 
+    abstract fun importedLevels(): ImportedLevelDao
+
     companion object {
         const val NAME = "ultimatemahjong.db"
     }

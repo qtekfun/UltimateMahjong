@@ -114,4 +114,64 @@
     <string name="export_name_free">Free level, difficulty %1$d</string>
     <string name="export_name_other">Level</string>
     <string name="game_export">Export</string>
+    <string name="home_import">Import</string>
+    <string name="files_title">Import and export</string>
+    <string name="files_import_title">Import</string>
+    <string name="files_import_help">Level and level pack files made by UltimateMahjong.</string>
+    <string name="files_import_levels">Import levels</string>
+    <string name="files_pack_title">Export path levels</string>
+    <string name="files_pack_help">Up to 500 levels in one file.</string>
+    <string name="files_pack_from">From level</string>
+    <string name="files_pack_to">To level</string>
+    <string name="files_pack_error">Choose 1 to 500 levels, from level 1 up.</string>
+    <string name="files_pack_export">Export pack</string>
+    <string name="files_pack_name">Path %1$d–%2$d</string>
+    <string name="files_imported_title">Imported levels</string>
+    <string name="files_imported_empty">Levels you import will be listed here.</string>
+    <string name="files_imported_unnamed">Imported level</string>
+    <string name="files_difficulty">Difficulty %1$d</string>
+    <string name="files_unverified">Not verified: it could not be checked that it can be solved.</string>
+    <string name="files_play">Play</string>
+    <string name="files_export">Export</string>
+    <string name="files_delete">Delete</string>
+    <string name="files_delete_question">Delete “%1$s”?</string>
+    <string name="import_reading">Checking the file…</string>
+    <string name="import_duplicates_skip">Skip them</string>
+    <string name="import_duplicates_replace">Replace them</string>
+    <string name="import_unreadable">The file could not be read.</string>
+    <string name="import_file_too_large">The file is too large.</string>
+    <string name="problem_not_json">This is not a valid JSON file.</string>
+    <string name="problem_too_large">The file holds more than this device can read.</string>
+    <string name="problem_unknown_format">This is not a file of the expected kind.</string>
+    <string name="problem_newer_version">Made with a newer version of the app.</string>
+    <string name="problem_malformed">The file is damaged: something is missing or has the wrong type.</string>
+    <string name="problem_size_mismatch">Positions and tiles differ in number (positions: %1$d, tiles: %2$d).</string>
+    <string name="problem_bad_position">Position %1$d is not made of three numbers.</string>
+    <string name="problem_tile_count">The number of tiles must be even, from 2 to 576. It is %1$d.</string>
+    <string name="problem_out_of_range">Position %1$d is outside the board.</string>
+    <string name="problem_duplicate_position">These two positions are the same: %1$d, %2$d.</string>
+    <string name="problem_overlap">Two tiles overlap on the same layer: %1$d, %2$d.</string>
+    <string name="problem_unsupported">Nothing supports tile %1$d.</string>
+    <string name="problem_unknown_face">Unknown face on tile %1$d: %2$s</string>
+    <string name="problem_unpaired_face">The tiles of face %1$s cannot all be paired: there is an odd number.</string>
+    <string name="problem_unpaired_flowers">There is an odd number of flower tiles.</string>
+    <string name="problem_unsolvable">This level cannot be solved.</string>
+    <string name="problem_level_count">A pack must hold 1 to 2000 levels. It holds: %1$d.</string>
+    <string name="problem_in_pack">Level %1$d of the pack: %2$s</string>
+    <plurals name="import_added">
+        <item quantity="one">%1$d level imported.</item>
+        <item quantity="other">%1$d levels imported.</item>
+    </plurals>
+    <plurals name="import_skipped">
+        <item quantity="one">%1$d level was already imported and was skipped.</item>
+        <item quantity="other">%1$d levels were already imported and were skipped.</item>
+    </plurals>
+    <plurals name="import_unverified">
+        <item quantity="one">%1$d level could not be checked and is marked as not verified.</item>
+        <item quantity="other">%1$d levels could not be checked and are marked as not verified.</item>
+    </plurals>
+    <plurals name="import_duplicates">
+        <item quantity="one">%1$d of these levels is already imported.</item>
+        <item quantity="other">%1$d of these levels are already imported.</item>
+    </plurals>
 </resources>

@@ -34,6 +34,7 @@ class HomeScreenTest {
                 HomeScreen(
                     onFreeMode = { chosen += "free" },
                     onContinue = onContinue.takeIf { canContinue },
+                    entries = HomeEntries(onImport = { chosen += "import" }),
                     path = level?.let {
                         PathEntry(it, { chosen += "path" }, { chosen += "list" }.takeIf { _ -> level > 1 })
                     }
@@ -54,13 +55,13 @@ class HomeScreenTest {
         node("Solved levels").assertDoesNotExist()
         node("Free mode").assertIsDisplayed()
         // Destinations that do not exist yet are not offered.
-        listOf("Statistics", "Import").forEach { node(it).assertDoesNotExist() }
+        listOf("Statistics").forEach { node(it).assertDoesNotExist() }
     }
 
     @Test
     fun theSettingsAreOffered() {
         var opened = 0
-        compose.setContent { HomeScreen(onFreeMode = {}, onSettings = { opened++ }) }
+        compose.setContent { HomeScreen(onFreeMode = {}, entries = HomeEntries(onSettings = { opened++ })) }
 
         click("Settings")
 
@@ -74,9 +75,10 @@ class HomeScreenTest {
         click("Continue game")
         click("Continue path (level 8)")
         click("Free mode")
+        click("Import")
         click("Solved levels")
 
-        assertEquals(listOf("continue", "path", "free", "list"), chosen)
+        assertEquals(listOf("continue", "path", "free", "import", "list"), chosen)
     }
 
     @Test

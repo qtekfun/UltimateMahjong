@@ -10,6 +10,9 @@ import com.qtekfun.ultimatemahjong.engine.model.Face
 sealed interface ImportProblem {
     data object NotJson : ImportProblem
 
+    /** More in the file than can be read on a phone. */
+    data object TooLarge : ImportProblem
+
     data object UnknownFormat : ImportProblem
 
     /** "Made with a newer version". */

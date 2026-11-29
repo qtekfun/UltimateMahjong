@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: UltimateMahjong contributors
+
+package com.qtekfun.ultimatemahjong.ui.io
+
+import android.content.res.Resources
+import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.engine.format.validation.ImportProblem
+import com.qtekfun.ultimatemahjong.engine.layout.LayoutProblem
+
+/** A face id quoted from a file is shown only this far. */
+private const val QUOTED = 12
+
+/*
+ * The message of every way a file can be refused (design §7.3). They name the rule that failed and, where it helps,
+ * which tile, position or level of the file, counting from 1.
+ */
+
+internal fun Resources.message(failure: ImportFailure): String = when (failure) {
+    ImportFailure.Unreadable -> getString(R.string.import_unreadable)
+    ImportFailure.FileTooLarge -> getString(R.string.import_file_too_large)
+    is ImportFailure.Invalid -> message(failure.problem)
+}
+
+// A flat list with one branch for each problem; splitting it would only hide which are covered.
+@Suppress("CyclomaticComplexMethod")
+internal fun Resources.message(problem: ImportProblem): String = when (problem) {
+    ImportProblem.NotJson -> getString(R.string.problem_not_json)
+
+    ImportProblem.TooLarge -> getString(R.string.problem_too_large)
+
+    ImportProblem.UnknownFormat -> getString(R.string.problem_unknown_format)
+
+    is ImportProblem.NewerVersion -> getString(R.string.problem_newer_version)
+
+    ImportProblem.Malformed -> getString(R.string.problem_malformed)
+
+    is ImportProblem.SizeMismatch -> getString(R.string.problem_size_mismatch, problem.positions, problem.tiles)
+
+    is ImportProblem.BadPosition -> getString(R.string.problem_bad_position, problem.index + 1)
+
+    is ImportProblem.BadLayout -> message(problem.problem)
+
+    is ImportProblem.UnknownFace ->
+        getString(R.string.problem_unknown_face, problem.index + 1, problem.face.take(QUOTED))
+
+    is ImportProblem.UnpairedFace -> getString(R.string.problem_unpaired_face, problem.face.id)
+
+    ImportProblem.UnpairedFlowers -> getString(R.string.problem_unpaired_flowers)
+
+    ImportProblem.Unsolvable -> getString(R.string.problem_unsolvable)
+
+    is ImportProblem.BadLevelCount -> getString(R.string.problem_level_count, problem.count)
+
+    is ImportProblem.InPack -> getString(R.string.problem_in_pack, problem.level + 1, message(problem.problem))
+}
+
+internal fun Resources.message(problem: LayoutProblem): String = when (problem) {
+    is LayoutProblem.BadTileCount -> getString(R.string.problem_tile_count, problem.count)
+
+    is LayoutProblem.OutOfRange -> getString(R.string.problem_out_of_range, problem.index + 1)
+
+    is LayoutProblem.DuplicatePosition ->
+        getString(R.string.problem_duplicate_position, problem.first + 1, problem.second + 1)
+
+    is LayoutProblem.SameLayerOverlap -> getString(R.string.problem_overlap, problem.first + 1, problem.second + 1)
+
+    is LayoutProblem.Unsupported -> getString(R.string.problem_unsupported, problem.index + 1)
+}

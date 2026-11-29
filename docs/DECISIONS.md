@@ -46,3 +46,9 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 37 | The exported file is written to a cache folder, the only one the file provider can show; one file is kept. | Sharing needs no permission, and the save survives the app being closed while the file picker is open. |
 | 38 | A path level in the history can be exported only if it was played with the current generator version. | Path games store no board (design §9.1); an older one would now come out different. |
 | 39 | `androidx.core:core-ktx` is declared, for `FileProvider`. | It is on the dependency list and was already part of the app. |
+| 40 | *Import* on the home screen opens *Import and export*: importing, the export of a pack of path levels and the Imported list. | R-AA-5 names the entry; R-EXP-2 asks for a pack but not where, and any range can be chosen, solved or not. |
+| 41 | Level and pack files are read up to 16 MB, and a file with more than three million values is refused before it is parsed. Names are cut to one line of 80 characters, and only known origin values are kept. | Imported files are not trusted; the limits are far above a pack of 2 000 levels. |
+| 42 | When some levels are imported already, the player chooses to skip or to replace them, once for the whole file. | Design §7.3 step 6 offers to skip; asking per level of a pack would be unusable. |
+| 43 | A game of an imported level has mode `imported` and no path number, and keeps its generator fields. *Continue* on its end screen goes back to the Imported list. | It must never move the path on, and an export of it still says how it was made (R-EXP-3). R-END-3 covers free mode only. |
+| 44 | Imported levels are stored rebuilt from their validated board; a level without a name takes that of its pack and a number, or shows as *Imported level*. | Nothing of a file is kept that the app does not understand. |
+| 45 | The file picker accepts any type. | Apps label JSON files in different ways; the content is checked anyway. |
