@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-29
+
 ### Added
 
 - End screen after solving a level, with difficulty, time, hints and undos, and two buttons of the same size and
@@ -98,7 +100,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - CI: six checks on pull requests and `main`, Dependabot, and Gradle dependency verification.
 - Release pipeline: signed APK published from `v*` tags, shrunk release build, version code derived from `appVersion`, store metadata.
 
-[Unreleased]: https://github.com/qtekfun/UltimateMahjong/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/qtekfun/UltimateMahjong/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.3.0...v0.4.0

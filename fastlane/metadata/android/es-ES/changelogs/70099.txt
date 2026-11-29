@@ -1,0 +1,1 @@
+Nuevo aspecto y pantalla de inicio, modo camino, modo libre con 72 tableros clásicos, pantalla final y tablero más grande.
