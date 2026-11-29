@@ -39,7 +39,8 @@ fun HomeScreen(
     onFreeMode: () -> Unit,
     modifier: Modifier = Modifier,
     onContinue: (() -> Unit)? = null,
-    path: PathEntry? = null
+    path: PathEntry? = null,
+    onSettings: () -> Unit = {}
 ) {
     Surface(modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.safeDrawingPadding()) {
@@ -47,12 +48,16 @@ fun HomeScreen(
             if (maxWidth > maxHeight) {
                 Row {
                     ScreenColumn(Modifier.weight(1f)) { Welcome() }
-                    ScreenColumn(Modifier.weight(1f)) { Choices(onFreeMode, onContinue, path) }
+                    ScreenColumn(Modifier.weight(1f)) {
+                        Choices(onFreeMode, onContinue, path)
+                        SettingsEntry(onSettings)
+                    }
                 }
             } else {
                 ScreenColumn(Modifier.fillMaxWidth()) {
                     Welcome()
                     Choices(onFreeMode, onContinue, path)
+                    SettingsEntry(onSettings)
                 }
             }
         }
@@ -69,6 +74,11 @@ private fun Welcome() {
         color = MaterialTheme.colorScheme.primary,
         textAlign = TextAlign.Center
     )
+}
+
+@Composable
+private fun SettingsEntry(onSettings: () -> Unit) {
+    TextButton(onClick = onSettings) { Text(stringResource(R.string.home_settings)) }
 }
 
 /** Only the first of the choices offered gets the strongest style. */

@@ -31,8 +31,8 @@ import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
 import com.qtekfun.ultimatemahjong.ui.board.BoardContent
 import com.qtekfun.ultimatemahjong.ui.board.BoardMarks
+import com.qtekfun.ultimatemahjong.ui.board.BoardStyle
 import com.qtekfun.ultimatemahjong.ui.board.BoardView
-import com.qtekfun.ultimatemahjong.ui.board.TileColors
 import com.qtekfun.ultimatemahjong.ui.board.felt
 
 /**
@@ -40,12 +40,17 @@ import com.qtekfun.ultimatemahjong.ui.board.felt
  * A solved game goes on to the end screen, which the caller shows.
  */
 @Composable
-fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Modifier) {
+fun GameScreen(
+    state: GameUiState,
+    actions: GameActions,
+    modifier: Modifier = Modifier,
+    style: BoardStyle = BoardStyle()
+) {
     BackHandler(onBack = actions.exit)
     ImmersiveMode()
     Surface(modifier.fillMaxSize()) {
         when (state) {
-            is GameUiState.Playing -> Playing(state, actions)
+            is GameUiState.Playing -> Playing(state, actions, style)
 
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -58,7 +63,7 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
 }
 
 @Composable
-private fun Playing(state: GameUiState.Playing, actions: GameActions) {
+private fun Playing(state: GameUiState.Playing, actions: GameActions, style: BoardStyle) {
     var confirmRestart by rememberSaveable { mutableStateOf(false) }
     // With the system bars hidden, what is left to keep clear of is the display cutout.
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -72,7 +77,8 @@ private fun Playing(state: GameUiState.Playing, actions: GameActions) {
             BoardView(
                 BoardContent(game.deal.board, game.present, BoardMarks(game.selected, game.hint, state.shake)),
                 onTap = actions.tap,
-                modifier = Modifier.fillMaxSize().felt(TileColors.Classic)
+                modifier = Modifier.fillMaxSize().felt(style.colors),
+                style = style
             )
         }
     }

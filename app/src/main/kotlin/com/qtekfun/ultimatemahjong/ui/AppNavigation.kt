@@ -13,6 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,6 +22,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.qtekfun.ultimatemahjong.data.AppSettings
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.di.AppContainer
 import com.qtekfun.ultimatemahjong.ui.free.FreeSetup
@@ -30,6 +32,7 @@ import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
 import com.qtekfun.ultimatemahjong.ui.home.HomeScreen
 import com.qtekfun.ultimatemahjong.ui.home.PathEntry
 import com.qtekfun.ultimatemahjong.ui.path.PathListScreen
+import com.qtekfun.ultimatemahjong.ui.settings.SettingsFlow
 
 private const val FADE_MILLIS = 220
 
@@ -38,7 +41,14 @@ private const val FADE_MILLIS = 220
  * does, also one restored when the app starts, and closes when the game is left.
  */
 @Composable
-fun AppNavigation(game: GameViewModel, container: AppContainer, nav: NavHostController = rememberNavController()) {
+fun AppNavigation(
+    game: GameViewModel,
+    container: AppContainer,
+    settings: AppSettings,
+    nav: NavHostController = rememberNavController()
+) {
+    // The destinations are built once, so they read the settings through a state.
+    val current = rememberUpdatedState(settings)
     val state = game.state.collectAsStateWithLifecycle()
     val currentLevel = container.path.currentLevel.collectAsStateWithLifecycle(null)
     val setup = rememberSaveable(stateSaver = FreeSetup.Saver) { mutableStateOf(FreeSetup()) }
@@ -52,9 +62,12 @@ fun AppNavigation(game: GameViewModel, container: AppContainer, nav: NavHostCont
         home(nav, game, state, currentLevel)
         pathList(nav, game, container)
         freeMode(nav, setup, container.classicLayouts) { choices ->
-            choices.toGame(container::newSeed)?.let(game::newGame)
+            choices.toGame(container::newSeed, current.value.largeBoards)?.let(game::newGame)
         }
-        composable(Routes.GAME) { GameDestination(nav, game, state.value, setup) }
+        composable(Routes.SETTINGS) {
+            SettingsFlow(current.value, container.settings) { nav.popBackStack(Routes.HOME, inclusive = false) }
+        }
+        composable(Routes.GAME) { GameDestination(nav, game, state.value, setup, current.value) }
     }
     val open = state.value !is GameUiState.Idle
     LaunchedEffect(open) {
@@ -85,6 +98,7 @@ private fun NavGraphBuilder.home(
     HomeScreen(
         onFreeMode = { nav.navigate(Routes.FREE) { launchSingleTop = true } },
         onContinue = game::resume.takeIf { otherGame },
+        onSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
         path = level?.let {
             PathEntry(
                 level = it,

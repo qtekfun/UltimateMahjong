@@ -54,7 +54,17 @@ class HomeScreenTest {
         node("Solved levels").assertDoesNotExist()
         node("Free mode").assertIsDisplayed()
         // Destinations that do not exist yet are not offered.
-        listOf("Statistics", "Import", "Settings").forEach { node(it).assertDoesNotExist() }
+        listOf("Statistics", "Import").forEach { node(it).assertDoesNotExist() }
+    }
+
+    @Test
+    fun theSettingsAreOffered() {
+        var opened = 0
+        compose.setContent { HomeScreen(onFreeMode = {}, onSettings = { opened++ }) }
+
+        click("Settings")
+
+        assertEquals(1, opened)
     }
 
     @Test

@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation.NavHostController
+import com.qtekfun.ultimatemahjong.data.AppSettings
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
@@ -24,6 +25,8 @@ import com.qtekfun.ultimatemahjong.ui.game.GameActions
 import com.qtekfun.ultimatemahjong.ui.game.GameScreen
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
 import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
+import com.qtekfun.ultimatemahjong.ui.game.rememberTileFeedback
+import com.qtekfun.ultimatemahjong.ui.game.withFeedback
 
 private const val END_FADE_MILLIS = 300
 
@@ -33,7 +36,8 @@ internal fun GameDestination(
     nav: NavHostController,
     game: GameViewModel,
     state: GameUiState,
-    setup: MutableState<FreeSetup>
+    setup: MutableState<FreeSetup>,
+    settings: AppSettings
 ) {
     // Resumed only while this screen is the one in front, so time does not count under another screen (design §9.4).
     LifecycleResumeEffect(game) {
@@ -52,6 +56,9 @@ internal fun GameDestination(
     }
     // A game that was just left stays as it was while the screen fades out.
     val shown = rememberLast(state.takeUnless { it is GameUiState.Idle }) ?: GameUiState.Preparing
+    // Held here, so that one sound pool lasts for the whole game.
+    val feedback = rememberTileFeedback(settings.tileSound, settings.haptics)
+    val playing = actions.withFeedback({ game.state.value }, feedback)
     AnimatedContent(
         targetState = shown,
         transitionSpec = { fadeIn(tween(END_FADE_MILLIS)) togetherWith fadeOut(tween(END_FADE_MILLIS)) },
@@ -60,7 +67,7 @@ internal fun GameDestination(
     ) { current ->
         val solved = current.solved()
         if (solved == null) {
-            GameScreen(current, actions)
+            GameScreen(current, playing, style = settings.boardStyle)
         } else {
             End(nav, game, solved, setup)
         }

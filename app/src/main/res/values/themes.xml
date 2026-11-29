@@ -5,8 +5,8 @@
 -->
 
 <resources>
-    <style name="Theme.UltimateMahjong" parent="android:Theme.DeviceDefault.DayNight">
-        <item name="android:windowActionBar">false</item>
-        <item name="android:windowNoTitle">true</item>
+    <!-- An AppCompat theme, which per-app languages on Android 12 need. Compose draws the app's own colours. -->
+    <style name="Theme.UltimateMahjong" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
     </style>
 </resources>

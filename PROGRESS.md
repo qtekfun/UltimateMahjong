@@ -36,6 +36,7 @@
 | T6.4 End screen | Done | [#47](https://github.com/qtekfun/UltimateMahjong/pull/47) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
+| T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
 
 ## Releases
 
@@ -134,11 +135,14 @@
   level moves the path on in the same transaction as its record. Active time follows the lifecycle of the game
   destination instead of the activity.
 - T6.3: the home screen leads to the setup, which keeps its choices while the app is open. `NewGame.largeBoards`
-  is ready for the *Large boards* setting; nothing sets it yet. The *Suggested* chip comes with T7.3.
+  carries the *Large boards* setting, set since T9.1. The *Suggested* chip comes with T7.3.
 - T6.4: replaces the solved notice. `EndScreen` takes `onExport`; Phase 8 passes it and the button wakes up.
 
 - Board art (part of T9.2, plus the visual pass in `docs/DECISIONS.md`): tile bodies, felt, Dark and High-contrast themes,
   index labels and dimming as a `BoardStyle`. The settings screen still has to choose them.
+- T9.1: `datastore-preferences` 1.3.0 and `appcompat` 1.8.0 added (both listed in design §2). Undo and the board style
+  now come from Settings; large boards reach free games. Decisions 26 to 33 in `docs/DECISIONS.md`. Not tried on a
+  device: how the click sounds and how the vibration feels.
 
 ## Open questions
 
