@@ -16,6 +16,9 @@ private const val ASPECT = 1.32f
 /** Thickness of a tile, as a fraction of its width. Each layer is shifted up and left by this much. */
 private const val DEPTH = 0.15f
 
+/** Room left around the tiles, in tile widths, so that the halo of a tile at the edge is not cut off. */
+private const val MARGIN = 0.12f
+
 /**
  * Where each tile of a layout goes inside an area of [size] pixels (design §10.1), fitted and centred. One grid unit is
  * half a tile.
@@ -39,10 +42,10 @@ class BoardGeometry(layout: Layout, size: Size) {
 
     init {
         // The bounds in tile widths.
-        val left = positions.minOfOrNull { unitLeft(it) } ?: 0f
-        val top = positions.minOfOrNull { unitTop(it) } ?: 0f
-        val width = (positions.maxOfOrNull { unitLeft(it) + 1 + DEPTH } ?: 1f) - left
-        val height = (positions.maxOfOrNull { unitTop(it) + ASPECT + DEPTH } ?: 1f) - top
+        val left = (positions.minOfOrNull { unitLeft(it) } ?: 0f) - MARGIN
+        val top = (positions.minOfOrNull { unitTop(it) } ?: 0f) - MARGIN
+        val width = (positions.maxOfOrNull { unitLeft(it) + 1 + DEPTH } ?: 1f) + MARGIN - left
+        val height = (positions.maxOfOrNull { unitTop(it) + ASPECT + DEPTH } ?: 1f) + MARGIN - top
         tileWidth = minOf(size.width / width, size.height / height)
         tileHeight = tileWidth * ASPECT
         depth = tileWidth * DEPTH

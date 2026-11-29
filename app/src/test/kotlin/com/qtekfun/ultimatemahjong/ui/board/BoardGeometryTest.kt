@@ -21,11 +21,12 @@ class BoardGeometryTest {
     fun fitsTheLayoutAndCentresIt() {
         val geometry = BoardGeometry(Layout(listOf(Position(0, 0, 0), Position(2, 0, 0))), area)
 
-        // Two tiles and one side face across: 2.12 tile widths.
-        assertEquals(1000f / 2.15f, geometry.tileWidth, DELTA)
+        // Two tiles, one side face and the room for the halo across: 2.39 tile widths.
+        assertEquals(1000f / 2.39f, geometry.tileWidth, DELTA)
         assertEquals(geometry.tileWidth * 1.32f, geometry.tileHeight, DELTA)
-        assertEquals(0f, geometry.front(0).left, DELTA)
-        assertEquals(geometry.tileWidth, geometry.front(1).left, DELTA)
+        val room = geometry.tileWidth * 0.12f
+        assertEquals(room, geometry.front(0).left, DELTA)
+        assertEquals(room + geometry.tileWidth, geometry.front(1).left, DELTA)
         val below = 1000f - geometry.front(0).bottom - geometry.depth
         assertEquals(geometry.front(0).top, below, DELTA)
     }
