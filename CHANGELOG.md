@@ -4,6 +4,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Store listing in English and Spanish, with the icon and phone screenshots drawn from the app by
+  `scripts/store-images.sh`.
+- A privacy policy (`docs/PRIVACY.md`) and a README for players and contributors.
+
+### Changed
+
+- New launcher icon, with its own shape for themed icons: there the old one showed as a plain block.
+
+### Removed
+
+- The app no longer asks the font provider of another app for an emoji font when it starts. A test keeps it that way.
+
 ## [0.10.0] - 2026-11-29
 
 ### Changed

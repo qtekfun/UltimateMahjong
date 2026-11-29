@@ -48,6 +48,7 @@
 | T8.3 Import levels and packs | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
 | T8.4 Import KMahjongg layouts | Done | [#56](https://github.com/qtekfun/UltimateMahjong/pull/56) |
 | T8.5 Backup | Done | [#59](https://github.com/qtekfun/UltimateMahjong/pull/59) |
+| T10.3 Store metadata, README, privacy | Done; screenshots await the owner's approval | [#63](https://github.com/qtekfun/UltimateMahjong/pull/63) |
 
 ## Releases
 
@@ -174,6 +175,10 @@
   screens to it. Decisions 70 to 76 in `docs/DECISIONS.md`. Not tried with TalkBack on a device.
   The statistics, import and export screens and their dialogs are covered too.
 - T9.4: Spanish strings reviewed (decision 77); `MissingTranslation` is a lint error.
+- T10.3: store texts, icon and six screenshots per language, drawn by `scripts/store-images.sh`; run it again when a
+  screen changes. T10.3 lets the owner approve them or give device screenshots instead. Also the privacy policy, the
+  README, a new launcher icon and the removal of the emoji2 initializer (decisions 78 to 81). The themed icon was not
+  tried on a device.
 
 ## Open questions
 

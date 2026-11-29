@@ -1,7 +1,32 @@
 Un Mahjong solitario que respeta tu tiempo.
 
-* Totalmente sin conexión: no pide permiso de red
-* Sin anuncios ni rastreo
-* Diseñado para no ser adictivo: sin rachas, premios ni notificaciones
+Despeja el tablero emparejando fichas libres. Todos los repartos generados tienen solución, y siempre hay otro.
 
-En desarrollo inicial.
+Juego
+
+* Modo camino: una sucesión sin fin de niveles numerados de dificultad creciente
+* Modo libre: elige la dificultad, una forma aleatoria o uno de los 72 tableros clásicos y, si quieres, la semilla
+* Pistas solo cuando las pides; deshacer desactivado, limitado o sin límite
+* La partida se guarda tras cada jugada
+* Estadísticas e historial de partidas, para volver a jugar un nivel
+* Exporta niveles como archivos e impórtalos
+* Importa archivos .layout de KMahjongg y juega con tus propios tableros
+* Guarda una copia de seguridad de todos tus datos en un archivo y restáurala
+
+Comodidad
+
+* Ampliar y desplazar, en vertical y en horizontal
+* Fichas clásicas, oscuras o de alto contraste, etiquetas opcionales en las esquinas y atenuado opcional de las fichas bloqueadas
+* Tema claro u oscuro
+* Compatible con lectores de pantalla: cada ficha se nombra y se indica si está libre o bloqueada
+* Las pantallas se adaptan a tamaños de letra grandes
+* En español y en inglés
+
+Privado y tranquilo
+
+* Totalmente sin conexión: no pide permiso de red
+* Sin anuncios, sin rastreo y sin cuentas
+* Diseñado para no ser adictivo: sin rachas, premios, logros, clasificaciones ni notificaciones, sin cronómetro en pantalla mientras juegas, y ningún nivel empieza solo
+* Sin sonido a menos que lo actives
+
+Software libre bajo la Licencia Pública General de GNU, versión 3 o posterior.

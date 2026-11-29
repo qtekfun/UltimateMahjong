@@ -34,6 +34,24 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <!--
+          appcompat brings emoji2, whose startup initializer asks the font provider of another app (one that may
+          download it) for an emoji font. The app has no use for it: the system font draws emoji. The other
+          initializers stay.
+
+          MissingClass is ignored because the provider comes from androidx.startup, which reaches the app only
+          through its libraries; the merged manifest has the class.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:ignore="MissingClass"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
         <!-- Lets the app chosen in the share sheet read the exported file. Nothing else is reachable. -->
         <provider
             android:name="androidx.core.content.FileProvider"
