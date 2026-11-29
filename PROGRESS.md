@@ -37,13 +37,13 @@
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 | T7.2 Statistics screen | Done | — |
-| T7.3 Suggested difficulty | Done | — |
-| T7.4 Reset statistics and path | Done | — |
+| T7.3 Suggested difficulty | Done | same PR as T7.2 |
+| T7.4 Reset statistics and path | Done | same PR as T7.2 |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
 | T9.5 About screen | Done | [#50](https://github.com/qtekfun/UltimateMahjong/pull/50) |
 | T8.1 Export a level | Done | [#51](https://github.com/qtekfun/UltimateMahjong/pull/51) |
 | T8.2 Export a level pack | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
-| T8.3 Import levels and packs | Done | — |
+| T8.3 Import levels and packs | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
 
 ## Releases
 
