@@ -162,7 +162,7 @@
 - T8.1: export is offered in the game menu and on the end screen; `ExportViewModel.record(record)` is the entry point
   for the history list of the statistics screen (decisions 36 to 39).
 - T8.2, T8.3: one screen, *Import and export*, holds both and the Imported list. Decisions 40 to 45.
-- T8.4: custom layouts are named `custom:<hash of the positions>` in games and level files. Decisions 57 to 59.
+- T8.4: custom layouts are named `custom:<hash of the positions>` in games and level files. Decisions 60 to 62.
 
 ## Open questions
 
