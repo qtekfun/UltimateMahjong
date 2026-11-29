@@ -32,6 +32,7 @@
 | T5.4 Auto-save and resume | Done | [#35](https://github.com/qtekfun/UltimateMahjong/pull/35) |
 | T6.1 Home screen | Done | [#43](https://github.com/qtekfun/UltimateMahjong/pull/43) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
+| T7.1 Game records | Done | — |
 
 ## Releases
 
@@ -120,14 +121,17 @@
   until the path exists (T6.2).
 - T6.1: shared theme and components live in `ui/theme`; new screens build on them. Jade is the default
   look; the wallpaper's dynamic colour becomes a setting in T9.1 (`docs/DECISIONS.md`).
+- T7.1: schema version 2 holds every table of design §9.1 in one migration, tested with Room's
+  `MigrationTestHelper` (`room-testing`, test only; the exported schemas are assets of debug builds). When records
+  are written is in `docs/DECISIONS.md`.
 
 - Board art (part of T9.2, plus the visual pass in `docs/DECISIONS.md`): tile bodies, felt, Dark and High-contrast themes,
   index labels and dimming as a `BoardStyle`. The settings screen still has to choose them.
 
 ## Open questions
 
-- T6.5: should *Restart* really reset the active time? The spec does not say; it matters for the end screen and for
-  statistics (R-STAT-1).
+- T6.5: should *Restart* really reset the active time? The spec does not say. Since T7.1 each attempt is recorded
+  with its own time before it is reset, so statistics lose nothing; the end screen shows the last attempt.
 - Bench monotonicity (generator version 3): the full run with 48 samples fails by a hair on the plateau (d 99-109 and
   127-136, see `calibration-v1.md`). Options: accept it as noise, use more samples, or compare only up to d = 100.
   The tolerance is unchanged; the CI smoke run passes.

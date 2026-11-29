@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- A history of games, kept on the device: every solved or given up game with its mode, difficulty, seed, layout,
+  dates, active time, hints, undos and result. Nothing of it is shown during play. The saved game of earlier
+  versions is kept when the database is upgraded.
 - Home screen in place of the provisional start screen: a still picture of tiles on felt, Continue when there is a
   game to go back to, and a free mode card to choose difficulty and layout.
 - A Material 3 Expressive theme for the whole app, light and dark, in jade colours, serif titles, rounded shapes

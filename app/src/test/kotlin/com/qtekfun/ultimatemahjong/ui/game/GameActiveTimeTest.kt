@@ -3,14 +3,10 @@
 
 package com.qtekfun.ultimatemahjong.ui.game
 
-import com.qtekfun.ultimatemahjong.data.GameAutosave
 import com.qtekfun.ultimatemahjong.data.NewGame
-import com.qtekfun.ultimatemahjong.data.SavedGame
-import com.qtekfun.ultimatemahjong.data.SavedGameStore
 import com.qtekfun.ultimatemahjong.engine.model.Face
 import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.UndoPolicy
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -23,20 +19,6 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class GameActiveTimeTest {
-    private class MemoryStore : SavedGameStore {
-        var saved: SavedGame? = null
-
-        override suspend fun load() = saved
-
-        override suspend fun save(game: SavedGame) {
-            saved = game
-        }
-
-        override suspend fun clear() {
-            saved = null
-        }
-    }
-
     private var now = 0L
     private val store = MemoryStore()
 
@@ -47,8 +29,8 @@ class GameActiveTimeTest {
         levels = { _: NewGame -> board },
         undoPolicy = UndoPolicy.Unlimited,
         background = Dispatchers.Unconfined,
-        autosave = GameAutosave(store, CoroutineScope(Dispatchers.Unconfined)),
-        clock = { now }
+        autosave = store.autosave(),
+        clock = GameClock({ now }, { now })
     )
 
     private fun started() = model().apply {

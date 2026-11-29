@@ -3,6 +3,7 @@
 
 package com.qtekfun.ultimatemahjong.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -23,7 +24,9 @@ data class SavedGameEntity(
     val hintsUsed: Int,
     val undosUsed: Int,
     val activeMs: Long,
-    val open: Boolean
+    val open: Boolean,
+    @ColumnInfo(defaultValue = "0") val startedAt: Long,
+    @ColumnInfo(defaultValue = "0") val typedSeed: Boolean
 )
 
 @Dao
@@ -39,9 +42,21 @@ interface SavedGameDao {
 }
 
 /** Schema changes need an explicit, tested migration (design §9.1). The schema is exported to app/schemas/. */
-@Database(entities = [SavedGameEntity::class], version = 1)
+@Database(
+    entities = [
+        SavedGameEntity::class,
+        GameRecord::class,
+        PathProgressEntity::class,
+        SolvedLevel::class,
+        ImportedLevelEntity::class,
+        CustomLayoutEntity::class
+    ],
+    version = 2
+)
 abstract class GameDatabase : RoomDatabase() {
     abstract fun savedGames(): SavedGameDao
+
+    abstract fun gameRecords(): GameRecordDao
 
     companion object {
         const val NAME = "ultimatemahjong.db"
@@ -50,19 +65,31 @@ abstract class GameDatabase : RoomDatabase() {
 
 class RoomSavedGameStore(private val dao: SavedGameDao) : SavedGameStore {
     override suspend fun load(): SavedGame? = dao.find()?.let {
-        SavedGame(it.level, it.history, it.redo, it.hintsUsed, it.undosUsed, it.activeMs, it.open)
+        SavedGame(
+            level = it.level,
+            history = it.history,
+            redo = it.redo,
+            hintsUsed = it.hintsUsed,
+            undosUsed = it.undosUsed,
+            activeMs = it.activeMs,
+            open = it.open,
+            startedAt = it.startedAt,
+            typedSeed = it.typedSeed
+        )
     }
 
     override suspend fun save(game: SavedGame) = dao.upsert(
         SavedGameEntity(
-            ONLY_ROW,
-            game.level,
-            game.history,
-            game.redo,
-            game.hintsUsed,
-            game.undosUsed,
-            game.activeMs,
-            game.open
+            id = ONLY_ROW,
+            level = game.level,
+            history = game.history,
+            redo = game.redo,
+            hintsUsed = game.hintsUsed,
+            undosUsed = game.undosUsed,
+            activeMs = game.activeMs,
+            open = game.open,
+            startedAt = game.startedAt,
+            typedSeed = game.typedSeed
         )
     )
 

@@ -16,3 +16,8 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 7 | *Dim blocked tiles* darkens the tile face; it stays off by default. | R-UI-3. |
 | 8 | The app's jade colours are the default look; the dynamic colour of Android is an option in Settings. | It matches the felt and the tiles. R-UI-1 still holds: dynamic colour is available. |
 | 9 | The theme uses Material 3 Expressive with the standard (non-bouncing) motion scheme. | A calm app (R-AA). |
+| 10 | A game is recorded once, when it ends for good: solved, restarted, or replaced by another game. *Exit* alone records nothing, because the game can be continued. | R-STAT-1 says finished or abandoned; recording each exit would count one game many times. |
+| 11 | A game in which nothing was done (no pair removed, no hint, no undo) is not recorded. | Opening a level and leaving it is not a game; it would distort the statistics. |
+| 12 | The result is *no pairs left* whenever the game given up had no matchable pair, however it was left; otherwise *exited*. | R-STAT-1 and design §9.3 need to tell a lost game from an unfinished one. |
+| 13 | `saved_game` gains the start time and whether the seed was typed. | Both are needed after the app is closed: for the record and for returning to the free mode setup (R-END-3). |
+| 14 | `room-testing` is added as a test dependency. | Design §9.1 asks for `MigrationTestHelper`, which lives there. |
