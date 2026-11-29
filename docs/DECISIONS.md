@@ -14,3 +14,5 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 5 | All artwork stays drawn in code, with no image assets or new libraries. | Clean-room rule, small APK, dependency list. |
 | 6 | Index labels read `D1`, `B3`, `C7`, `E`/`S`/`W`/`N`, `R`/`G`/`Wh`, `F1`, `S1`; the artwork moves down to make room. | R-UI-2 gives only some examples. |
 | 7 | *Dim blocked tiles* darkens the tile face; it stays off by default. | R-UI-3. |
+| 8 | The app's jade colours are the default look; the dynamic colour of Android is an option in Settings. | It matches the felt and the tiles. R-UI-1 still holds: dynamic colour is available. |
+| 9 | The theme uses Material 3 Expressive with the standard (non-bouncing) motion scheme. | A calm app (R-AA). |

@@ -5,12 +5,13 @@
 -->
 <resources>
     <string name="app_name" translatable="false">UltimateMahjong</string>
-    <string name="start_continue">Continue game</string>
-    <string name="start_difficulty">Difficulty</string>
-    <string name="start_layout">Layout</string>
-    <string name="start_layout_procedural">Random shape</string>
-    <string name="start_layout_turtle">Turtle</string>
-    <string name="start_play">Play</string>
+    <string name="home_continue">Continue game</string>
+    <string name="home_free_mode">Free mode</string>
+    <string name="home_difficulty">Difficulty</string>
+    <string name="home_layout">Layout</string>
+    <string name="home_layout_procedural">Random shape</string>
+    <string name="home_layout_turtle">Turtle</string>
+    <string name="home_play">Play</string>
     <string name="game_preparing">Preparing the level…</string>
     <string name="game_exit">Exit</string>
     <string name="game_restart">Restart</string>

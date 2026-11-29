@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Home screen in place of the provisional start screen: a still picture of tiles on felt, Continue when there is a
+  game to go back to, and a free mode card to choose difficulty and layout.
+- A Material 3 Expressive theme for the whole app, light and dark, in jade colours, serif titles, rounded shapes
+  and shared buttons, cards and choice groups.
 - The time actually spent on a game is measured while the app is in the foreground and kept with the saved game. It is
   not shown during play.
 - Tiles with visible thickness, a soft shadow and a felt table under them.

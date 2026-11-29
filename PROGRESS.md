@@ -30,6 +30,7 @@
 | T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
 | T5.3 Game screen | Done | [#34](https://github.com/qtekfun/UltimateMahjong/pull/34) |
 | T5.4 Auto-save and resume | Done | [#35](https://github.com/qtekfun/UltimateMahjong/pull/35) |
+| T6.1 Home screen | Done | [#43](https://github.com/qtekfun/UltimateMahjong/pull/43) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 
 ## Releases
@@ -114,6 +115,11 @@
 - T6.5: no schema change (the column already existed). Time counts while the activity is resumed and an unsolved game is
   open, including its dialogs; not while the level is generated. The UI state carries it only once the game is solved.
   A restart starts it again from zero, like the hint and undo counters (T2.4). Games saved before this have 0.
+- T6.1: the home screen lists only what works. Path mode, statistics, import and settings (R-AA-5) get their entry
+  with their own task. Until T6.3 the free mode card holds the provisional choices, and Continue reads "Continue game"
+  until the path exists (T6.2).
+- T6.1: shared theme and components live in `ui/theme`; new screens build on them. Jade is the default
+  look; the wallpaper's dynamic colour becomes a setting in T9.1 (`docs/DECISIONS.md`).
 
 - Board art (part of T9.2, plus the visual pass in `docs/DECISIONS.md`): tile bodies, felt, Dark and High-contrast themes,
   index labels and dimming as a `BoardStyle`. The settings screen still has to choose them.
