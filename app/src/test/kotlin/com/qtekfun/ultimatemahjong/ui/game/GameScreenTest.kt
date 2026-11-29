@@ -92,7 +92,7 @@ class GameScreenTest {
         tapTile(1)
         tapTile(2)
 
-        compose.onNodeWithText("Level solved").assertIsDisplayed()
+        assertEquals(GameStatus.Won, playing.game.status)
     }
 
     @Test

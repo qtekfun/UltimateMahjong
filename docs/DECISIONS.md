@@ -28,3 +28,7 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 19 | A typed seed is a whole number, decimal (64-bit, may be negative) or hexadecimal as written in level files (`0x…`). Words are not accepted. | Matches design §7.1 and needs no hashing rule that would have to be kept forever. |
 | 20 | The difficulty field takes up to nine digits. | No practical limit (R-MODE-4) that still fits the number type; the curve stops changing long before. |
 | 21 | Free mode starts at difficulty 5 and remembers its choices until the app is closed. | The suggestion of R-STAT-4 comes with T7.3; storing the choices would be one more setting. |
+| 22 | The two buttons of the end screen sit side by side, both in the quieter tonal style. | R-END-2: side by side neither comes first, and neither uses the strongest style. |
+| 23 | Until levels can be exported, *Export level* is shown disabled. | T6.4 asks for a placeholder; a button that does nothing when pressed would look broken. |
+| 24 | After a free game with a typed seed, the setup shows that seed in decimal, even if it was typed in hexadecimal. | It is the same number; the level file does not keep how it was typed. |
+| 25 | *Back* on the end screen does the same as *Exit*. | The solved level cannot be gone back to. |

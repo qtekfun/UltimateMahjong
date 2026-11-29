@@ -33,6 +33,7 @@
 | T6.1 Home screen | Done | [#43](https://github.com/qtekfun/UltimateMahjong/pull/43) |
 | T6.2 Path mode | Done | [#45](https://github.com/qtekfun/UltimateMahjong/pull/45) |
 | T6.3 Free mode setup | Done | [#46](https://github.com/qtekfun/UltimateMahjong/pull/46) |
+| T6.4 End screen | Done | — |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 
@@ -131,6 +132,7 @@
   destination instead of the activity.
 - T6.3: the home screen leads to the setup, which keeps its choices while the app is open. `NewGame.largeBoards`
   is ready for the *Large boards* setting; nothing sets it yet. The *Suggested* chip comes with T7.3.
+- T6.4: replaces the solved notice. `EndScreen` takes `onExport`; Phase 8 passes it and the button wakes up.
 
 - Board art (part of T9.2, plus the visual pass in `docs/DECISIONS.md`): tile bodies, felt, Dark and High-contrast themes,
   index labels and dimming as a `BoardStyle`. The settings screen still has to choose them.

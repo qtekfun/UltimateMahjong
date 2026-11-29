@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- End screen after solving a level, with difficulty, time, hints and undos, and two buttons of the same size and
+  style: *Continue* (the next path level, or back to the free mode setup) and *Exit*. Nothing is celebrated or
+  starts by itself. *Export level* is shown but not available yet.
 - Free mode setup: any difficulty (typed, or a slider up to 100), a random shape or one of the 72 classic
   layouts picked from a list with their shapes, and a random or typed seed.
 - Path mode: an endless sequence of levels, the same on every device, with *Continue path* on the home screen.

@@ -6,7 +6,7 @@ package com.qtekfun.ultimatemahjong
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
@@ -64,8 +64,9 @@ internal class AppDriver(private val compose: ComposeTestRule, val scenario: Act
     }
 
     fun leaveSolvedGame() {
-        // The solved notice and the control bar both have an exit button; the notice's is the last one.
-        compose.onAllNodesWithText("Exit").onLast().performClick()
+        waitFor("Export level")
+        compose.waitForIdle()
+        compose.onNodeWithText("Exit").performClick()
         compose.waitForIdle()
     }
 }
