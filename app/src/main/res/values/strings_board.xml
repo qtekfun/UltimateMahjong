@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: UltimateMahjong contributors
+
+  What screen readers say about the board (R-UI-5). None of it is shown.
+-->
+<resources>
+    <string name="face_dots">Dots %1$d</string>
+    <string name="face_bamboo">Bamboo %1$d</string>
+    <string name="face_characters">Characters %1$d</string>
+    <string name="face_wind_east">East wind</string>
+    <string name="face_wind_south">South wind</string>
+    <string name="face_wind_west">West wind</string>
+    <string name="face_wind_north">North wind</string>
+    <string name="face_dragon_red">Red dragon</string>
+    <string name="face_dragon_green">Green dragon</string>
+    <string name="face_dragon_white">White dragon</string>
+    <string name="face_flower">Flower</string>
+    <string name="face_season">Season</string>
+    <string name="face_hidden">Covered tile</string>
+    <string name="tile_free">%1$s, free</string>
+    <string name="tile_blocked">%1$s, blocked</string>
+    <string name="tile_hinted">%1$s, hint</string>
+    <string name="tile_action_select">select</string>
+    <string name="tile_action_deselect">deselect</string>
+    <string name="board_selected">Selected: %1$s</string>
+    <string name="board_deselected">Selection cleared</string>
+    <string name="board_blocked">Blocked: %1$s</string>
+    <string name="board_removed">Pair removed: %1$s and %2$s</string>
+    <string name="board_returned">Tiles back on the board</string>
+    <string name="board_hint">Hint: %1$s and %2$s</string>
+</resources>

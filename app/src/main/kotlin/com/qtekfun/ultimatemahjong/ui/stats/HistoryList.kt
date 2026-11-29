@@ -6,8 +6,8 @@ package com.qtekfun.ultimatemahjong.ui.stats
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -99,7 +99,7 @@ private fun Entry(record: GameRecord, layoutNames: Map<String, String>, date: St
 /** What can be done with the level of an entry. */
 @Composable
 private fun Buttons(record: GameRecord, title: String, date: String, actions: StatisticsActions) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
         actions.export?.let { export ->
             EntryButton(
                 stringResource(R.string.history_export),

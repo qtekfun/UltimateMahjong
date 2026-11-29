@@ -9,12 +9,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - A new look for the board: thicker tiles with soft shadows, redrawn artwork for all 42 faces, a woven felt that covers
   the whole screen and new controls with icons.
 - The four flower tiles now look identical, and so do the four season tiles: whatever makes a pair looks the same.
+- Screens, dialogs and the game controls adapt to large font sizes without cutting words or hiding anything.
+- The selection outline of the classic tiles has more contrast against the felt.
+- Spanish wording reviewed.
 
 ### Added
 
 - Import of KMahjongg `.layout` files as your own layouts, offered in the free mode layout list at any difficulty.
 - Backup of all the data in one file (settings, language, path progress, history, imported levels and layouts), and
   restoring it after asking, from *Import and export*.
+- Screen reader support on the board: every tile is named and said to be free or blocked, can be activated, and is read
+  row by row. Selection, removed pairs, the hint asked for and the "no pairs left" and end screens are announced.
 
 ## [0.8.0] - 2026-11-29
 

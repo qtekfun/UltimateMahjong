@@ -5,13 +5,13 @@ package com.qtekfun.ultimatemahjong.ui.io
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -43,8 +43,10 @@ import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.data.ClassicLayout
 import com.qtekfun.ultimatemahjong.data.ImportedItem
 import com.qtekfun.ultimatemahjong.engine.format.isPackRange
-import com.qtekfun.ultimatemahjong.ui.free.LayoutPreview
+import com.qtekfun.ultimatemahjong.ui.free.LayoutRow
+import com.qtekfun.ultimatemahjong.ui.free.RowAction
 import com.qtekfun.ultimatemahjong.ui.free.displayName
+import com.qtekfun.ultimatemahjong.ui.theme.DialogText
 import com.qtekfun.ultimatemahjong.ui.theme.LargeButton
 import com.qtekfun.ultimatemahjong.ui.theme.ScreenHeader
 import com.qtekfun.ultimatemahjong.ui.theme.SectionCard
@@ -54,6 +56,9 @@ import com.qtekfun.ultimatemahjong.ui.theme.contentWidth
 const val FILES_LIST_TAG = "files"
 
 private const val LEVEL_DIGITS = 9
+
+/** What a text button of Material keeps free at each side of its words. */
+private val TEXT_BUTTON_PADDING = 12.dp
 
 /** What the screen of imports and exports can do. */
 data class FilesActions(
@@ -193,7 +198,7 @@ private fun Level(level: ImportedItem, actions: FilesActions) {
             if (!level.verified) {
                 Text(stringResource(R.string.files_unverified), style = MaterialTheme.typography.bodySmall)
             }
-            Row {
+            FlowRow {
                 TextButton(onClick = { actions.play(level.id) }) { Text(stringResource(R.string.files_play)) }
                 TextButton(onClick = { actions.export(level.id) }) { Text(stringResource(R.string.files_export)) }
                 TextButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.files_delete)) }
@@ -222,25 +227,16 @@ private fun LazyListScope.customLayouts(layouts: List<ClassicLayout>, delete: (i
 private fun CustomLayout(layout: ClassicLayout, delete: (id: String) -> Unit) {
     val name = layout.displayName()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    val text = stringResource(R.string.files_delete)
     Card(
         Modifier.contentWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
     ) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            LayoutPreview(layout.layout, Modifier.size(width = 96.dp, height = 72.dp))
-            Column(Modifier.weight(1f)) {
-                Text(name, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    pluralStringResource(R.plurals.tile_count, layout.layout.size, layout.layout.size),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            TextButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.files_delete)) }
-        }
+        LayoutRow(
+            layout,
+            RowAction(text, TEXT_BUTTON_PADDING) { TextButton(onClick = { confirmDelete = true }) { Text(text) } },
+            Modifier.fillMaxWidth().padding(12.dp)
+        )
     }
     if (confirmDelete) {
         ConfirmDelete(name, { delete(layout.id) }) { confirmDelete = false }
@@ -248,10 +244,10 @@ private fun CustomLayout(layout: ClassicLayout, delete: (id: String) -> Unit) {
 }
 
 @Composable
-private fun ConfirmDelete(name: String, delete: () -> Unit, close: () -> Unit) {
+internal fun ConfirmDelete(name: String, delete: () -> Unit, close: () -> Unit) {
     AlertDialog(
         onDismissRequest = close,
-        text = { Text(stringResource(R.string.files_delete_question, name)) },
+        text = { DialogText(stringResource(R.string.files_delete_question, name)) },
         confirmButton = {
             TextButton(onClick = {
                 close()

@@ -44,7 +44,7 @@ data class TileColors(
             red = Color(0xFFB4231B),
             ink = Color(0xFF1D1B17),
             gold = Color(0xFFD29408),
-            selection = Color(0xFFFF8F00),
+            selection = Color(0xFFFF9E00),
             hint = Color(0xFF7B1FA2),
             feltCenter = Color(0xFF1C6B52),
             feltEdge = Color(0xFF08291F)

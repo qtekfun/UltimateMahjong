@@ -91,6 +91,7 @@ fun BoardView(
         val painter = rememberTileFacePainter()
         val scale = cacheScale(viewport.zoom)
         val topology = remember(layout) { Topology(layout) }
+        val grid = remember(geometry, topology) { BoardGrid(geometry, topology) }
         val dimmed = remember(content.present, topology, style.dimBlocked) {
             if (style.dimBlocked) blocked(topology, content.present) else emptySet()
         }
@@ -127,6 +128,7 @@ fun BoardView(
                 drawBoard(content, pen, motion, dimmed)
             }
         }
+        BoardSemantics(content, grid, { viewport.clamped(area) }, onTap)
     }
 }
 

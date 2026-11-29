@@ -40,6 +40,8 @@
 | T7.3 Suggested difficulty | Done | same PR as T7.2 |
 | T7.4 Reset statistics and path | Done | same PR as T7.2 |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
+| T9.3 Screen reader support and accessibility checks | Done | [#61](https://github.com/qtekfun/UltimateMahjong/pull/61) |
+| T9.4 Spanish translation and per-app language | Done | [#61](https://github.com/qtekfun/UltimateMahjong/pull/61) |
 | T9.5 About screen | Done | [#50](https://github.com/qtekfun/UltimateMahjong/pull/50) |
 | T8.1 Export a level | Done | [#51](https://github.com/qtekfun/UltimateMahjong/pull/51) |
 | T8.2 Export a level pack | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
@@ -166,6 +168,11 @@
 - T8.4: custom layouts are named `custom:<hash of the positions>` in games and level files. Decisions 60 to 62.
 - T8.5: no schema change. A new table, or a new setting, must be added to the backup (`BackupDao`, `BackupStore`,
   `SettingsRepository.asText`). Decisions 64 to 68. Not tried on a device: the system file picker and the share sheet.
+- T9.3: the board is still one canvas; `BoardSemantics` lays empty nodes over the tiles and moves them in the layer
+  phase. `ScreensAccessibilityTest` checks names, 48 dp targets and whole texts at font sizes 1, 1.5 and 2; add new
+  screens to it. Decisions 70 to 76 in `docs/DECISIONS.md`. Not tried with TalkBack on a device.
+  The statistics, import and export screens and their dialogs are covered too.
+- T9.4: Spanish strings reviewed (decision 77); `MissingTranslation` is a lint error.
 
 ## Open questions
 

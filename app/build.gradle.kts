@@ -88,6 +88,8 @@ android {
         warningsAsErrors = true
         abortOnError = true
         checkDependencies = true
+        // Every string exists in every language of the app (T9.4).
+        error += "MissingTranslation"
     }
 
     testOptions {

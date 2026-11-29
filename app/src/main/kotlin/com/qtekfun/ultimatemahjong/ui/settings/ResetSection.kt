@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.ui.theme.DialogText
 import com.qtekfun.ultimatemahjong.ui.theme.SectionCard
 
 private enum class Reset(val button: Int, val question: Int, val consequences: Int) {
@@ -39,7 +40,7 @@ internal fun ResetSection(resets: Resets) {
         AlertDialog(
             onDismissRequest = { asked = null },
             title = { Text(stringResource(reset.question)) },
-            text = { Text(stringResource(reset.consequences)) },
+            text = { DialogText(stringResource(reset.consequences)) },
             confirmButton = {
                 TextButton(onClick = {
                     asked = null

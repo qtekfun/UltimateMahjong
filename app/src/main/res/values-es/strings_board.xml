@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: UltimateMahjong contributors
+-->
+<resources>
+    <string name="face_dots">Círculos %1$d</string>
+    <string name="face_bamboo">Bambú %1$d</string>
+    <string name="face_characters">Caracteres %1$d</string>
+    <string name="face_wind_east">Viento del este</string>
+    <string name="face_wind_south">Viento del sur</string>
+    <string name="face_wind_west">Viento del oeste</string>
+    <string name="face_wind_north">Viento del norte</string>
+    <string name="face_dragon_red">Dragón rojo</string>
+    <string name="face_dragon_green">Dragón verde</string>
+    <string name="face_dragon_white">Dragón blanco</string>
+    <string name="face_flower">Flor</string>
+    <string name="face_season">Estación</string>
+    <string name="face_hidden">Ficha tapada</string>
+    <string name="tile_free">%1$s, libre</string>
+    <string name="tile_blocked">%1$s, bloqueada</string>
+    <string name="tile_hinted">%1$s, pista</string>
+    <string name="tile_action_select">seleccionar</string>
+    <string name="tile_action_deselect">quitar la selección</string>
+    <string name="board_selected">Seleccionada: %1$s</string>
+    <string name="board_deselected">Selección anulada</string>
+    <string name="board_blocked">Bloqueada: %1$s</string>
+    <string name="board_removed">Pareja retirada: %1$s y %2$s</string>
+    <string name="board_returned">Fichas devueltas al tablero</string>
+    <string name="board_hint">Pista: %1$s y %2$s</string>
+</resources>

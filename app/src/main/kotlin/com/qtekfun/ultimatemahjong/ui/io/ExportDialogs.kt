@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.ui.theme.DialogText
 import java.io.File
 
 /**
@@ -70,7 +71,7 @@ private fun Destination(file: File, onSave: () -> Unit, onShare: () -> Unit, onC
     AlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.export_title)) },
-        text = { Text(file.name) },
+        text = { DialogText(file.name) },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
                 TextButton(onClick = onSave) { Text(stringResource(R.string.export_save)) }
