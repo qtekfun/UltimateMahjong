@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Settings, reached from the home screen: undo (off, limited to 1, 3, 5 or 10, or unlimited), large boards, tile theme
+  with a preview, index labels, dimming of blocked tiles, light or dark theme, wallpaper colours (off by default), tile
+  sound (off by default), vibration and the language of the app.
+- An original soft tile click, synthesised by `scripts/synth-click.py`.
+
 ## [0.7.0] - 2026-11-29
 
 ### Added

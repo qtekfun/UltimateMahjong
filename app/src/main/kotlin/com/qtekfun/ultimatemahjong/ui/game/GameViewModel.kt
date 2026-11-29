@@ -62,7 +62,7 @@ sealed interface GameUiState {
 /** The game screen on top of the engine's reducer. All rules live in the engine. */
 class GameViewModel(
     private val levels: LevelSource,
-    private val undoPolicy: UndoPolicy = UndoPolicy.Unlimited,
+    undoPolicy: UndoPolicy = UndoPolicy.Unlimited,
     private val background: CoroutineDispatcher = Dispatchers.Default,
     private val autosave: GameAutosave? = null,
     clock: GameClock = GameClock()
@@ -71,6 +71,14 @@ class GameViewModel(
         if (autosave == null) GameUiState.Idle() else GameUiState.Preparing
     )
     val state: StateFlow<GameUiState> = mutableState.asStateFlow()
+
+    /** Follows the undo setting, also for a game already on screen. Undos already used count against a new limit. */
+    var undoPolicy: UndoPolicy = undoPolicy
+        set(value) {
+            field = value
+            val current = mutableState.value as? GameUiState.Playing ?: return
+            mutableState.value = playing(current.game, value, current.activeMs).copy(shake = current.shake)
+        }
 
     private var preparing: Job? = null
     private var hinting: Job? = null

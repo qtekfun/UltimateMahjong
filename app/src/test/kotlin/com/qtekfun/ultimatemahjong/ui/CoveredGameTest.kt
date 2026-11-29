@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.qtekfun.ultimatemahjong.UltimateMahjongApp
+import com.qtekfun.ultimatemahjong.data.AppSettings
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.engine.model.Face
 import com.qtekfun.ultimatemahjong.ui.game.GameClock
@@ -46,7 +47,7 @@ class CoveredGameTest {
         lateinit var nav: NavHostController
         compose.setContent {
             nav = rememberNavController()
-            AppNavigation(model, container, nav)
+            AppNavigation(model, container, AppSettings(), nav)
         }
         compose.waitForIdle()
         compose.runOnUiThread { model.play(board) }

@@ -4,6 +4,10 @@
 package com.qtekfun.ultimatemahjong.di
 
 import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import com.qtekfun.ultimatemahjong.data.ClassicLayouts
 import com.qtekfun.ultimatemahjong.data.GameAutosave
@@ -14,6 +18,7 @@ import com.qtekfun.ultimatemahjong.data.MIGRATION_1_2
 import com.qtekfun.ultimatemahjong.data.PathProgress
 import com.qtekfun.ultimatemahjong.data.RoomGameLog
 import com.qtekfun.ultimatemahjong.data.RoomSavedGameStore
+import com.qtekfun.ultimatemahjong.data.SettingsRepository
 import java.security.SecureRandom
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +42,17 @@ class AppContainer(context: Context) {
         RoomSavedGameStore(database.savedGames()),
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
         RoomGameLog(database)
+    )
+
+    private val settingsScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    val settings = SettingsRepository(
+        PreferenceDataStoreFactory.create(
+            corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+            scope = settingsScope,
+            produceFile = { application.preferencesDataStoreFile("settings") }
+        ),
+        settingsScope
     )
 
     /** Seeds of free games. The engine itself never reads a random source. */

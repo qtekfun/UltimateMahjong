@@ -32,3 +32,11 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 23 | Until levels can be exported, *Export level* is shown disabled. | T6.4 asks for a placeholder; a button that does nothing when pressed would look broken. |
 | 24 | After a free game with a typed seed, the setup shows that seed in decimal, even if it was typed in hexadecimal. | It is the same number; the level file does not keep how it was typed. |
 | 25 | *Back* on the end screen does the same as *Exit*. | The solved level cannot be gone back to. |
+| 26 | Undo limit defaults to 3 when *Limited* is chosen. A change applies to the game in progress too, and the undos already used count against the new limit. | The specification gives the choices, not the default. |
+| 27 | Sound and vibration answer only the player's tap: picking a tile and removing a pair. Nothing for a blocked tile, a deselection, hint, undo, redo or winning. | R-GAME-1, R-END-1, R-AA-4. |
+| 28 | Vibration uses the view's touch feedback, which needs no permission and respects the system setting. | No new permission. |
+| 29 | The language is not a DataStore key: AppCompat keeps it, and Android 13 and later list it in the system settings. `MainActivity` is an `AppCompatActivity` for this. | R-UI-4; design §2 lists `appcompat` for this only. A later backup (T8.5) must read it from AppCompat. |
+| 30 | Index labels show as on and cannot be switched off with high-contrast tiles; the stored choice is kept for the other themes. | R-UI-2. |
+| 31 | The tile theme is independent of the light or dark theme of the app. | They are separate settings in design §9.1. |
+| 32 | Only English and Spanish resources are packaged, also for the libraries. | R-UI-4 and the APK size limit (R-NFR-4). |
+| 33 | Settings is one self-contained destination (`SettingsFlow`), opened from a text button on the home screen. | It is one route of the app navigation, and its pages stay inside it. |

@@ -53,6 +53,11 @@ android {
         }
     }
 
+    // Only the languages of the app (R-UI-4); libraries bring many more.
+    androidResources {
+        localeFilters += listOf("en", "es")
+    }
+
     // F-Droid: no encrypted dependency metadata inside the APK.
     dependenciesInfo {
         includeInApk = false
@@ -102,6 +107,8 @@ ksp {
 dependencies {
     implementation(project(":engine"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.datastore.preferences)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
