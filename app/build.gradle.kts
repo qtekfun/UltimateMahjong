@@ -147,3 +147,11 @@ kover {
         }
     }
 }
+
+// A failure that happens only on the build server has to say which line failed: print the whole trace.
+tasks.withType<Test>().configureEach {
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}

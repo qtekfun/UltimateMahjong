@@ -41,7 +41,6 @@
     <string name="stuck_exit">Salir</string>
     <string name="end_title">Nivel resuelto</string>
     <string name="end_title_path">Nivel %1$s resuelto</string>
-    <string name="end_details">Esta partida</string>
     <string name="end_time">Tiempo</string>
     <string name="end_hints">Pistas usadas</string>
     <string name="end_undos">Jugadas deshechas</string>
