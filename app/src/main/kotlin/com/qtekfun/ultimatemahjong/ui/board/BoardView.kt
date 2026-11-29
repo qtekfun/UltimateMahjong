@@ -31,12 +31,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
@@ -44,6 +42,7 @@ import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.model.Face
 import com.qtekfun.ultimatemahjong.engine.model.TileSet
 import com.qtekfun.ultimatemahjong.engine.rules.TilePair
+import com.qtekfun.ultimatemahjong.engine.rules.Topology
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -52,6 +51,8 @@ const val BOARD_TAG = "board"
 private const val REMOVAL_MILLIS = 150
 private const val SHAKE_MILLIS = 250
 private const val PULSE_MILLIS = 700
+private const val DIM = 0.38f
+private const val SELECTION_WASH = 0.22f
 
 /** A request to shake a blocked tile; [count] distinguishes repeated taps on the same tile. */
 data class Shake(val index: Int, val count: Int)
@@ -80,7 +81,7 @@ fun BoardView(
     content: BoardContent,
     onTap: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    colors: TileColors = TileColors.Classic
+    style: BoardStyle = BoardStyle()
 ) {
     val layout = content.board.layout
     BoxWithConstraints(modifier.clipToBounds()) {
@@ -89,9 +90,14 @@ fun BoardView(
         var viewport by rememberSaveable(layout, stateSaver = ViewportSaver) { mutableStateOf(BoardViewport()) }
         val painter = rememberTileFacePainter()
         val scale = cacheScale(viewport.zoom)
-        val pen = remember(painter, colors, geometry, scale) {
+        val topology = remember(layout) { Topology(layout) }
+        val dimmed = remember(content.present, topology, style.dimBlocked) {
+            if (style.dimBlocked) blocked(topology, content.present) else emptySet()
+        }
+        val pen = remember(painter, style, geometry, scale) {
             val frontSize = Size(geometry.tileWidth * scale, geometry.tileHeight * scale)
-            TilePen(geometry, TileBitmapCache(painter, colors, frontSize, geometry.depth * scale), scale, colors)
+            val cache = TileBitmapCache(painter, style, frontSize, geometry.depth * scale)
+            TilePen(geometry, cache, scale, style.colors)
         }
         val motion = rememberMotion(content)
         val current by rememberUpdatedState(content)
@@ -118,7 +124,7 @@ fun BoardView(
                 translate(view.offset.x, view.offset.y)
                 scale(view.zoom, view.zoom, Offset.Zero)
             }) {
-                drawBoard(content, pen, motion)
+                drawBoard(content, pen, motion, dimmed)
             }
         }
     }
@@ -137,7 +143,7 @@ private fun rememberMotion(content: BoardContent) = Motion(
 /** What is needed to draw any tile of the current board and size. */
 private class TilePen(val geometry: BoardGeometry, val cache: TileBitmapCache, val scale: Int, val colors: TileColors)
 
-private fun DrawScope.drawBoard(content: BoardContent, pen: TilePen, motion: Motion) {
+private fun DrawScope.drawBoard(content: BoardContent, pen: TilePen, motion: Motion, dimmed: Set<Int>) {
     val marks = content.marks
     for (index in pen.geometry.drawOrder) {
         val leaving = motion.removing[index]
@@ -147,14 +153,21 @@ private fun DrawScope.drawBoard(content: BoardContent, pen: TilePen, motion: Mot
             selected = index == marks.selected,
             hint = if (hinted) motion.pulse?.value else null,
             shake = if (marks.shake?.index == index) motion.shake.value else 0f,
-            removal = leaving?.value ?: 0f
+            removal = leaving?.value ?: 0f,
+            dimmed = index in dimmed
         )
         drawBoardTile(pen, index, content.board.faces[index], look)
     }
 }
 
 /** [hint] is the phase of the pulse, `removal` goes from 0 (there) to 1 (gone). */
-private data class TileLook(val selected: Boolean, val hint: Float?, val shake: Float, val removal: Float)
+private data class TileLook(
+    val selected: Boolean,
+    val hint: Float?,
+    val shake: Float,
+    val removal: Float,
+    val dimmed: Boolean
+)
 
 private fun DrawScope.drawBoardTile(pen: TilePen, index: Int, face: Face, look: TileLook) {
     val width = pen.geometry.tileWidth
@@ -169,14 +182,14 @@ private fun DrawScope.drawBoardTile(pen: TilePen, index: Int, face: Face, look: 
     }) {
         drawImage(pen.cache[face], alpha = 1 - look.removal)
     }
-    if (look.selected) outline(shown.topLeft, shown.size, width * 0.1f, pen.colors.selection)
+    if (look.dimmed) wash(shown, Color.Black.copy(alpha = DIM))
+    if (look.selected) {
+        wash(shown, pen.colors.selection.copy(alpha = SELECTION_WASH))
+        outline(shown.topLeft, shown.size, width * 0.09f, pen.colors.selection)
+    }
     look.hint?.let {
         outline(shown.topLeft, shown.size, width * 0.09f, pen.colors.hint.copy(alpha = 0.35f + 0.65f * it))
     }
-}
-
-private fun DrawScope.outline(topLeft: Offset, size: Size, stroke: Float, color: Color) {
-    drawRoundRect(color, topLeft, size, CornerRadius(size.width * 0.1f), style = Stroke(stroke))
 }
 
 /** The tiles on their way out, each with the progress of its animation. */

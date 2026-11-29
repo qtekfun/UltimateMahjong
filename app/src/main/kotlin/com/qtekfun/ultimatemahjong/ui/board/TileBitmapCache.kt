@@ -20,7 +20,7 @@ import kotlin.math.ceil
  */
 class TileBitmapCache(
     private val painter: TileFacePainter,
-    private val colors: TileColors,
+    private val style: BoardStyle,
     private val frontSize: Size,
     private val depth: Float
 ) {
@@ -41,8 +41,8 @@ class TileBitmapCache(
             Canvas(bitmap),
             Size(width.toFloat(), height.toFloat())
         ) {
-            drawTileBody(front, depth, colors)
-            with(painter) { drawFace(face, front, colors) }
+            drawTileBody(front, depth, style.colors)
+            drawTileFace(painter, face, front, style)
         }
         return bitmap
     }

@@ -115,6 +115,9 @@
   open, including its dialogs; not while the level is generated. The UI state carries it only once the game is solved.
   A restart starts it again from zero, like the hint and undo counters (T2.4). Games saved before this have 0.
 
+- Board art (part of T9.2, plus the visual pass in `docs/DECISIONS.md`): tile bodies, felt, Dark and High-contrast themes,
+  index labels and dimming as a `BoardStyle`. The settings screen still has to choose them.
+
 ## Open questions
 
 - T6.5: should *Restart* really reset the active time? The spec does not say; it matters for the end screen and for

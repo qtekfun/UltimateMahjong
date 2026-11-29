@@ -68,13 +68,14 @@ internal fun DrawScope.frame(area: Rect, colors: TileColors) {
     }
 }
 
-internal fun DrawScope.petals(center: Offset, size: Float, count: Int, petal: Float, color: Color) {
+/** [inks] are the colour of the petals and of the heart. */
+internal fun DrawScope.petals(center: Offset, size: Float, count: Int, petal: Float, inks: Pair<Color, Color>) {
     repeat(count) {
         val angle = 2 * Math.PI * it / count - Math.PI / 2
         val offset = Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (size * 0.62f)
-        drawCircle(color, petal, center + offset)
+        drawCircle(inks.first, petal, center + offset)
     }
-    drawCircle(Color(0xFFE0A100), size * 0.26f, center)
+    drawCircle(inks.second, size * 0.26f, center)
 }
 
 internal fun DrawScope.rays(center: Offset, from: Float, to: Float, count: Int, color: Color) {

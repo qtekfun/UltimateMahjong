@@ -4,7 +4,6 @@
 package com.qtekfun.ultimatemahjong.ui.game
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
@@ -34,20 +32,8 @@ import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
 import com.qtekfun.ultimatemahjong.ui.board.BoardContent
 import com.qtekfun.ultimatemahjong.ui.board.BoardMarks
 import com.qtekfun.ultimatemahjong.ui.board.BoardView
-
-/** The felt behind the tiles. */
-@Suppress("MagicNumber")
-private val FELT = Color(0xFF1F5C46)
-
-/** What the player can do on the game screen. */
-data class GameActions(
-    val tap: (Int) -> Unit,
-    val hint: () -> Unit,
-    val undo: () -> Unit,
-    val redo: () -> Unit,
-    val restart: () -> Unit,
-    val exit: () -> Unit
-)
+import com.qtekfun.ultimatemahjong.ui.board.TileColors
+import com.qtekfun.ultimatemahjong.ui.board.felt
 
 /**
  * The board and its controls, with the system bars hidden. No timer, score or counter is shown while playing (R-AA-3).
@@ -85,7 +71,7 @@ private fun Playing(state: GameUiState.Playing, actions: GameActions) {
             BoardView(
                 BoardContent(game.deal.board, game.present, BoardMarks(game.selected, game.hint, state.shake)),
                 onTap = actions.tap,
-                modifier = Modifier.fillMaxSize().background(FELT)
+                modifier = Modifier.fillMaxSize().felt(TileColors.Classic)
             )
         }
     }
