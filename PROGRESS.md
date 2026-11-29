@@ -39,6 +39,9 @@
 
 ## Releases
 
+- 0.6.0: published, signed, once the owner fixed the signing secrets.
+- 0.7.0: Phase 6, with the visual pass.
+
 - 0.1.0: tagged `v0.1.0`. The Release workflow stopped at "Signing secrets missing", as expected. Once the secrets
   exist, re-run it with `gh run rerun 46152460636`.
 - 0.2.0: tagged `v0.2.0`; run `46156610641` failed with the same "keystore password was incorrect".
