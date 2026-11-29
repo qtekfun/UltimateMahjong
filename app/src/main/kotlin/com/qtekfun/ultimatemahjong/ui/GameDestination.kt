@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +21,7 @@ import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
 import com.qtekfun.ultimatemahjong.ui.end.EndScreen
+import com.qtekfun.ultimatemahjong.ui.end.LocalEndStyle
 import com.qtekfun.ultimatemahjong.ui.end.SolvedSummary
 import com.qtekfun.ultimatemahjong.ui.free.FreeSetup
 import com.qtekfun.ultimatemahjong.ui.game.GameActions
@@ -76,7 +78,9 @@ internal fun GameDestination(
         if (solved == null) {
             GameScreen(current, playing, style = settings.boardStyle)
         } else {
-            End(nav, game, solved, setup) { export.level(solved.game.deal.board, solved.origin) }
+            CompositionLocalProvider(LocalEndStyle provides settings.boardStyle) {
+                End(nav, game, solved, setup) { export.level(solved.game.deal.board, solved.origin) }
+            }
         }
     }
 }

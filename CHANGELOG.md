@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- A new look for the screen after solving a level, on the same table as the game.
+
 ## [1.0.0-rc.1] - 2026-11-29
 
 ### Added

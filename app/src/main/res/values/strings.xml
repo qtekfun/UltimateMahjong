@@ -41,7 +41,6 @@
     <string name="stuck_exit">Exit</string>
     <string name="end_title">Level solved</string>
     <string name="end_title_path">Level %1$s solved</string>
-    <string name="end_details">This game</string>
     <string name="end_time">Time</string>
     <string name="end_hints">Hints used</string>
     <string name="end_undos">Undos used</string>
