@@ -4,7 +4,6 @@
 package com.qtekfun.ultimatemahjong.debug
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,31 +14,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.engine.model.Face
-import com.qtekfun.ultimatemahjong.ui.board.TileColors
+import com.qtekfun.ultimatemahjong.ui.board.BoardStyle
 import com.qtekfun.ultimatemahjong.ui.board.drawTileBody
+import com.qtekfun.ultimatemahjong.ui.board.drawTileFace
+import com.qtekfun.ultimatemahjong.ui.board.felt
 import com.qtekfun.ultimatemahjong.ui.board.rememberTileFacePainter
 
 private const val PER_ROW = 6
 private const val DEPTH_FRACTION = 0.1f
 const val GALLERY_TAG = "tile-gallery"
 
-// The green of the launcher icon.
-@Suppress("MagicNumber")
-private val FELT = Color(0xFF1F5C46)
-
 /** All 42 faces, to check the artwork. */
 @Composable
-fun TileGallery(modifier: Modifier = Modifier) {
+fun TileGallery(modifier: Modifier = Modifier, style: BoardStyle = BoardStyle()) {
     val painter = rememberTileFacePainter()
-    val colors = TileColors.Classic
+    val colors = style.colors
     Column(
-        modifier = modifier.testTag(GALLERY_TAG).background(FELT).padding(8.dp),
+        modifier = modifier.testTag(GALLERY_TAG).felt(colors).padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Face.entries.chunked(PER_ROW).forEach { row ->
@@ -49,7 +45,7 @@ fun TileGallery(modifier: Modifier = Modifier) {
                         val depth = size.width * DEPTH_FRACTION
                         val front = Rect(Offset.Zero, Size(size.width - depth, size.height - depth))
                         drawTileBody(front, depth, colors)
-                        with(painter) { drawFace(face, front, colors) }
+                        drawTileFace(painter, face, front, style)
                     }
                 }
             }

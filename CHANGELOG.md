@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The time actually spent on a game is measured while the app is in the foreground and kept with the saved game. It is
   not shown during play.
+- Tiles with visible thickness, a soft shadow and a felt table under them.
+- Dark and high-contrast tile themes, optional index labels and optional dimming of blocked tiles, ready for the
+  settings screen.
 
 ### Fixed
 

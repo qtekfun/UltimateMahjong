@@ -4,13 +4,11 @@
 package com.qtekfun.ultimatemahjong.ui.board
 
 import android.graphics.Bitmap
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
@@ -25,8 +23,10 @@ import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutImportResult
 import com.qtekfun.ultimatemahjong.engine.generate.LevelGenerator
 import com.qtekfun.ultimatemahjong.engine.generate.LevelRequest
 import com.qtekfun.ultimatemahjong.engine.model.Board
+import com.qtekfun.ultimatemahjong.engine.model.Face
 import com.qtekfun.ultimatemahjong.engine.model.TileSet
 import com.qtekfun.ultimatemahjong.engine.rules.TilePair
+import com.qtekfun.ultimatemahjong.engine.rules.Topology
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -59,13 +59,14 @@ class BoardViewTest {
     private val present = mutableStateOf(TileSet(0))
     private val marks = mutableStateOf(BoardMarks())
 
-    private fun show() {
+    private fun show(style: BoardStyle = BoardStyle()) {
         present.value = TileSet.full(turtle.size)
         compose.setContent {
             BoardView(
                 BoardContent(turtle, present.value, marks.value),
                 onTap = { taps += it },
-                modifier = Modifier.size(400.dp, 600.dp).background(Color(0xFF1F5C46))
+                modifier = Modifier.size(400.dp, 600.dp).felt(style.colors),
+                style = style
             )
         }
     }
@@ -143,5 +144,46 @@ class BoardViewTest {
         file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
         assertEquals(800, picture.width)
+    }
+
+    private fun save(name: String): Bitmap {
+        val picture = compose.onNodeWithTag(BOARD_TAG).captureToImage().asAndroidBitmap()
+        val file = File("build/outputs/screenshots/$name.png")
+        file.parentFile!!.mkdirs()
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return picture
+    }
+
+    @Test
+    fun rendersTheDarkThemeWithBlockedTilesDimmed() {
+        show(BoardStyle(TileTheme.Dark, dimBlocked = true))
+
+        assertEquals(800, save("turtle-dark-dimmed").width)
+    }
+
+    @Test
+    fun rendersTheHighContrastTheme() {
+        show(BoardStyle(TileTheme.HighContrast))
+
+        assertEquals(800, save("turtle-high-contrast").width)
+    }
+
+    @Test
+    fun onlyTilesThatCannotBeTakenCountAsBlocked() {
+        val topology = Topology(turtle.layout)
+        val full = TileSet.full(turtle.size)
+
+        val dimmed = blocked(topology, full)
+
+        assertEquals(turtle.size - topology.freeTiles(full).size, dimmed.size)
+        assertEquals(true, topology.freeTiles(full).none { it in dimmed })
+    }
+
+    @Test
+    fun highContrastAlwaysShowsIndexLabels() {
+        assertEquals(true, BoardStyle(TileTheme.HighContrast).labelled)
+        assertEquals(false, BoardStyle(TileTheme.Classic).labelled)
+        assertEquals(true, BoardStyle(TileTheme.Classic, indexLabels = true).labelled)
+        assertEquals(Face.entries.size, Face.entries.mapNotNull(::indexLabel).toSet().size)
     }
 }

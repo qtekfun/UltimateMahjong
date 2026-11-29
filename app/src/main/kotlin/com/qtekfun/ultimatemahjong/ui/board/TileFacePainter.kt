@@ -9,8 +9,10 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -33,6 +35,12 @@ private const val SEASONS = "春夏秋冬"
 /** Space between the edge of the face and its artwork, as a fraction of the width. */
 private const val MARGIN = 0.1f
 
+/** Height of an index label, as a fraction of the width of the face. */
+private const val LABEL_SIZE = 0.27f
+
+/** Height kept free for the label above the artwork, as a fraction of the width. */
+private const val LABEL_ROOM = 0.19f
+
 /**
  * Draws the original artwork of the 42 faces with drawing primitives (design §10.2). [glyphs] is the bundled font
  * subset. Not thread safe: it reuses one paint.
@@ -41,6 +49,20 @@ class TileFacePainter(private val glyphs: Typeface) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         typeface = glyphs
+    }
+
+    /** Writes [label] on a small plate in the top left corner of [bounds]. */
+    fun DrawScope.drawLabel(label: String, bounds: Rect, colors: TileColors) {
+        val size = bounds.width * LABEL_SIZE
+        paint.typeface = Typeface.DEFAULT_BOLD
+        paint.textSize = size
+        val plate = Rect(
+            Offset(bounds.left + bounds.width * 0.05f, bounds.top + bounds.width * 0.05f),
+            Size(paint.measureText(label) + size * 0.3f, size)
+        )
+        drawRoundRect(colors.body, plate.topLeft, plate.size, CornerRadius(size * 0.25f))
+        glyph(label, plate.center, size, colors.ink)
+        paint.typeface = glyphs
     }
 
     /** Draws [face] inside [bounds], which is the visible front of a tile. */
@@ -57,15 +79,15 @@ class TileFacePainter(private val glyphs: Typeface) {
             in Face.C1..Face.C9 -> character(rank, area, colors)
 
             in Face.WE..Face.WN -> glyph(
-                WINDS[face.ordinal - Face.WE.ordinal],
+                WINDS[face.ordinal - Face.WE.ordinal].toString(),
                 area.center,
                 area.width * 0.92f,
                 colors.ink
             )
 
-            Face.DR -> glyph(RED_DRAGON[0], area.center, area.width * 0.92f, colors.red)
+            Face.DR -> glyph(RED_DRAGON, area.center, area.width * 0.92f, colors.red)
 
-            Face.DG -> glyph(GREEN_DRAGON[0], area.center, area.width * 0.92f, colors.green)
+            Face.DG -> glyph(GREEN_DRAGON, area.center, area.width * 0.92f, colors.green)
 
             Face.DW -> frame(area, colors)
 
@@ -75,11 +97,11 @@ class TileFacePainter(private val glyphs: Typeface) {
         }
     }
 
-    private fun DrawScope.glyph(char: Char, center: Offset, size: Float, color: Color) {
+    private fun DrawScope.glyph(text: String, center: Offset, size: Float, color: Color) {
         paint.textSize = size
         paint.color = color.toArgb()
         val baseline = center.y - (paint.ascent() + paint.descent()) / 2
-        drawIntoCanvas { it.nativeCanvas.drawText(char.toString(), center.x, baseline, paint) }
+        drawIntoCanvas { it.nativeCanvas.drawText(text, center.x, baseline, paint) }
     }
 
     private fun DrawScope.dots(rank: Int, area: Rect, colors: TileColors) {
@@ -117,23 +139,23 @@ class TileFacePainter(private val glyphs: Typeface) {
     }
 
     private fun DrawScope.character(rank: Int, area: Rect, colors: TileColors) {
-        glyph(NUMERALS[rank - 1], area.at(0.5f, 0.27f), area.width * 0.66f, colors.blue)
-        glyph(CHARACTER_SIGN[0], area.at(0.5f, 0.73f), area.width * 0.72f, colors.red)
+        glyph(NUMERALS[rank - 1].toString(), area.at(0.5f, 0.27f), area.width * 0.66f, colors.blue)
+        glyph(CHARACTER_SIGN, area.at(0.5f, 0.73f), area.width * 0.72f, colors.red)
     }
 
     /** Flowers and seasons share a shape: a number, a small motif and the glyph below. */
     private fun DrawScope.seasonal(number: Int, char: Char, area: Rect, colors: TileColors, color: Color) {
         paint.typeface = Typeface.DEFAULT_BOLD
-        glyph(('1'.code + number).toChar(), area.at(0.16f, 0.12f), area.width * 0.3f, colors.ink)
+        glyph((number + 1).toString(), area.at(0.16f, 0.12f), area.width * 0.3f, colors.ink)
         paint.typeface = glyphs
-        glyph(char, area.at(0.5f, 0.72f), area.width * 0.7f, color)
+        glyph(char.toString(), area.at(0.5f, 0.72f), area.width * 0.7f, color)
     }
 
     private fun DrawScope.flower(index: Int, area: Rect, colors: TileColors) {
         val center = area.at(0.66f, 0.24f)
         val size = area.width * 0.24f
         when (index) {
-            0 -> petals(center, size, 5, size * 0.46f, colors.red)
+            0 -> petals(center, size, 5, size * 0.46f, colors.red to colors.gold)
 
             1 -> {
                 leaf(area.at(0.6f, 0.42f), area.at(0.4f, 0.08f), size * 0.8f, colors.green)
@@ -141,7 +163,7 @@ class TileFacePainter(private val glyphs: Typeface) {
                 drawCircle(colors.blue, size * 0.34f, center)
             }
 
-            2 -> petals(center, size, 10, size * 0.24f, colors.blue)
+            2 -> petals(center, size, 10, size * 0.24f, colors.blue to colors.gold)
 
             else -> {
                 leaf(area.at(0.5f, 0.4f), area.at(0.98f, 0.3f), size, colors.green)
@@ -170,7 +192,7 @@ class TileFacePainter(private val glyphs: Typeface) {
 
             // Autumn: a falling leaf.
             2 -> rotate(18f, center) {
-                leaf(area.at(0.44f, 0.36f), area.at(0.9f, 0.08f), size, Color(0xFFB5651D))
+                leaf(area.at(0.44f, 0.36f), area.at(0.9f, 0.08f), size, colors.gold)
                 drawLine(colors.ink, area.at(0.44f, 0.36f), area.at(0.8f, 0.14f), size * 0.08f)
             }
 
@@ -178,6 +200,17 @@ class TileFacePainter(private val glyphs: Typeface) {
             else -> rays(center, 0f, size, 6, colors.blue)
         }
         seasonal(index, SEASONS[index], area, colors, listOf(colors.green, colors.red, colors.ink, colors.blue)[index])
+    }
+}
+
+/** The face with its index label if the style asks for it; the artwork moves down to make room. */
+fun DrawScope.drawTileFace(painter: TileFacePainter, face: Face, front: Rect, style: BoardStyle) = with(painter) {
+    if (!style.labelled) {
+        drawFace(face, front, style.colors)
+    } else {
+        val below = Rect(front.left, front.top + front.width * LABEL_ROOM, front.right, front.bottom)
+        drawFace(face, below, style.colors)
+        indexLabel(face)?.let { drawLabel(it, front, style.colors) }
     }
 }
 
