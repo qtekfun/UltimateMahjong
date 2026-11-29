@@ -38,7 +38,12 @@ class LevelImport(private val solverBudget: Int = NodeBudget.IMPORT) {
         PackDocument.FORMAT to PackDocument.VERSION
     )
 
-    fun read(text: String, existingIds: Set<String> = emptySet()): LevelImportResult {
+    /** [onLevel] is told before each level of a pack is checked; throwing from it stops the import. */
+    fun read(
+        text: String,
+        existingIds: Set<String> = emptySet(),
+        onLevel: (done: Int, total: Int) -> Unit = { _, _ -> }
+    ): LevelImportResult {
         val header = when (val result = DocumentReader.header(text, versions)) {
             is Checked.Failed -> return LevelImportResult.Rejected(result.problem)
             is Checked.Passed -> result.value
@@ -46,7 +51,7 @@ class LevelImport(private val solverBudget: Int = NodeBudget.IMPORT) {
         return if (header.format == PackDocument.FORMAT) {
             when (val pack = DocumentReader.decode(header, PackDocument.serializer())) {
                 is Checked.Failed -> LevelImportResult.Rejected(pack.problem)
-                is Checked.Passed -> readPack(pack.value, existingIds)
+                is Checked.Passed -> readPack(pack.value, existingIds, onLevel)
             }
         } else {
             when (val level = DocumentReader.decode(header, LevelDocument.serializer())) {
@@ -56,19 +61,36 @@ class LevelImport(private val solverBudget: Int = NodeBudget.IMPORT) {
         }
     }
 
+    /**
+     * The contents of a level file that was checked before, such as one the app stored, without checking it again; null
+     * if it is not a level file.
+     */
+    fun document(text: String): LevelDocument? {
+        val header = DocumentReader.header(text, mapOf(LevelDocument.FORMAT to LevelDocument.VERSION))
+        val document = (header as? Checked.Passed)?.let {
+            DocumentReader.decode(it.value, LevelDocument.serializer())
+        }
+        return (document as? Checked.Passed)?.value
+    }
+
     private fun readSingle(document: LevelDocument, existingIds: Set<String>): LevelImportResult =
         when (val level = readLevel(document, existingIds)) {
             is Checked.Failed -> LevelImportResult.Rejected(level.problem)
             is Checked.Passed -> LevelImportResult.Success(listOf(level.value))
         }
 
-    private fun readPack(pack: PackDocument, existingIds: Set<String>): LevelImportResult {
+    private fun readPack(
+        pack: PackDocument,
+        existingIds: Set<String>,
+        onLevel: (done: Int, total: Int) -> Unit
+    ): LevelImportResult {
         if (pack.levels.size !in 1..PackDocument.MAX_IMPORT_LEVELS) {
             return LevelImportResult.Rejected(ImportProblem.BadLevelCount(pack.levels.size))
         }
         val seen = existingIds.toMutableSet()
         val levels = mutableListOf<ImportedLevel>()
         val problem = pack.levels.withIndex().firstNotNullOfOrNull { (index, document) ->
+            onLevel(index, pack.levels.size)
             when (val level = readPackLevel(document, seen)) {
                 is Checked.Failed -> ImportProblem.InPack(index, level.problem)
 

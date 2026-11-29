@@ -10,6 +10,11 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.qtekfun.ultimatemahjong.di.AppContainer
 
+@Composable
+internal fun importViewModel(container: AppContainer): ImportViewModel = viewModel(
+    factory = viewModelFactory { initializer { ImportViewModel(container.documents, container.imported) } }
+)
+
 /** The export of the whole app: one for every screen. Call it outside the navigation graph. */
 @Composable
 internal fun exportViewModel(container: AppContainer): ExportViewModel = viewModel(

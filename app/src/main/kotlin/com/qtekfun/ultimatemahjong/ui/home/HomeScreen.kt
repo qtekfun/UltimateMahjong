@@ -30,6 +30,9 @@ private val ART_HEIGHT = 128.dp
 /** The path card of the home screen. [onList] is null while no level has been solved. */
 data class PathEntry(val level: Int, val onContinue: () -> Unit, val onList: (() -> Unit)? = null)
 
+/** The other destinations. [onImport] leads to importing and exporting. */
+data class HomeEntries(val onSettings: () -> Unit = {}, val onImport: (() -> Unit)? = null)
+
 /**
  * The home screen (R-AA-5): no badges, counters or "new" dots, and nothing moves by itself. It offers only what works.
  * [onContinue] is null when there is no game to go back to, other than through [path].
@@ -40,7 +43,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     onContinue: (() -> Unit)? = null,
     path: PathEntry? = null,
-    onSettings: () -> Unit = {}
+    entries: HomeEntries = HomeEntries()
 ) {
     Surface(modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.safeDrawingPadding()) {
@@ -50,14 +53,14 @@ fun HomeScreen(
                     ScreenColumn(Modifier.weight(1f)) { Welcome() }
                     ScreenColumn(Modifier.weight(1f)) {
                         Choices(onFreeMode, onContinue, path)
-                        SettingsEntry(onSettings)
+                        Entries(entries)
                     }
                 }
             } else {
                 ScreenColumn(Modifier.fillMaxWidth()) {
                     Welcome()
                     Choices(onFreeMode, onContinue, path)
-                    SettingsEntry(onSettings)
+                    Entries(entries)
                 }
             }
         }
@@ -76,9 +79,13 @@ private fun Welcome() {
     )
 }
 
+/** The destinations that are not about playing (R-AA-5), quieter than the ways to play. */
 @Composable
-private fun SettingsEntry(onSettings: () -> Unit) {
-    TextButton(onClick = onSettings) { Text(stringResource(R.string.home_settings)) }
+private fun Entries(entries: HomeEntries) {
+    entries.onImport?.let { open ->
+        TextButton(onClick = open) { Text(stringResource(R.string.home_import)) }
+    }
+    TextButton(onClick = entries.onSettings) { Text(stringResource(R.string.home_settings)) }
 }
 
 /** Only the first of the choices offered gets the strongest style. */

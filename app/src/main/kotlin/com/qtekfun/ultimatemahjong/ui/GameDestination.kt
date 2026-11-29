@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation.NavHostController
 import com.qtekfun.ultimatemahjong.data.AppSettings
+import com.qtekfun.ultimatemahjong.data.IMPORTED_MODE
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.engine.rules.GameAction
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
@@ -109,6 +110,12 @@ private fun End(
                 origin?.mode == "free" -> {
                     setup.value = FreeSetup.of(origin, solved.typedSeed)
                     nav.navigate(Routes.FREE) { popUpTo(Routes.HOME) }
+                    game.exit()
+                }
+
+                // Back to the list the level came from.
+                origin?.mode == IMPORTED_MODE -> {
+                    nav.navigate(Routes.FILES) { popUpTo(Routes.HOME) }
                     game.exit()
                 }
 

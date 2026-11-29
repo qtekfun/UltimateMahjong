@@ -63,6 +63,12 @@ class ExportViewModel(
     /** A game of the history (R-STAT-3). */
     fun record(record: GameRecord) = prepare { exports.record(record) }
 
+    /** A level of the Imported list; [file] is its stored level file. */
+    fun stored(file: suspend () -> String?) = prepare { file()?.let(exports::stored) }
+
+    /** The path levels [from] to [to] as one pack called [name] (R-EXP-2). */
+    fun pack(from: Int, to: Int, name: String) = prepare { report -> exports.pack(from, to, name, report) }
+
     /** Builds the file off the main thread. [build] may report how far it has got. */
     private fun prepare(build: suspend (report: (done: Int, total: Int) -> Unit) -> ExportFile?) {
         job?.cancel()

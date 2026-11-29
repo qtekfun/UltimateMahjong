@@ -11,6 +11,7 @@ import com.qtekfun.ultimatemahjong.engine.model.Board
  */
 
 private const val FILE_PREFIX = "ultimatemahjong"
+private const val PACK_MODE = "path"
 private const val GENERATOR = "generator"
 private const val UNSAFE_PART = 24
 
@@ -44,6 +45,23 @@ fun levelFileName(level: LevelDocument): String {
     }
     return parts.joinToString("-", "$FILE_PREFIX-", ".json")
 }
+
+/** A pack of levels to hand out (design §7.2). */
+fun exportedPack(levels: List<LevelDocument>, name: String, createdAt: String, app: AppInfo): PackDocument =
+    PackDocument(
+        format = PackDocument.FORMAT,
+        formatVersion = PackDocument.VERSION,
+        name = name,
+        createdAt = createdAt,
+        app = app,
+        levels = levels
+    )
+
+/** The file name of a pack of the path levels [from] to [to]. */
+fun packFileName(from: Int, to: Int): String = "$FILE_PREFIX-$PACK_MODE-$from-$to.json"
+
+/** Whether [from] to [to] is a range of path levels that can be exported as one pack (R-EXP-2). */
+fun isPackRange(from: Int, to: Int): Boolean = from >= 1 && to >= from && to - from < PackDocument.MAX_EXPORT_LEVELS
 
 /** Only characters that are safe in a file name anywhere. */
 private fun safe(text: String): String =
