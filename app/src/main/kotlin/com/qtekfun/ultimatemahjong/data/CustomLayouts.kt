@@ -37,6 +37,22 @@ interface CustomLayoutDao {
     suspend fun delete(id: String)
 }
 
+/** [layout] as it is kept in the database. */
+internal fun customLayoutEntity(layout: Layout, name: String): CustomLayoutEntity {
+    val id = KmahjonggImport.id(layout)
+    val document = LayoutDocument(
+        format = LayoutDocument.FORMAT,
+        formatVersion = LayoutDocument.VERSION,
+        id = id,
+        name = mapOf("en" to name),
+        source = "KMahjongg layout file",
+        license = "",
+        attribution = "",
+        positions = layout.positions.toTriples()
+    )
+    return CustomLayoutEntity(id, name, LayoutJson.encode(document))
+}
+
 /**
  * The layouts the player has imported (R-EXP-5). Outside the database each is known by [CUSTOM_PREFIX] and its id,
  * which is how a [NewGame] names it.
@@ -50,20 +66,7 @@ class CustomLayouts(private val dao: CustomLayoutDao) {
     fun find(layoutId: String): ClassicLayout? = dao.find(layoutId.removePrefix(CUSTOM_PREFIX))?.let(::layout)
 
     /** Keeps [layout], which passed validation; the same tiles imported again only take the new [name]. */
-    suspend fun add(layout: Layout, name: String) {
-        val id = KmahjonggImport.id(layout)
-        val document = LayoutDocument(
-            format = LayoutDocument.FORMAT,
-            formatVersion = LayoutDocument.VERSION,
-            id = id,
-            name = mapOf("en" to name),
-            source = "KMahjongg layout file",
-            license = "",
-            attribution = "",
-            positions = layout.positions.toTriples()
-        )
-        dao.upsert(CustomLayoutEntity(id, name, LayoutJson.encode(document)))
-    }
+    suspend fun add(layout: Layout, name: String) = dao.upsert(customLayoutEntity(layout, name))
 
     suspend fun delete(layoutId: String) = dao.delete(layoutId.removePrefix(CUSTOM_PREFIX))
 

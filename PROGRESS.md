@@ -45,6 +45,7 @@
 | T8.2 Export a level pack | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
 | T8.3 Import levels and packs | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
 | T8.4 Import KMahjongg layouts | Done | [#56](https://github.com/qtekfun/UltimateMahjong/pull/56) |
+| T8.5 Backup | Done | [#59](https://github.com/qtekfun/UltimateMahjong/pull/59) |
 
 ## Releases
 
@@ -163,8 +164,13 @@
   for the history list of the statistics screen (decisions 36 to 39).
 - T8.2, T8.3: one screen, *Import and export*, holds both and the Imported list. Decisions 40 to 45.
 - T8.4: custom layouts are named `custom:<hash of the positions>` in games and level files. Decisions 60 to 62.
+- T8.5: no schema change. A new table, or a new setting, must be added to the backup (`BackupDao`, `BackupStore`,
+  `SettingsRepository.asText`). Decisions 64 to 68. Not tried on a device: the system file picker and the share sheet.
 
 ## Open questions
+
+- `ImportViewModelTest.anExportedLevelComesBackAsItWas` failed once in CI (pull request 57) and not in 25 local runs.
+  Cause not found; CI does not keep the test report, so the failing assertion is unknown.
 
 - T6.5: should *Restart* really reset the active time? The spec does not say. Since T7.1 each attempt is recorded
   with its own time before it is reset, so statistics lose nothing; the end screen shows the last attempt.

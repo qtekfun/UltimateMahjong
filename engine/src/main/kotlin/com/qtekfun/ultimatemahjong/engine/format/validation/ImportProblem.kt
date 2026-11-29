@@ -44,6 +44,9 @@ sealed interface ImportProblem {
 
     data class BadLevelCount(val count: Int) : ImportProblem
 
+    /** The first invalid entry of a backup. */
+    data class InBackup(val section: BackupSection, val index: Int, val problem: ImportProblem) : ImportProblem
+
     /** The first invalid level of a pack. */
     data class InPack(val level: Int, val problem: ImportProblem) : ImportProblem
 }

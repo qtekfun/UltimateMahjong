@@ -10,6 +10,7 @@ import com.qtekfun.ultimatemahjong.engine.format.BoardData
 import com.qtekfun.ultimatemahjong.engine.format.LevelDocument
 import com.qtekfun.ultimatemahjong.engine.format.LevelJson
 import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
+import com.qtekfun.ultimatemahjong.engine.format.validation.BackedUpLevel
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportedLevel
 import com.qtekfun.ultimatemahjong.engine.format.validation.LevelImport
 import com.qtekfun.ultimatemahjong.engine.format.validation.LevelImportResult
@@ -55,6 +56,19 @@ data class ImportedItem(
     val verified: Boolean
 )
 
+/** [level] as it is kept: rebuilt from its board, with nothing of the file that the app does not use. */
+internal fun importedEntity(level: BackedUpLevel, importedAt: Long): ImportedLevelEntity {
+    val document = LevelDocument(
+        format = LevelDocument.FORMAT,
+        formatVersion = LevelDocument.VERSION,
+        id = level.id,
+        name = level.name,
+        origin = level.origin ?: LevelOrigin(type = IMPORTED_MODE),
+        board = BoardData.of(level.board)
+    )
+    return ImportedLevelEntity(level.id, level.name, LevelJson.encode(document), level.verified, importedAt)
+}
+
 /** The levels the player has imported (R-EXP-4). */
 class ImportedLevels(private val dao: ImportedLevelDao, private val clock: () -> Long = System::currentTimeMillis) {
     val items: Flow<List<ImportedItem>> = dao.watch()
@@ -71,7 +85,8 @@ class ImportedLevels(private val dao: ImportedLevelDao, private val clock: () ->
             levels.mapIndexed { index, level ->
                 val name = cleanName(level.document.name)
                     .ifEmpty { if (pack.isEmpty()) "" else "$pack ${index + 1}" }
-                ImportedLevelEntity(level.id, name, stored(level, name), level.verified, now)
+                val origin = cleanOrigin(level.document.origin)
+                importedEntity(BackedUpLevel(level.id, level.board, name, origin, level.verified, null), now)
             }
         )
     }
@@ -93,18 +108,6 @@ class ImportedLevels(private val dao: ImportedLevelDao, private val clock: () ->
             it.board to origin.copy(mode = IMPORTED_MODE, pathLevel = null)
         }
     }
-
-    /** [level] as it is kept: rebuilt from its board, with nothing of the file that the app does not use. */
-    private fun stored(level: ImportedLevel, name: String) = LevelJson.encode(
-        LevelDocument(
-            format = LevelDocument.FORMAT,
-            formatVersion = LevelDocument.VERSION,
-            id = level.id,
-            name = name,
-            origin = cleanOrigin(level.document.origin) ?: LevelOrigin(type = IMPORTED_MODE),
-            board = BoardData.of(level.board)
-        )
-    )
 
     private fun item(entity: ImportedLevelEntity): ImportedItem? = LevelImport().document(entity.json)?.let {
         ImportedItem(entity.id, entity.name, it.board.tiles.size, it.origin?.difficulty, entity.verified)

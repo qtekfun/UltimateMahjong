@@ -63,7 +63,9 @@ data class FilesActions(
     val exportPack: (from: Int, to: Int) -> Unit,
     val play: (id: String) -> Unit,
     val export: (id: String) -> Unit,
-    val delete: (id: String) -> Unit
+    val delete: (id: String) -> Unit,
+    val backup: () -> Unit,
+    val restore: () -> Unit
 )
 
 /**
@@ -90,6 +92,7 @@ fun FilesScreen(
                 item(key = "pack") { Pack(actions.exportPack) }
                 if (imported != null) importedLevels(imported, actions)
                 customLayouts(layouts, actions.delete)
+                item(key = "backup") { BackupCard(actions) }
             }
         }
     }
@@ -102,6 +105,15 @@ private fun Import(actions: FilesActions) {
         LargeButton(stringResource(R.string.files_import_levels), actions.importLevels, prominent = false)
         Text(stringResource(R.string.files_import_layout_help))
         LargeButton(stringResource(R.string.files_import_layout), actions.importLayout, prominent = false)
+    }
+}
+
+@Composable
+private fun BackupCard(actions: FilesActions) {
+    SectionCard(stringResource(R.string.files_backup_title)) {
+        Text(stringResource(R.string.files_backup_help))
+        LargeButton(stringResource(R.string.files_backup_export), actions.backup, prominent = false)
+        LargeButton(stringResource(R.string.files_backup_restore), actions.restore, prominent = false)
     }
 }
 

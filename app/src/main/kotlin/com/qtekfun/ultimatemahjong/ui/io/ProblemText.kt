@@ -6,6 +6,7 @@ package com.qtekfun.ultimatemahjong.ui.io
 import android.content.res.Resources
 import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
+import com.qtekfun.ultimatemahjong.engine.format.validation.BackupSection
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportProblem
 import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutFileProblem
 import com.qtekfun.ultimatemahjong.engine.layout.LayoutProblem
@@ -79,6 +80,20 @@ internal fun Resources.message(problem: ImportProblem): String = when (problem) 
     is ImportProblem.BadLevelCount -> getString(R.string.problem_level_count, problem.count)
 
     is ImportProblem.InPack -> getString(R.string.problem_in_pack, problem.level + 1, message(problem.problem))
+
+    is ImportProblem.InBackup -> getString(
+        R.string.problem_in_backup,
+        getString(title(problem.section)),
+        problem.index + 1,
+        message(problem.problem)
+    )
+}
+
+private fun title(section: BackupSection): Int = when (section) {
+    BackupSection.Path -> R.string.backup_section_path
+    BackupSection.Games -> R.string.backup_section_games
+    BackupSection.Levels -> R.string.files_imported_title
+    BackupSection.Layouts -> R.string.files_layouts_title
 }
 
 internal fun Resources.message(problem: LayoutProblem): String = when (problem) {
