@@ -24,7 +24,8 @@ fun NewGame.origin() = LevelOrigin(
     generatorVersion = GENERATOR_VERSION,
     seed = formatSeed(seed),
     difficulty = difficulty,
-    mode = "free",
+    mode = if (pathLevel == null) "free" else "path",
+    pathLevel = pathLevel,
     layout = layoutId?.let { "classic:$it" } ?: "procedural"
 )
 

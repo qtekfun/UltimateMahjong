@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -43,9 +44,12 @@ private val ART_HEIGHT = 128.dp
 /** The free mode card gets more of a landscape screen, so that the difficulties fit in one row. */
 private const val FREE_MODE_SHARE = 1.3f
 
+/** The path card of the home screen. [onList] is null while no level has been solved. */
+data class PathEntry(val level: Int, val onContinue: () -> Unit, val onList: (() -> Unit)? = null)
+
 /**
  * The home screen (R-AA-5): no badges, counters or "new" dots, and nothing moves by itself. It offers only what works.
- * [onContinue] is null when there is no game to go back to.
+ * [onContinue] is null when there is no game to go back to, other than through [path].
  *
  * The free mode card holds the few choices there are until the free mode setup of Phase 6 (T6.3).
  */
@@ -53,20 +57,23 @@ private const val FREE_MODE_SHARE = 1.3f
 fun HomeScreen(
     onStart: (difficulty: Int, layoutId: String?) -> Unit,
     modifier: Modifier = Modifier,
-    onContinue: (() -> Unit)? = null
+    onContinue: (() -> Unit)? = null,
+    path: PathEntry? = null
 ) {
+    // Play gets the strongest style only when there is nothing to continue.
+    val prominentPlay = onContinue == null && path == null
     Surface(modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.safeDrawingPadding()) {
             // Landscape puts the two halves side by side.
             if (maxWidth > maxHeight) {
                 Row {
-                    ScreenColumn(Modifier.weight(1f)) { Welcome(onContinue) }
-                    ScreenColumn(Modifier.weight(FREE_MODE_SHARE)) { FreeMode(onStart, onContinue == null) }
+                    ScreenColumn(Modifier.weight(1f)) { Welcome(onContinue, path) }
+                    ScreenColumn(Modifier.weight(FREE_MODE_SHARE)) { FreeMode(onStart, prominentPlay) }
                 }
             } else {
                 ScreenColumn(Modifier.fillMaxWidth()) {
-                    Welcome(onContinue)
-                    FreeMode(onStart, onContinue == null)
+                    Welcome(onContinue, path)
+                    FreeMode(onStart, prominentPlay)
                 }
             }
         }
@@ -74,7 +81,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun Welcome(onContinue: (() -> Unit)?) {
+private fun Welcome(onContinue: (() -> Unit)?, path: PathEntry?) {
     HomeArt(Modifier.contentWidth().height(ART_HEIGHT))
     Text(
         stringResource(R.string.app_name),
@@ -86,9 +93,19 @@ private fun Welcome(onContinue: (() -> Unit)?) {
     if (onContinue != null) {
         LargeButton(stringResource(R.string.home_continue), onContinue, Modifier.contentWidth())
     }
+    if (path != null) {
+        LargeButton(
+            stringResource(R.string.home_continue_path, path.level),
+            path.onContinue,
+            Modifier.contentWidth(),
+            prominent = onContinue == null
+        )
+        path.onList?.let { open ->
+            TextButton(onClick = open) { Text(stringResource(R.string.path_list_title)) }
+        }
+    }
 }
 
-/** [prominent] gives Play the strongest style, when there is no game to continue. */
 @Composable
 private fun FreeMode(onStart: (difficulty: Int, layoutId: String?) -> Unit, prominent: Boolean) {
     var difficulty by rememberSaveable { mutableIntStateOf(DEFAULT_DIFFICULTY) }
