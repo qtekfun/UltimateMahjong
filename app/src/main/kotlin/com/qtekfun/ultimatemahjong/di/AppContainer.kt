@@ -9,16 +9,23 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import com.qtekfun.ultimatemahjong.BuildConfig
+import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.data.ClassicLayouts
+import com.qtekfun.ultimatemahjong.data.Documents
+import com.qtekfun.ultimatemahjong.data.ExportCache
 import com.qtekfun.ultimatemahjong.data.GameAutosave
 import com.qtekfun.ultimatemahjong.data.GameDatabase
 import com.qtekfun.ultimatemahjong.data.GeneratedLevels
+import com.qtekfun.ultimatemahjong.data.LevelExports
 import com.qtekfun.ultimatemahjong.data.LevelSource
 import com.qtekfun.ultimatemahjong.data.MIGRATION_1_2
 import com.qtekfun.ultimatemahjong.data.PathProgress
 import com.qtekfun.ultimatemahjong.data.RoomGameLog
 import com.qtekfun.ultimatemahjong.data.RoomSavedGameStore
 import com.qtekfun.ultimatemahjong.data.SettingsRepository
+import com.qtekfun.ultimatemahjong.engine.format.AppInfo
+import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
 import java.security.SecureRandom
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,6 +61,25 @@ class AppContainer(context: Context) {
         ),
         settingsScope
     )
+
+    val documents = Documents(application.contentResolver)
+
+    val exportCache = ExportCache(application.cacheDir)
+
+    val appInfo = AppInfo(application.getString(R.string.app_name), BuildConfig.VERSION_NAME)
+
+    val exports = LevelExports(levels, appInfo, ::levelName)
+
+    /** The name written in an exported level. */
+    private fun levelName(origin: LevelOrigin?): String {
+        val path = origin?.pathLevel
+        val difficulty = origin?.difficulty
+        return when {
+            path != null -> application.getString(R.string.path_level, path)
+            difficulty != null -> application.getString(R.string.export_name_free, difficulty)
+            else -> application.getString(R.string.export_name_other)
+        }
+    }
 
     /** Seeds of free games. The engine itself never reads a random source. */
     private val random = SecureRandom()

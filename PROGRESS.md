@@ -38,6 +38,7 @@
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
 | T9.5 About screen | Done | [#50](https://github.com/qtekfun/UltimateMahjong/pull/50) |
+| T8.1 Export a level | Done | — |
 
 ## Releases
 
@@ -147,6 +148,8 @@
 - T9.4: only the per-app language is done (with T9.1). The translation review stays open.
 - T9.5: the list of third-party software is written by hand (`ui/about/Licences.kt`) from the release classpath; look at
   it again when a dependency is added.
+- T8.1: export is offered in the game menu and on the end screen; `ExportViewModel.record(record)` is the entry point
+  for the history list of the statistics screen (decisions 36 to 39).
 
 ## Open questions
 

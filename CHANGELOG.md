@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - An original soft tile click, synthesised by `scripts/synth-click.py`.
 - About screen, reached from Settings: version, licence, link to the source, credits and the licences of the
   third-party software.
+- Export of a level as a file, from the game and the end screen: save it with the system file picker or share it. The
+  app needs no permission for either.
 
 ## [0.7.0] - 2026-11-29
 

@@ -100,4 +100,14 @@
     <string name="about_font">Tipografía de los caracteres de las fichas. © 2017–2024 Adobe. SIL Open Font License 1.1.</string>
     <string name="about_third_party">Software de terceros</string>
     <string name="about_library_jetpack">Android Jetpack, con Compose y Material 3</string>
+    <string name="io_ok">Aceptar</string>
+    <string name="io_progress">%1$d de %2$d</string>
+    <string name="export_title">Exportar</string>
+    <string name="export_preparing">Preparando el archivo…</string>
+    <string name="export_save">Guardar en un archivo</string>
+    <string name="export_share">Compartir</string>
+    <string name="export_failed">No se ha podido exportar el archivo.</string>
+    <string name="export_name_free">Nivel libre, dificultad %1$d</string>
+    <string name="export_name_other">Nivel</string>
+    <string name="game_export">Exportar</string>
 </resources>

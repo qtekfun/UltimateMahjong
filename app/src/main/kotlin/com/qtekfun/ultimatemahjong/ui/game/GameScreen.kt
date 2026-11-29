@@ -70,7 +70,7 @@ private fun Playing(state: GameUiState.Playing, actions: GameActions, style: Boa
         val landscape = maxWidth > maxHeight
         GameLayout(
             landscape = landscape,
-            before = { MenuBar(landscape, actions.exit) { confirmRestart = true } },
+            before = { MenuBar(landscape, actions) { confirmRestart = true } },
             after = { MoveBar(landscape, state, actions) }
         ) {
             val game = state.game
@@ -85,11 +85,12 @@ private fun Playing(state: GameUiState.Playing, actions: GameActions, style: Boa
     GameDialogs(state, actions, confirmRestart) { confirmRestart = false }
 }
 
-/** Exit and restart: a row above the board, or a column at its start with the two far apart. */
+/** Exit, export and restart: a row above the board, or a column at its start, spread apart. */
 @Composable
-private fun MenuBar(landscape: Boolean, exit: () -> Unit, restart: () -> Unit) {
+private fun MenuBar(landscape: Boolean, actions: GameActions, restart: () -> Unit) {
     val buttons = @Composable {
-        TextButton(onClick = exit) { Text(stringResource(R.string.game_exit)) }
+        TextButton(onClick = actions.exit) { Text(stringResource(R.string.game_exit)) }
+        TextButton(onClick = actions.export) { Text(stringResource(R.string.game_export)) }
         TextButton(onClick = restart) { Text(stringResource(R.string.game_restart)) }
     }
     if (landscape) {

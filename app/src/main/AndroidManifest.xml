@@ -34,5 +34,15 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <!-- Lets the app chosen in the share sheet read the exported file. Nothing else is reachable. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.exports"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/export_paths" />
+        </provider>
     </application>
 </manifest>

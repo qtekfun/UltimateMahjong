@@ -31,6 +31,8 @@ import com.qtekfun.ultimatemahjong.ui.game.GameUiState
 import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
 import com.qtekfun.ultimatemahjong.ui.home.HomeScreen
 import com.qtekfun.ultimatemahjong.ui.home.PathEntry
+import com.qtekfun.ultimatemahjong.ui.io.ExportDialogs
+import com.qtekfun.ultimatemahjong.ui.io.exportViewModel
 import com.qtekfun.ultimatemahjong.ui.path.PathListScreen
 import com.qtekfun.ultimatemahjong.ui.settings.SettingsFlow
 
@@ -51,6 +53,7 @@ fun AppNavigation(
     val current = rememberUpdatedState(settings)
     val state = game.state.collectAsStateWithLifecycle()
     val currentLevel = container.path.currentLevel.collectAsStateWithLifecycle(null)
+    val export = exportViewModel(container)
     val setup = rememberSaveable(stateSaver = FreeSetup.Saver) { mutableStateOf(FreeSetup()) }
     NavHost(
         nav,
@@ -67,8 +70,11 @@ fun AppNavigation(
         composable(Routes.SETTINGS) {
             SettingsFlow(current.value, container.settings) { nav.popBackStack(Routes.HOME, inclusive = false) }
         }
-        composable(Routes.GAME) { GameDestination(nav, game, state.value, setup, current.value) }
+        composable(Routes.GAME) {
+            GameDestination(nav, GameModels(game, export), state.value, setup, current.value)
+        }
     }
+    ExportDialogs(export)
     val open = state.value !is GameUiState.Idle
     LaunchedEffect(open) {
         val onGame = nav.currentDestination?.route == Routes.GAME

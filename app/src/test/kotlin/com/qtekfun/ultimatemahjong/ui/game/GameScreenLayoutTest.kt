@@ -32,7 +32,7 @@ private const val PORTRAIT = "w400dp-h800dp-port-xhdpi"
 private const val LANDSCAPE = "w800dp-h400dp-land-xhdpi"
 private const val CUTOUT_PX = 100
 
-private val MENU = listOf("Exit", "Restart")
+private val MENU = listOf("Exit", "Export", "Restart")
 private val MOVES = listOf("Undo", "Hint", "Redo")
 
 // covers R-GAME-6 R-UI-5

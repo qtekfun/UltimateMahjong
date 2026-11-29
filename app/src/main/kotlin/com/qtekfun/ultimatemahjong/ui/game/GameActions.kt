@@ -10,5 +10,6 @@ data class GameActions(
     val undo: () -> Unit,
     val redo: () -> Unit,
     val restart: () -> Unit,
-    val exit: () -> Unit
+    val exit: () -> Unit,
+    val export: () -> Unit = {}
 )
