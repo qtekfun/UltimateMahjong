@@ -10,19 +10,24 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.qtekfun.ultimatemahjong.data.NewGame
-import com.qtekfun.ultimatemahjong.data.PathProgress
+import com.qtekfun.ultimatemahjong.di.AppContainer
 import com.qtekfun.ultimatemahjong.engine.rules.GameAction
+import com.qtekfun.ultimatemahjong.ui.free.FreeSetup
+import com.qtekfun.ultimatemahjong.ui.free.freeMode
 import com.qtekfun.ultimatemahjong.ui.game.GameActions
 import com.qtekfun.ultimatemahjong.ui.game.GameScreen
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
@@ -38,14 +43,10 @@ private const val FADE_MILLIS = 220
  * does, also one restored when the app starts, and closes when the game is left.
  */
 @Composable
-fun AppNavigation(
-    game: GameViewModel,
-    path: PathProgress,
-    newSeed: () -> Long,
-    nav: NavHostController = rememberNavController()
-) {
-    val state by game.state.collectAsStateWithLifecycle()
-    val currentLevel by path.currentLevel.collectAsStateWithLifecycle(null)
+fun AppNavigation(game: GameViewModel, container: AppContainer, nav: NavHostController = rememberNavController()) {
+    val state = game.state.collectAsStateWithLifecycle()
+    val currentLevel = container.path.currentLevel.collectAsStateWithLifecycle(null)
+    val setup = rememberSaveable(stateSaver = FreeSetup.Saver) { mutableStateOf(FreeSetup()) }
     NavHost(
         nav,
         startDestination = Routes.HOME,
@@ -53,43 +54,14 @@ fun AppNavigation(
         enterTransition = { fadeIn(tween(FADE_MILLIS)) },
         exitTransition = { fadeOut(tween(FADE_MILLIS)) }
     ) {
-        composable(Routes.HOME) {
-            // While this screen fades out, the game is already being prepared.
-            val idle = rememberLast(state as? GameUiState.Idle)
-            if (idle == null) {
-                Surface(Modifier.fillMaxSize()) {}
-            } else {
-                val level = currentLevel
-                // The path button already goes back to the saved game if that is the level it is at.
-                val otherGame = idle.canContinue && (level == null || idle.pathLevel != level)
-                HomeScreen(
-                    onStart = { difficulty, layoutId -> game.newGame(NewGame(difficulty, newSeed(), layoutId)) },
-                    onContinue = game::resume.takeIf { otherGame },
-                    path = level?.let {
-                        PathEntry(
-                            level = it,
-                            onContinue = { game.newGame(NewGame.path(it)) },
-                            onList = if (it > 1) {
-                                { nav.navigate(Routes.PATH) { launchSingleTop = true } }
-                            } else {
-                                null
-                            }
-                        )
-                    }
-                )
-            }
+        home(nav, game, state, currentLevel)
+        pathList(nav, game, container)
+        freeMode(nav, setup, container.classicLayouts) { choices ->
+            choices.toGame(container::newSeed)?.let(game::newGame)
         }
-        composable(Routes.PATH) {
-            val solved by path.solved.collectAsStateWithLifecycle(null)
-            PathListScreen(
-                solved = solved,
-                onPlay = { game.newGame(NewGame.path(it)) },
-                onBack = { nav.popBackStack(Routes.HOME, inclusive = false) }
-            )
-        }
-        composable(Routes.GAME) { Game(game, state) }
+        composable(Routes.GAME) { Game(game, state.value) }
     }
-    val open = state !is GameUiState.Idle
+    val open = state.value !is GameUiState.Idle
     LaunchedEffect(open) {
         val onGame = nav.currentDestination?.route == Routes.GAME
         if (open && !onGame) {
@@ -99,6 +71,48 @@ fun AppNavigation(
         }
     }
 }
+
+private fun NavGraphBuilder.home(
+    nav: NavHostController,
+    game: GameViewModel,
+    state: State<GameUiState>,
+    currentLevel: State<Int?>
+) = composable(Routes.HOME) {
+    // While this screen fades out, the game is already being prepared.
+    val idle = rememberLast(state.value as? GameUiState.Idle)
+    if (idle == null) {
+        Surface(Modifier.fillMaxSize()) {}
+        return@composable
+    }
+    val level = currentLevel.value
+    // The path button already goes back to the saved game if that is the level it is at.
+    val otherGame = idle.canContinue && (level == null || idle.pathLevel != level)
+    HomeScreen(
+        onFreeMode = { nav.navigate(Routes.FREE) { launchSingleTop = true } },
+        onContinue = game::resume.takeIf { otherGame },
+        path = level?.let {
+            PathEntry(
+                level = it,
+                onContinue = { game.newGame(NewGame.path(it)) },
+                onList = if (it > 1) {
+                    { nav.navigate(Routes.PATH) { launchSingleTop = true } }
+                } else {
+                    null
+                }
+            )
+        }
+    )
+}
+
+private fun NavGraphBuilder.pathList(nav: NavHostController, game: GameViewModel, container: AppContainer) =
+    composable(Routes.PATH) {
+        val solved by container.path.solved.collectAsStateWithLifecycle(null)
+        PathListScreen(
+            solved = solved,
+            onPlay = { game.newGame(NewGame.path(it)) },
+            onBack = { nav.popBackStack(Routes.HOME, inclusive = false) }
+        )
+    }
 
 @Composable
 private fun Game(game: GameViewModel, state: GameUiState) {

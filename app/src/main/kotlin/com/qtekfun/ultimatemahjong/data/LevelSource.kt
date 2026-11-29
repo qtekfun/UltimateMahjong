@@ -13,7 +13,16 @@ import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.model.Layout
 
 /** What the player asked to play. A null [layoutId] means a procedural layout. */
-data class NewGame(val difficulty: Int, val seed: Long, val layoutId: String? = null, val pathLevel: Int? = null) {
+data class NewGame(
+    val difficulty: Int,
+    val seed: Long,
+    val layoutId: String? = null,
+    val pathLevel: Int? = null,
+    /** Whether the player typed the seed. */
+    val typedSeed: Boolean = false,
+    /** Whether procedural boards may go beyond 144 tiles (R-MODE-7). Never on the path. */
+    val largeBoards: Boolean = false
+) {
     companion object {
         /** Level [level] of the path. Its layout is filled in by [LevelSource.resolve]. */
         fun path(level: Int) = NewGame(difficulty = level, seed = PathLevels.seed(level), pathLevel = level)
@@ -55,13 +64,17 @@ class ClassicLayouts(private val assets: AssetManager) {
 class GeneratedLevels(private val layouts: ClassicLayouts) : LevelSource {
     override fun board(game: NewGame): Board {
         val layout = game.layoutId?.let { layouts.read(it).layout }
-        val request = LevelRequest(seed = game.seed, difficulty = game.difficulty, layout = layout)
+        val request = LevelRequest(game.seed, game.difficulty, game.largeBoards, layout)
         return LevelGenerator().generate(request).board
     }
 
     override fun resolve(game: NewGame): NewGame {
         val number = game.pathLevel ?: return game
         val level = PathLevels.level(number, layouts.all.associate { it.id to it.layout })
-        return NewGame(level.request.difficulty, level.request.seed, level.classicLayoutId, number)
+        return game.copy(
+            difficulty = level.request.difficulty,
+            seed = level.request.seed,
+            layoutId = level.classicLayoutId
+        )
     }
 }

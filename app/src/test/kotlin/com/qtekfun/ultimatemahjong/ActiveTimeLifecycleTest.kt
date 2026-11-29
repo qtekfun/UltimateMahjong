@@ -51,7 +51,7 @@ class ActiveTimeLifecycleTest {
     fun onlyTheTimeInTheForegroundCounts() {
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         compose.waitUntil(timeoutMillis = 30_000) {
-            compose.onAllNodesWithText("Play").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Free mode").fetchSemanticsNodes().isNotEmpty()
         }
         scenario.onActivity { it.game.play(rowOf(Face.B1, Face.D1, Face.D1, Face.B1)) }
         // The game screen opens; time counts from then on.

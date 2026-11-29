@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import com.qtekfun.ultimatemahjong.ui.board.BOARD_TAG
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
@@ -56,9 +57,10 @@ class MainActivityTest {
     @Test
     fun aGameSurvivesTheProcessAndCanBeLeftAndContinued() {
         val first = ActivityScenario.launch(MainActivity::class.java)
+        waitFor("Free mode")
+        compose.onNodeWithText("Free mode").performScrollTo().performClick()
         waitFor("Play")
-        compose.onNodeWithText("Turtle").performClick()
-        compose.onNodeWithText("Play").performClick()
+        compose.onNodeWithText("Play").performScrollTo().performClick()
         waitForBoard()
         first.playOnePair()
         val before = first.playing().game

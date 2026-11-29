@@ -7,5 +7,7 @@ package com.qtekfun.ultimatemahjong.ui
 object Routes {
     const val HOME = "home"
     const val PATH = "path"
+    const val FREE = "free"
+    const val LAYOUTS = "layouts"
     const val GAME = "game"
 }

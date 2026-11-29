@@ -52,6 +52,8 @@ sealed interface GameUiState {
         val shake: Shake? = null,
         /** Which level this is, if it is known. */
         val origin: LevelOrigin? = null,
+        /** Whether the player typed the seed of this free game. */
+        val typedSeed: Boolean = false,
         /** Set only once the game is solved, so that no time can be shown during play (R-AA-3). */
         val activeMs: Long? = null
     ) : GameUiState
@@ -93,7 +95,7 @@ class GameViewModel(
         if (game != null) session.restore(saved, restored.second)
         if (game != null && saved.open) {
             session.time.inPlay = true
-            mutableState.value = playing(game, undoPolicy).copy(origin = session.origin)
+            mutableState.value = session.describe(playing(game, undoPolicy))
         } else {
             left = game
             mutableState.value = idle(left, session.origin)
@@ -113,15 +115,15 @@ class GameViewModel(
                 val resolved = levels.resolve(choice)
                 levels.board(resolved) to resolved.origin()
             }
-            play(board, origin)
+            play(board, origin, choice.typedSeed)
         }
     }
 
     /** Opens [board] as a game from the start. The game that was open or left is given up. */
-    fun play(board: Board, from: LevelOrigin? = null) {
+    fun play(board: Board, from: LevelOrigin? = null, typedSeed: Boolean = false) {
         ((mutableState.value as? GameUiState.Playing)?.game ?: left)?.let(session::abandon)
         left = null
-        session.start(from, typed = false)
+        session.start(from, typedSeed)
         show(GameState.start(Deal(board)))
     }
 
@@ -203,7 +205,7 @@ class GameViewModel(
         val won = game.status == GameStatus.Won
         session.time.inPlay = !won
         val activeMs = session.time.millis.takeIf { won }
-        mutableState.value = playing(game, undoPolicy, activeMs).copy(origin = session.origin)
+        mutableState.value = session.describe(playing(game, undoPolicy, activeMs))
         if (won) session.solved(game) else session.save(game, open = true)
     }
 }

@@ -25,3 +25,6 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 16 | Starting another game replaces the saved one without asking. | There is one saved game (design §9.1), and the app asks nothing it does not need to. |
 | 17 | The list of solved levels is reached from the home screen once a level has been solved, latest level first. It keeps the date of the first time each level was solved. | R-MODE-3: a plain list of number and date. |
 | 18 | *Exit* on the game screen returns to the home screen, wherever the game was started from. | The home screen is where a left game is continued. |
+| 19 | A typed seed is a whole number, decimal (64-bit, may be negative) or hexadecimal as written in level files (`0x…`). Words are not accepted. | Matches design §7.1 and needs no hashing rule that would have to be kept forever. |
+| 20 | The difficulty field takes up to nine digits. | No practical limit (R-MODE-4) that still fits the number type; the curve stops changing long before. |
+| 21 | Free mode starts at difficulty 5 and remembers its choices until the app is closed. | The suggestion of R-STAT-4 comes with T7.3; storing the choices would be one more setting. |
