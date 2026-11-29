@@ -36,7 +36,7 @@
 | T6.4 End screen | Done | [#47](https://github.com/qtekfun/UltimateMahjong/pull/47) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
-| T9.1 Settings screen | Done | — |
+| T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
 
 ## Releases
 
