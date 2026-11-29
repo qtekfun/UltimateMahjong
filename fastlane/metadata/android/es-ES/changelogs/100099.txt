@@ -1,0 +1,1 @@
+Nuevo aspecto del tablero, copia de seguridad, importación de tableros de KMahjongg y lector de pantalla.

@@ -1,0 +1,1 @@
+A new look for the board, backup of your data, import of KMahjongg layouts and screen reader support.
