@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   with a preview, index labels, dimming of blocked tiles, light or dark theme, wallpaper colours (off by default), tile
   sound (off by default), vibration and the language of the app.
 - An original soft tile click, synthesised by `scripts/synth-click.py`.
+- About screen, reached from Settings: version, licence, link to the source, credits and the licences of the
+  third-party software.
 
 ## [0.7.0] - 2026-11-29
 

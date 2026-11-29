@@ -38,7 +38,7 @@ class SettingsPictureTest {
     private fun picture(name: String, settings: AppSettings = AppSettings()) {
         compose.setContent {
             UltimateMahjongTheme {
-                SettingsScreen(settings, {}, LanguageChoice(AppLanguage.System) {}, onBack = {})
+                SettingsScreen(settings, {}, LanguageChoice(AppLanguage.System) {}, onBack = {}, onAbout = {})
             }
         }
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()

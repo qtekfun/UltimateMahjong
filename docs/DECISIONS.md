@@ -40,3 +40,5 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 31 | The tile theme is independent of the light or dark theme of the app. | They are separate settings in design §9.1. |
 | 32 | Only English and Spanish resources are packaged, also for the libraries. | R-UI-4 and the APK size limit (R-NFR-4). |
 | 33 | Settings is one self-contained destination (`SettingsFlow`), opened from a text button on the home screen. | It is one route of the app navigation, and its pages stay inside it. |
+| 34 | About is reached from Settings. It lists third-party software by publisher, not artifact by artifact, from a hand-written list; each entry opens the full licence text, bundled with the app. | R-UI-6; no licence plugin is in the dependency list. |
+| 35 | The source link opens the project's GitHub page in the browser, and its address is shown for copying where there is none. The app itself stays without network access. | R-UI-6, R-AA-6. |

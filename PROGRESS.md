@@ -37,6 +37,7 @@
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
+| T9.5 About screen | Done | — |
 
 ## Releases
 
@@ -143,6 +144,9 @@
 - T9.1: `datastore-preferences` 1.3.0 and `appcompat` 1.8.0 added (both listed in design §2). Undo and the board style
   now come from Settings; large boards reach free games. Decisions 26 to 33 in `docs/DECISIONS.md`. Not tried on a
   device: how the click sounds and how the vibration feels.
+- T9.4: only the per-app language is done (with T9.1). The translation review stays open.
+- T9.5: the list of third-party software is written by hand (`ui/about/Licences.kt`) from the release classpath; look at
+  it again when a dependency is added.
 
 ## Open questions
 

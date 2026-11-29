@@ -27,6 +27,7 @@ import com.qtekfun.ultimatemahjong.data.UNDO_LIMITS
 import com.qtekfun.ultimatemahjong.data.UndoMode
 import com.qtekfun.ultimatemahjong.ui.board.TileTheme
 import com.qtekfun.ultimatemahjong.ui.theme.ChoiceGroup
+import com.qtekfun.ultimatemahjong.ui.theme.LinkRow
 import com.qtekfun.ultimatemahjong.ui.theme.ScreenHeader
 import com.qtekfun.ultimatemahjong.ui.theme.SectionCard
 import com.qtekfun.ultimatemahjong.ui.theme.SectionLabel
@@ -48,7 +49,8 @@ internal fun SettingsScreen(
     settings: AppSettings,
     onChange: SettingsChange,
     language: LanguageChoice,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onAbout: () -> Unit
 ) {
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding()) {
@@ -61,6 +63,13 @@ internal fun SettingsScreen(
                 second = {
                     AppearanceCard(settings, onChange, language)
                     SoundCard(settings, onChange)
+                    SectionCard(stringResource(R.string.about_title)) {
+                        LinkRow(
+                            stringResource(R.string.settings_about),
+                            onAbout,
+                            description = stringResource(R.string.settings_about_description)
+                        )
+                    }
                 }
             )
         }
