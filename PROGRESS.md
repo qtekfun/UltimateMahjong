@@ -30,7 +30,7 @@
 | T5.2 Board renderer | Done | [#33](https://github.com/qtekfun/UltimateMahjong/pull/33) |
 | T5.3 Game screen | Done | [#34](https://github.com/qtekfun/UltimateMahjong/pull/34) |
 | T5.4 Auto-save and resume | Done | [#35](https://github.com/qtekfun/UltimateMahjong/pull/35) |
-| T6.5 Active time | Done | — |
+| T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 
 ## Releases
 
