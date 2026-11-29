@@ -76,6 +76,9 @@ android {
         }
     }
 
+    // The exported schemas, which the migration test reads as assets. Only in debug builds.
+    sourceSets.getByName("debug").assets.directories.add("schemas")
+
     lint {
         warningsAsErrors = true
         abortOnError = true
@@ -114,6 +117,7 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+    testImplementation(libs.androidx.room.testing)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 

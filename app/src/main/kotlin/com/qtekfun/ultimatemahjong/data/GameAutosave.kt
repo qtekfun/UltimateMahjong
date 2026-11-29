@@ -9,20 +9,26 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Writes the game in the order the changes happen. [scope] outlives the screens, so a write is not cancelled by leaving
- * the game.
+ * Writes the game and the history in the order the changes happen. [scope] outlives the screens, so a write is not
+ * cancelled by leaving the game.
  */
-class GameAutosave(private val store: SavedGameStore, private val scope: CoroutineScope) {
+class GameAutosave(
+    private val store: SavedGameStore,
+    private val scope: CoroutineScope,
+    private val log: GameLog = GameLog {}
+) {
     // Fair: writers get it in the order they asked.
     private val lock = Mutex()
 
     suspend fun load(): SavedGame? = lock.withLock { store.load() }
 
-    fun save(game: SavedGame) {
-        scope.launch { lock.withLock { store.save(game) } }
-    }
+    fun save(game: SavedGame) = write { store.save(game) }
 
-    fun clear() {
-        scope.launch { lock.withLock { store.clear() } }
+    fun clear() = write { store.clear() }
+
+    fun record(record: GameRecord) = write { log.add(record) }
+
+    private fun write(change: suspend () -> Unit) {
+        scope.launch { lock.withLock { change() } }
     }
 }

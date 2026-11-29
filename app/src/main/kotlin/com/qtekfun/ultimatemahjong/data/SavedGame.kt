@@ -39,7 +39,11 @@ data class SavedGame(
     val hintsUsed: Int,
     val undosUsed: Int,
     val activeMs: Long,
-    val open: Boolean
+    val open: Boolean,
+    /** Wall clock time, or 0 if unknown. */
+    val startedAt: Long = 0,
+    /** Whether the player typed the seed of a free game, so that the setup can offer it again. */
+    val typedSeed: Boolean = false
 ) {
     /** The game as it was and its origin, or null if the record is damaged. */
     fun restore(): Pair<GameState, LevelOrigin?>? {
@@ -63,16 +67,6 @@ data class SavedGame(
             open = open
         )
 
-        private fun levelFile(board: Board, origin: LevelOrigin?) = LevelJson.encode(
-            LevelDocument(
-                format = LevelDocument.FORMAT,
-                formatVersion = LevelDocument.VERSION,
-                id = levelId(board),
-                origin = origin,
-                board = BoardData.of(board)
-            )
-        )
-
         private fun encodeMoves(moves: List<TilePair>) = moves.joinToString(",") { "${it.first}-${it.second}" }
 
         private fun decodeMoves(text: String): List<TilePair>? {
@@ -85,6 +79,17 @@ data class SavedGame(
         }
     }
 }
+
+/** [board] as a level file, with where it came from. */
+internal fun levelFile(board: Board, origin: LevelOrigin?) = LevelJson.encode(
+    LevelDocument(
+        format = LevelDocument.FORMAT,
+        formatVersion = LevelDocument.VERSION,
+        id = levelId(board),
+        origin = origin,
+        board = BoardData.of(board)
+    )
+)
 
 /** Keeps the one game in progress. */
 interface SavedGameStore {

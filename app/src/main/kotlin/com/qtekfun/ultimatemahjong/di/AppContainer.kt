@@ -9,6 +9,7 @@ import com.qtekfun.ultimatemahjong.data.GameAutosave
 import com.qtekfun.ultimatemahjong.data.GameDatabase
 import com.qtekfun.ultimatemahjong.data.GeneratedLevels
 import com.qtekfun.ultimatemahjong.data.LevelSource
+import com.qtekfun.ultimatemahjong.data.MIGRATION_1_2
 import com.qtekfun.ultimatemahjong.data.RoomSavedGameStore
 import java.security.SecureRandom
 import kotlinx.coroutines.CoroutineScope
@@ -21,11 +22,14 @@ class AppContainer(context: Context) {
 
     val levels: LevelSource = GeneratedLevels(application.assets)
 
-    private val database = Room.databaseBuilder(application, GameDatabase::class.java, GameDatabase.NAME).build()
+    private val database = Room.databaseBuilder(application, GameDatabase::class.java, GameDatabase.NAME)
+        .addMigrations(MIGRATION_1_2)
+        .build()
 
     val autosave = GameAutosave(
         RoomSavedGameStore(database.savedGames()),
-        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+        database.gameRecords()::insert
     )
 
     /** Seeds of free games. The engine itself never reads a random source. */
