@@ -40,8 +40,8 @@
 | T7.3 Suggested difficulty | Done | same PR as T7.2 |
 | T7.4 Reset statistics and path | Done | same PR as T7.2 |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
-| T9.3 Screen reader support and accessibility checks | Done | — |
-| T9.4 Spanish translation and per-app language | Done | — |
+| T9.3 Screen reader support and accessibility checks | Done | [#61](https://github.com/qtekfun/UltimateMahjong/pull/61) |
+| T9.4 Spanish translation and per-app language | Done | [#61](https://github.com/qtekfun/UltimateMahjong/pull/61) |
 | T9.5 About screen | Done | [#50](https://github.com/qtekfun/UltimateMahjong/pull/50) |
 | T8.1 Export a level | Done | [#51](https://github.com/qtekfun/UltimateMahjong/pull/51) |
 | T8.2 Export a level pack | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
