@@ -127,7 +127,7 @@ class ImportViewModelTest {
         assertEquals(origin.copy(mode = "imported"), from)
 
         // Exported again from the list, it is the same level.
-        val again = export("again.json") { stored { imported.file(item.id) } }
+        val again = export("again.json") { file { imported.file(item.id)?.let { stored(it) } } }
         model.delete(item.id)
         imported.items.first { it.isEmpty() }
         assertEquals(ImportState.Done(1, 0, 0), model.importing(again))

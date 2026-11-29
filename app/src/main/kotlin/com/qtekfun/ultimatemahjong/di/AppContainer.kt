@@ -11,6 +11,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import com.qtekfun.ultimatemahjong.BuildConfig
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.data.AppSettingsBackup
+import com.qtekfun.ultimatemahjong.data.BackupStore
 import com.qtekfun.ultimatemahjong.data.ClassicLayouts
 import com.qtekfun.ultimatemahjong.data.CustomLayouts
 import com.qtekfun.ultimatemahjong.data.Documents
@@ -29,6 +31,8 @@ import com.qtekfun.ultimatemahjong.data.SettingsRepository
 import com.qtekfun.ultimatemahjong.data.suggestions
 import com.qtekfun.ultimatemahjong.engine.format.AppInfo
 import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
+import com.qtekfun.ultimatemahjong.ui.settings.AppLanguage
+import com.qtekfun.ultimatemahjong.ui.settings.PerAppLanguage
 import java.security.SecureRandom
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -82,6 +86,16 @@ class AppContainer(context: Context) {
     val appInfo = AppInfo(application.getString(R.string.app_name), BuildConfig.VERSION_NAME)
 
     val exports = LevelExports(levels, appInfo, ::levelName)
+
+    val backup = BackupStore(
+        database,
+        AppSettingsBackup(
+            settings,
+            language = { PerAppLanguage.get().tag },
+            setLanguage = { PerAppLanguage.set(AppLanguage.of(it)) }
+        ),
+        appInfo
+    )
 
     /** The name written in an exported level. */
     private fun levelName(origin: LevelOrigin?): String {

@@ -46,6 +46,9 @@ private fun FilesDestination(
     val layouts by container.customLayouts.all.collectAsStateWithLifecycle(emptyList())
     val levelPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(), import::levels)
     val layoutPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(), import::layout)
+    val restore = restoreViewModel(container)
+    val restoring by restore.state.collectAsStateWithLifecycle()
+    val backupPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(), restore::open)
     val resources = LocalResources.current
     val choose = { picker: ActivityResultLauncher<Array<String>> ->
         try {
@@ -65,10 +68,19 @@ private fun FilesDestination(
                 export.pack(from, to, resources.getString(R.string.files_pack_name, from, to))
             },
             play = { id -> import.open(id) { board, origin -> game.play(board, origin) } },
-            export = { id -> export.stored { container.imported.file(id) } },
-            delete = import::delete
+            export = { id -> export.file { container.imported.file(id)?.let { stored(it) } } },
+            delete = import::delete,
+            backup = { export.file { container.backup.export() } },
+            restore = {
+                try {
+                    backupPicker.launch(ANY_TYPE)
+                } catch (_: ActivityNotFoundException) {
+                    restore.unavailable()
+                }
+            }
         ),
         layouts = layouts
     )
     ImportDialogs(state, import::duplicates, import::dismiss)
+    RestoreDialogs(restoring, restore::confirm, restore::dismiss)
 }

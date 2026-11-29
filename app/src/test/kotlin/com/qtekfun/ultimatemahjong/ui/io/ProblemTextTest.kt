@@ -4,6 +4,7 @@
 package com.qtekfun.ultimatemahjong.ui.io
 
 import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
+import com.qtekfun.ultimatemahjong.engine.format.validation.BackupSection
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportProblem
 import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutFileProblem
 import com.qtekfun.ultimatemahjong.engine.layout.LayoutProblem
@@ -148,6 +149,26 @@ private val MESSAGES = listOf(
         ImportFailure.Layout(LayoutFileProblem.CannotBeDealt),
         "No solvable level can be dealt on this layout.",
         "En este tablero no se puede repartir ningún nivel con solución."
+    ),
+    Triple(
+        invalid(ImportProblem.InBackup(BackupSection.Games, 2, ImportProblem.Malformed)),
+        "History, entry 3: The file is damaged: something is missing or has the wrong type.",
+        "Historial, entrada 3: El archivo está dañado: falta algo o su tipo no es correcto."
+    ),
+    Triple(
+        invalid(ImportProblem.InBackup(BackupSection.Path, 0, ImportProblem.Malformed)),
+        "Path, entry 1: The file is damaged: something is missing or has the wrong type.",
+        "Camino, entrada 1: El archivo está dañado: falta algo o su tipo no es correcto."
+    ),
+    Triple(
+        invalid(ImportProblem.InBackup(BackupSection.Levels, 0, ImportProblem.Unsolvable)),
+        "Imported levels, entry 1: This level cannot be solved.",
+        "Niveles importados, entrada 1: Este nivel no tiene solución."
+    ),
+    Triple(
+        invalid(ImportProblem.InBackup(BackupSection.Layouts, 0, ImportProblem.TooLarge)),
+        "Your layouts, entry 1: The file holds more than this device can read.",
+        "Tus tableros, entrada 1: El archivo contiene más de lo que este dispositivo puede leer."
     )
 )
 

@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.qtekfun.ultimatemahjong.ui.board.TileTheme
 import java.io.IOException
@@ -18,6 +19,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -77,6 +79,33 @@ private fun MutablePreferences.write(settings: AppSettings) {
     this[Keys.dynamicColor] = settings.dynamicColor
 }
 
+/** The settings by their DataStore keys, as text, which is how a backup writes them. */
+internal fun AppSettings.asText(): Map<String, String> = mutablePreferencesOf()
+    .apply { write(this@asText) }
+    .asMap()
+    .entries.associate { (key, value) -> key.name to value.toString() }
+
+/** The settings of [values], written by [asText]. Missing, unknown and damaged values give the default. */
+internal fun settingsOfText(values: Map<String, String>): AppSettings {
+    val preferences = mutablePreferencesOf()
+    for (key in listOf(Keys.undoMode, Keys.tileTheme, Keys.themeMode)) {
+        values[key.name]?.let { preferences[key] = it }
+    }
+    values[Keys.undoLimit.name]?.toIntOrNull()?.let { preferences[Keys.undoLimit] = it }
+    val switches = listOf(
+        Keys.indexLabels,
+        Keys.dimBlocked,
+        Keys.largeBoards,
+        Keys.tileSound,
+        Keys.haptics,
+        Keys.dynamicColor
+    )
+    for (key in switches) {
+        values[key.name]?.toBooleanStrictOrNull()?.let { preferences[key] = it }
+    }
+    return preferences.toSettings()
+}
+
 /** The settings of the app, kept in DataStore Preferences. */
 class SettingsRepository(private val store: DataStore<Preferences>, private val scope: CoroutineScope) {
     /** Null only until the file has been read. A file that cannot be read gives the defaults. */
@@ -84,6 +113,9 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map { it.toSettings() }
         .stateIn(scope, SharingStarted.Eagerly, null)
+
+    /** The settings as they are stored now. */
+    suspend fun stored(): AppSettings = store.data.first().toSettings()
 
     /** Applies [change] to the stored settings. */
     fun update(change: (AppSettings) -> AppSettings): Job = scope.launch {

@@ -70,3 +70,8 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 61 | A custom layout is named after its file, and its id is a hash of its positions, so importing the same tiles again only renames it. | The `.desktop` file that holds KMahjongg names is not part of what the player picks. |
 | 62 | Custom layouts appear in the free mode list of layouts before the classic ones, and are deleted from *Import and export*. The path never uses them. | R-EXP-5; the path is the same for everyone (R-MODE-1). |
 | 63 | The glyph of a flower stands on a red round band and that of a season on a blue square band. | Any flower matches any flower and any season any season (design §5.1); the owner took such a hint for a bug. |
+| 64 | The backup is on *Import and export*, not in Settings. | It is one more import and export, and shares their dialogs. |
+| 65 | One wrong entry refuses the whole backup, and restoring replaces everything in one transaction. Imported levels are checked again but not solved again; their *verified* mark travels in a `verified` field of the level object. | A backup replaces the data, so half of one is worse than none; solving thousands of levels would take too long. |
+| 66 | The game in progress is neither in a backup nor discarded when one is restored. | Design §7.4 leaves it out; deleting it would lose something the backup cannot give back. |
+| 67 | Settings travel as text under their DataStore names, plus `language` (empty to follow the system). A backup without settings leaves them as they are. | AppCompat keeps the language (decision 29). |
+| 68 | A backup is written and read up to 48 MB; exporting more is refused rather than writing a file that could not be restored. | The whole file is checked in memory on a phone. |

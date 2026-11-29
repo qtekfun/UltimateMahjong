@@ -64,6 +64,8 @@ abstract class GameDatabase : RoomDatabase() {
 
     abstract fun customLayouts(): CustomLayoutDao
 
+    abstract fun backup(): BackupDao
+
     companion object {
         const val NAME = "ultimatemahjong.db"
     }

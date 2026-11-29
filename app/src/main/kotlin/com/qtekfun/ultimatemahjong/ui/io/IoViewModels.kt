@@ -18,6 +18,11 @@ internal fun importViewModel(container: AppContainer): ImportViewModel = viewMod
     }
 )
 
+@Composable
+internal fun restoreViewModel(container: AppContainer): RestoreViewModel = viewModel(
+    factory = viewModelFactory { initializer { RestoreViewModel(container.documents, container.backup) } }
+)
+
 /** The export of the whole app: one for every screen. Call it outside the navigation graph. */
 @Composable
 internal fun exportViewModel(container: AppContainer): ExportViewModel = viewModel(

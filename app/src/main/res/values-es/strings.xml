@@ -236,4 +236,20 @@
     <string name="problem_layout_stray">Hay un trozo que no pertenece a ninguna ficha (línea: %1$d, columna: %2$d).</string>
     <string name="problem_layout_tiles">Un tablero puede tener hasta 288 fichas. Este tiene: %1$d.</string>
     <string name="problem_layout_undealable">En este tablero no se puede repartir ningún nivel con solución.</string>
+    <string name="files_backup_title">Copia de seguridad</string>
+    <string name="files_backup_help">Ajustes, avance del camino, historial, niveles y tableros importados en un archivo. La partida en curso no se incluye.</string>
+    <string name="files_backup_export">Exportar copia de seguridad</string>
+    <string name="files_backup_restore">Restaurar copia de seguridad</string>
+    <string name="restore_title">¿Reemplazar tus datos?</string>
+    <string name="restore_warning">Todo lo que hay en la aplicación se reemplaza por la copia, y lo que tienes ahora se pierde. La partida en curso se conserva.</string>
+    <string name="restore_path_level">Nivel del camino en la copia: %1$d.</string>
+    <string name="restore_games">Partidas en el historial: %1$d.</string>
+    <string name="restore_levels">Niveles importados: %1$d.</string>
+    <string name="restore_layouts">Tableros tuyos: %1$d.</string>
+    <string name="restore_replace">Reemplazar</string>
+    <string name="restore_working">Restaurando…</string>
+    <string name="restore_done">Se ha restaurado la copia de seguridad.</string>
+    <string name="backup_section_path">Camino</string>
+    <string name="backup_section_games">Historial</string>
+    <string name="problem_in_backup">%1$s, entrada %2$d: %3$s</string>
 </resources>

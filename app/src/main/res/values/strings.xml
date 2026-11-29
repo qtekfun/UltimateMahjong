@@ -234,4 +234,20 @@
     <string name="problem_layout_stray">A piece belongs to no tile (line: %1$d, column: %2$d).</string>
     <string name="problem_layout_tiles">A layout can have up to 288 tiles. This one has: %1$d.</string>
     <string name="problem_layout_undealable">No solvable level can be dealt on this layout.</string>
+    <string name="files_backup_title">Backup</string>
+    <string name="files_backup_help">Settings, path progress, history, imported levels and layouts in one file. The game in progress is not included.</string>
+    <string name="files_backup_export">Export backup</string>
+    <string name="files_backup_restore">Restore backup</string>
+    <string name="restore_title">Replace your data?</string>
+    <string name="restore_warning">Everything in the app is replaced by the backup, and what you have now is lost. The game in progress is kept.</string>
+    <string name="restore_path_level">Path level in the backup: %1$d.</string>
+    <string name="restore_games">Games in the history: %1$d.</string>
+    <string name="restore_levels">Imported levels: %1$d.</string>
+    <string name="restore_layouts">Your layouts: %1$d.</string>
+    <string name="restore_replace">Replace</string>
+    <string name="restore_working">Restoring…</string>
+    <string name="restore_done">The backup has been restored.</string>
+    <string name="backup_section_path">Path</string>
+    <string name="backup_section_games">History</string>
+    <string name="problem_in_backup">%1$s, entry %2$d: %3$s</string>
 </resources>
