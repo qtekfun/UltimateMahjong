@@ -31,7 +31,7 @@
 | T5.3 Game screen | Done | [#34](https://github.com/qtekfun/UltimateMahjong/pull/34) |
 | T5.4 Auto-save and resume | Done | [#35](https://github.com/qtekfun/UltimateMahjong/pull/35) |
 | T6.1 Home screen | Done | [#43](https://github.com/qtekfun/UltimateMahjong/pull/43) |
-| T6.2 Path mode | Done | — |
+| T6.2 Path mode | Done | [#45](https://github.com/qtekfun/UltimateMahjong/pull/45) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 
