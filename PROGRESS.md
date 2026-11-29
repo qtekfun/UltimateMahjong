@@ -170,9 +170,9 @@
   `SettingsRepository.asText`). Decisions 64 to 68. Not tried on a device: the system file picker and the share sheet.
 - T9.3: the board is still one canvas; `BoardSemantics` lays empty nodes over the tiles and moves them in the layer
   phase. `ScreensAccessibilityTest` checks names, 48 dp targets and whole texts at font sizes 1, 1.5 and 2; add new
-  screens to it. Decisions 89 to 95 in `docs/DECISIONS.md`. Not tried with TalkBack on a device.
+  screens to it. Decisions 70 to 76 in `docs/DECISIONS.md`. Not tried with TalkBack on a device.
   The statistics, import and export screens and their dialogs are covered too.
-- T9.4: Spanish strings reviewed (decision 96); `MissingTranslation` is a lint error.
+- T9.4: Spanish strings reviewed (decision 77); `MissingTranslation` is a lint error.
 
 ## Open questions
 
