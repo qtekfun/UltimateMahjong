@@ -411,9 +411,9 @@ Measured with `SystemClock.elapsedRealtime()` deltas while the game screen is `R
 - Bamboo `B1–B9`: segmented sticks in traditional arrangements; `B1` = a single large stylised stalk with a leaf (original design).
 - Characters `C1–C9`: numeral glyph `一二三四五六七八九` in blue above `萬` in red.
 - Winds: `東 南 西 北`. Dragons: `中` red, `發` green, white dragon = blue rectangular frame.
-- Flowers `F1–F4`: `梅 蘭 菊 竹` with a small coloured motif and number. Seasons `S1–S4`: `春 夏 秋 冬` likewise.
+- Flowers `F1–F4`: one and the same picture (a red blossom) for all four. Seasons `S1–S4`: one and the same picture (a sun over water) for all four. Tiles that match look identical (owner's decision, 2026-11-29).
 - CJK glyphs from the bundled Noto Serif CJK subset containing exactly: `一二三四五六七八九萬東南西北中發梅蘭菊竹春夏秋冬`. Subset produced by `scripts/subset-font.sh` (fonttools `pyftsubset`), committed with `OFL.txt`.
-- Index labels (R-UI-2) drawn in a corner with the face id.
+- Index labels (R-UI-2) drawn in a corner with the face id; the four flowers share the label `F` and the four seasons `T`, because they match.
 - Themes: *Classic* (ivory body, green-ish side), *Dark* (charcoal body, light symbols), *High contrast* (white body, black outlines, saturated symbols, labels forced on).
 
 ## 11. Testing strategy

@@ -28,9 +28,6 @@ private const val WINDS = "東南西北"
 private const val RED_DRAGON = "中"
 private const val GREEN_DRAGON = "發"
 
-private const val FLOWERS = "梅蘭菊竹"
-private const val SEASONS = "春夏秋冬"
-
 /** Space between the edge of the face and its artwork, as a fraction of the width. */
 private const val MARGIN = 0.09f
 
@@ -68,7 +65,7 @@ class TileFacePainter(private val glyphs: Typeface) {
     }
 
     /** Draws [face] inside [bounds], which is the visible front of a tile. */
-    fun DrawScope.drawFace(face: Face, bounds: Rect, colors: TileColors, numbered: Boolean = true) {
+    fun DrawScope.drawFace(face: Face, bounds: Rect, colors: TileColors) {
         val area = bounds.deflate(bounds.width * MARGIN)
         val rank = face.ordinal % 9 + 1
         when (face) {
@@ -93,11 +90,10 @@ class TileFacePainter(private val glyphs: Typeface) {
 
             Face.DW -> frame(area, colors)
 
-            in Face.F1..Face.F4 -> flower(face.ordinal - Face.F1.ordinal, area, colors)
+            in Face.F1..Face.F4 -> flowerPicture(area, colors)
 
-            else -> season(face.ordinal - Face.S1.ordinal, area, colors)
+            else -> seasonPicture(area, colors)
         }
-        if (numbered && face >= Face.F1) number((face.ordinal - Face.F1.ordinal) % 4 + 1, area, colors)
     }
 
     private fun DrawScope.glyph(text: String, center: Offset, size: Float, color: Color) {
@@ -136,39 +132,6 @@ class TileFacePainter(private val glyphs: Typeface) {
         glyph(NUMERALS[rank - 1].toString(), area.at(0.5f, 0.26f), area.width * 0.7f, colors.blue)
         glyph(CHARACTER_SIGN, area.at(0.5f, 0.73f), area.width * 0.74f, colors.red)
     }
-
-    /** The number of a flower or season, in its corner. */
-    private fun DrawScope.number(number: Int, area: Rect, colors: TileColors) {
-        paint.typeface = Typeface.DEFAULT_BOLD
-        glyph(number.toString(), area.at(0.09f, 0.07f), area.width * 0.23f, colors.ink)
-        paint.typeface = glyphs
-    }
-
-    private fun picture(area: Rect) = Rect(area.at(0.08f, 0f), area.at(1f, 0.6f))
-
-    private fun DrawScope.flower(index: Int, area: Rect, colors: TileColors) {
-        val above = picture(area)
-        when (index) {
-            0 -> plum(above, colors)
-            1 -> orchid(above, colors)
-            2 -> chrysanthemum(above, colors)
-            else -> bambooSpray(above, colors)
-        }
-        seal(area, colors.red, round = true)
-        glyph(FLOWERS[index].toString(), area.at(0.5f, SEAL_CENTER), area.width * 0.42f, colors.body)
-    }
-
-    private fun DrawScope.season(index: Int, area: Rect, colors: TileColors) {
-        val above = picture(area)
-        when (index) {
-            0 -> spring(above, colors)
-            1 -> summer(above, colors)
-            2 -> autumn(above, colors)
-            else -> winter(above, colors)
-        }
-        seal(area, colors.blue, round = false)
-        glyph(SEASONS[index].toString(), area.at(0.5f, SEAL_CENTER), area.width * 0.42f, colors.body)
-    }
 }
 
 /** The face with its index label if the style asks for it; the artwork moves down to make room. */
@@ -180,7 +143,7 @@ fun DrawScope.drawTileFace(painter: TileFacePainter, face: Face, front: Rect, st
         val top = front.top + front.width * LABEL_ROOM
         val width = front.width * (front.bottom - top) / front.height
         val below = Rect(front.center.x - width / 2, top, front.center.x + width / 2, front.bottom)
-        drawFace(face, below, style.colors, numbered = false)
+        drawFace(face, below, style.colors)
         indexLabel(face)?.let { drawLabel(it, front, style.colors) }
     }
 }

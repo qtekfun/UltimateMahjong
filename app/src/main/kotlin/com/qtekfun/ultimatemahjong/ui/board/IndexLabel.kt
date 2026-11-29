@@ -21,6 +21,10 @@ fun indexLabel(face: Face): String? = when (face) {
 
     Face.DW -> "Wh"
 
-    // Flowers and seasons already carry their number; the letter tells the two groups apart.
+    // Matching tiles carry the same label: any flower matches any flower, and any season any season.
+    in Face.F1..Face.F4 -> "F"
+
+    in Face.S1..Face.S4 -> "T"
+
     else -> face.id
 }

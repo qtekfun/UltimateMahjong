@@ -75,3 +75,4 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 66 | The game in progress is neither in a backup nor discarded when one is restored. | Design §7.4 leaves it out; deleting it would lose something the backup cannot give back. |
 | 67 | Settings travel as text under their DataStore names, plus `language` (empty to follow the system). A backup without settings leaves them as they are. | AppCompat keeps the language (decision 29). |
 | 68 | A backup is written and read up to 48 MB; exporting more is refused rather than writing a file that could not be restored. | The whole file is checked in memory on a phone. |
+| 88 | The four flowers are drawn identically, and so are the four seasons: no glyph, number or band. Labels are `F` and `T`. Replaces decision 63. Matching rules and levels are unchanged. | The owner reads no Chinese: tiles that match must look the same, not be related in meaning. |

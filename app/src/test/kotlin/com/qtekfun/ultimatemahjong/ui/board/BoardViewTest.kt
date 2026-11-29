@@ -184,6 +184,8 @@ class BoardViewTest {
         assertEquals(true, BoardStyle(TileTheme.HighContrast).labelled)
         assertEquals(false, BoardStyle(TileTheme.Classic).labelled)
         assertEquals(true, BoardStyle(TileTheme.Classic, indexLabels = true).labelled)
-        assertEquals(Face.entries.size, Face.entries.mapNotNull(::indexLabel).toSet().size)
+        // One label per group of matching tiles: matching tiles read the same and others do not.
+        val labels = Face.entries.groupBy({ it.matchClass }, ::indexLabel).values.map { it.toSet().single() }
+        assertEquals(Face.entries.map { it.matchClass }.toSet().size, labels.toSet().size)
     }
 }
