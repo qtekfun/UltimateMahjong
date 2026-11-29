@@ -40,6 +40,7 @@ class SettingsScreenTest {
     private var settings by mutableStateOf(AppSettings())
     private var language by mutableStateOf(AppLanguage.System)
     private var back = 0
+    private var about = 0
 
     private fun show(initial: AppSettings = AppSettings()) {
         settings = initial
@@ -49,7 +50,8 @@ class SettingsScreenTest {
                     settings = settings,
                     onChange = { settings = it(settings) },
                     language = LanguageChoice(language) { language = it },
-                    onBack = { back++ }
+                    onBack = { back++ },
+                    onAbout = { about++ }
                 )
             }
         }
@@ -149,6 +151,15 @@ class SettingsScreenTest {
 
         assertEquals(AppLanguage.Spanish, language)
         assertEquals(AppSettings(), settings)
+    }
+
+    @Test
+    fun aboutIsReachedFromHere() {
+        show()
+
+        click("About UltimateMahjong")
+
+        assertEquals(1, about)
     }
 
     @Test

@@ -25,7 +25,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// covers R-AA-5 R-HELP-3 R-MODE-7 R-UI-4
+// covers R-AA-5 R-HELP-3 R-MODE-7 R-UI-4 R-UI-6
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = PHONE)
@@ -83,6 +83,26 @@ class SettingsActivityTest {
         compose.onNodeWithText("Undo").assertDoesNotExist()
         compose.onNodeWithText("Redo").assertDoesNotExist()
         assertTrue(app.playing().game.deal.board.size > 144)
+    }
+
+    private fun pressBack() = app.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+
+    @Test
+    fun aboutAndItsLicencesAreReachedAndLeftStepByStep() {
+        openSettings()
+        click("About UltimateMahjong")
+        app.waitFor("Read the licence")
+
+        click("Read the licence")
+        app.waitFor("GPL-3.0-or-later")
+        // Only the licence has this header now: the list of About is gone.
+        compose.onNodeWithText("Source code").assertDoesNotExist()
+        compose.onNodeWithText("Back").performClick()
+        app.waitFor("Source code")
+        pressBack()
+        app.waitFor("Large boards")
+        pressBack()
+        app.waitFor("Free mode")
     }
 
     @Test

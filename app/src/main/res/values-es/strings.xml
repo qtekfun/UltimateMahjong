@@ -85,4 +85,19 @@
     <string name="settings_tile_sound_description">Un chasquido suave al coger o quitar fichas.</string>
     <string name="settings_haptics">Vibración</string>
     <string name="settings_haptics_description">Un toque leve al coger o quitar fichas.</string>
+    <string name="settings_about">Acerca de UltimateMahjong</string>
+    <string name="settings_about_description">Versión, licencia y créditos.</string>
+    <string name="about_title">Acerca de</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_summary">Un solitario Mahjong tranquilo. Funciona sin conexión: sin anuncios, sin rastreo y sin permiso de red.</string>
+    <string name="about_licence_title">Licencia y código</string>
+    <string name="about_licence_summary">Software libre bajo la Licencia Pública General de GNU, versión 3 o posterior. Se ofrece sin ninguna garantía.</string>
+    <string name="about_read_licence">Leer la licencia</string>
+    <string name="about_source">Código fuente</string>
+    <string name="about_credits">Créditos</string>
+    <string name="about_kmahjongg">Inspiración y los tableros clásicos, del equipo de KDE Games y Alexey Charkov (GPL-2.0-or-later).</string>
+    <string name="about_gnome_mahjongg">Inspiración.</string>
+    <string name="about_font">Tipografía de los caracteres de las fichas. © 2017–2024 Adobe. SIL Open Font License 1.1.</string>
+    <string name="about_third_party">Software de terceros</string>
+    <string name="about_library_jetpack">Android Jetpack, con Compose y Material 3</string>
 </resources>
