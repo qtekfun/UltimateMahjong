@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-11-29
+
 ### Added
 
 - Store listing in English and Spanish, with the icon and phone screenshots drawn from the app by
@@ -156,6 +158,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Release pipeline: signed APK published from `v*` tags, shrunk release build, version code derived from `appVersion`, store metadata.
 
 [Unreleased]: https://github.com/qtekfun/UltimateMahjong/compare/v0.8.0...HEAD
+[1.0.0-rc.1]: https://github.com/qtekfun/UltimateMahjong/compare/v0.10.0...v1.0.0-rc.1
 [0.10.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.8.0...v0.10.0
 [0.8.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/qtekfun/UltimateMahjong/compare/v0.6.0...v0.7.0
