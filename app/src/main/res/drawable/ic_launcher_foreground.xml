@@ -3,6 +3,7 @@
   SPDX-License-Identifier: GPL-3.0-or-later
   SPDX-FileCopyrightText: UltimateMahjong contributors
 -->
+<!-- Original artwork: a thick tile (ivory face, jade back) with a ring and a dot, in the safe circle. -->
 
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -10,15 +11,21 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#B9A77C"
-        android:pathData="M42,32h30a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-30a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
+        android:fillColor="#4E9E7A"
+        android:pathData="M44,34h24a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-24a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" />
     <path
-        android:fillColor="#F6F0DE"
-        android:pathData="M37,27h30a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-30a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
+        android:fillColor="#D6C69A"
+        android:pathData="M41.5,31h24a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-24a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" />
+    <path
+        android:fillColor="#F8F3E3"
+        android:pathData="M39,28h24a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-24a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" />
+    <path
+        android:fillColor="#1F5C46"
+        android:pathData="M51,38.5a12.5,12.5 0,1 1,0 25a12.5,12.5 0,1 1,0 -25z" />
+    <path
+        android:fillColor="#F8F3E3"
+        android:pathData="M51,42.5a8.5,8.5 0,1 1,0 17a8.5,8.5 0,1 1,0 -17z" />
     <path
         android:fillColor="#B3261E"
-        android:pathData="M52,41a11,11 0,1 1,0 22a11,11 0,1 1,0 -22z" />
-    <path
-        android:fillColor="#F6F0DE"
-        android:pathData="M52,47a5,5 0,1 1,0 10a5,5 0,1 1,0 -10z" />
+        android:pathData="M51,46a5,5 0,1 1,0 10a5,5 0,1 1,0 -10z" />
 </vector>

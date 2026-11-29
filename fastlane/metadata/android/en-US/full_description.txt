@@ -1,7 +1,32 @@
 Mahjong solitaire that respects your time.
 
-* Fully offline: no network permission
-* No ads, no tracking
-* Designed not to be addictive: no streaks, rewards or notifications
+Clear the board by matching pairs of free tiles. Every generated deal can be solved, and there is always another one.
 
-In early development.
+Play
+
+* Path mode: an endless sequence of numbered levels of rising difficulty
+* Free mode: choose the difficulty, a random shape or one of 72 classic layouts, and if you like, the seed
+* Hints only when you ask for one; undo off, limited or unlimited
+* The game is saved after every move
+* Statistics and a history of games, to play a past level again
+* Export levels as files, and import them
+* Import KMahjongg .layout files and play your own layouts
+* Back up all your data to a file, and restore it
+
+Comfort
+
+* Zoom and pan, portrait and landscape
+* Classic, dark and high-contrast tiles, optional corner labels and dimming of blocked tiles
+* Light or dark theme
+* Screen reader support: every tile is named and said to be free or blocked
+* Screens adapt to large font sizes
+* English and Spanish
+
+Private and calm
+
+* Fully offline: no network permission
+* No ads, no tracking, no accounts
+* Designed not to be addictive: no streaks, rewards, achievements, leaderboards or notifications, no timer on screen while you play, and no level starts by itself
+* No sound unless you switch it on
+
+Free software under the GNU General Public License, version 3 or later.
