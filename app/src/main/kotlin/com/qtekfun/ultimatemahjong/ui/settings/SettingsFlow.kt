@@ -20,7 +20,7 @@ private enum class Page { Settings, About, Licence }
 
 /** The settings and what hangs from them, as one destination: [onClose] goes back to where it was opened. */
 @Composable
-fun SettingsFlow(settings: AppSettings, repository: SettingsRepository, onClose: () -> Unit) {
+fun SettingsFlow(settings: AppSettings, repository: SettingsRepository, resets: Resets, onClose: () -> Unit) {
     var page by rememberSaveable { mutableStateOf(Page.Settings) }
     var licence by rememberSaveable { mutableStateOf(Licence.Gpl3) }
     // Keeps where each page was scrolled to while another one is shown.
@@ -40,7 +40,8 @@ fun SettingsFlow(settings: AppSettings, repository: SettingsRepository, onClose:
                 onChange = { repository.update(it) },
                 language = LanguageChoice(PerAppLanguage.get(), PerAppLanguage::set),
                 onBack = back,
-                onAbout = { page = Page.About }
+                onAbout = { page = Page.About },
+                resets = resets
             )
 
             Page.About -> AboutScreen(back) {

@@ -25,6 +25,7 @@ import com.qtekfun.ultimatemahjong.data.PathProgress
 import com.qtekfun.ultimatemahjong.data.RoomGameLog
 import com.qtekfun.ultimatemahjong.data.RoomSavedGameStore
 import com.qtekfun.ultimatemahjong.data.SettingsRepository
+import com.qtekfun.ultimatemahjong.data.suggestions
 import com.qtekfun.ultimatemahjong.engine.format.AppInfo
 import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
 import java.security.SecureRandom
@@ -45,6 +46,12 @@ class AppContainer(context: Context) {
         .build()
 
     val path = PathProgress(database.path())
+
+    /** Every game played or given up, the latest first (R-STAT-1). */
+    val history = database.gameRecords().watchAll()
+
+    /** The difficulty suggested for free mode (R-STAT-4). */
+    val suggestedDifficulty = suggestions(database.gameRecords(), database.path())
 
     val autosave = GameAutosave(
         RoomSavedGameStore(database.savedGames()),
@@ -83,6 +90,11 @@ class AppContainer(context: Context) {
             else -> application.getString(R.string.export_name_other)
         }
     }
+
+    /** The two separate resets of R-STAT-5. */
+    suspend fun resetStatistics() = database.gameRecords().deleteAll()
+
+    suspend fun resetPath() = database.path().reset()
 
     /** Seeds of free games. The engine itself never reads a random source. */
     private val random = SecureRandom()

@@ -34,7 +34,7 @@ class HomeScreenTest {
                 HomeScreen(
                     onFreeMode = { chosen += "free" },
                     onContinue = onContinue.takeIf { canContinue },
-                    entries = HomeEntries(onImport = { chosen += "import" }),
+                    entries = HomeEntries(onImport = { chosen += "import" }, onStatistics = { chosen += "stats" }),
                     path = level?.let {
                         PathEntry(it, { chosen += "path" }, { chosen += "list" }.takeIf { _ -> level > 1 })
                     }
@@ -54,8 +54,6 @@ class HomeScreenTest {
         node("Continue game").assertDoesNotExist()
         node("Solved levels").assertDoesNotExist()
         node("Free mode").assertIsDisplayed()
-        // Destinations that do not exist yet are not offered.
-        listOf("Statistics").forEach { node(it).assertDoesNotExist() }
     }
 
     @Test
@@ -75,10 +73,11 @@ class HomeScreenTest {
         click("Continue game")
         click("Continue path (level 8)")
         click("Free mode")
-        click("Import")
         click("Solved levels")
+        click("Statistics")
+        click("Import")
 
-        assertEquals(listOf("continue", "path", "free", "import", "list"), chosen)
+        assertEquals(listOf("continue", "path", "free", "list", "stats", "import"), chosen)
     }
 
     @Test
@@ -88,8 +87,9 @@ class HomeScreenTest {
 
         click("Continue game")
         click("Solved levels")
+        click("Statistics")
 
-        assertEquals(listOf("continue", "list"), chosen)
+        assertEquals(listOf("continue", "list", "stats"), chosen)
     }
 
     @Test
@@ -101,7 +101,8 @@ class HomeScreenTest {
         click("Continuar el camino (nivel 8)")
         click("Modo libre")
         click("Niveles resueltos")
+        click("Estadísticas")
 
-        assertEquals(listOf("continue", "path", "free", "list"), chosen)
+        assertEquals(listOf("continue", "path", "free", "list", "stats"), chosen)
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
@@ -105,6 +106,39 @@ class FreeModeTest {
         field("Difficulty").assert(hasText("250"))
         field("Difficulty").performTextReplacement("")
         compose.onNodeWithText("Play").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun theSuggestionIsPreselectedAndNeverForced() {
+        openSetup()
+        app.waitFor("Suggested: 5")
+        field("Difficulty").assert(hasText("5"))
+        compose.onNodeWithText("Suggested: 5").assertIsSelected()
+
+        field("Difficulty").performScrollTo().performTextReplacement("30")
+        compose.onNodeWithText("Suggested: 5").assertIsNotSelected()
+        compose.onNodeWithText("Back").performClick()
+        openSetup()
+        field("Difficulty").assert(hasText("30"))
+
+        click("Suggested: 5")
+        field("Difficulty").assert(hasText("5"))
+        compose.onNodeWithText("Suggested: 5").assertIsSelected()
+    }
+
+    @Test
+    fun aSolvedGameRaisesTheNextSuggestion() {
+        openSetup()
+        app.waitFor("Suggested: 5")
+        click("Play")
+        app.waitForBoard()
+        app.solve()
+        app.leaveSolvedGame()
+
+        openSetup()
+
+        app.waitFor("Suggested: 6")
+        field("Difficulty").assert(hasText("6"))
     }
 
     @Test

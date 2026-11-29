@@ -17,6 +17,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Export of a range of up to 500 path levels as one level pack.
 - Import of level and pack files, from *Import* on the home screen. Every file is checked first, and a refused one says
   why. Imported levels are listed, played like free levels, exported again or deleted.
+- *Reset statistics* and *Reset path progress*, two separate actions in Settings, each asking first.
+- Free mode suggests a difficulty from the last ten free games, in a *Suggested* chip. It is preselected until
+  another difficulty is chosen, and appears nowhere else.
+- Statistics screen, reached from the home screen: games played and solved, averages of time, hints and undos by
+  difficulty, a chart of the difficulty of the solved levels over time, and the history of games, each with *Play
+  again* for the very same level and *Export*. No statistic is shown during play.
 
 ## [0.7.0] - 2026-11-29
 

@@ -34,10 +34,20 @@ interface PathDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(solved: SolvedLevel)
 
-    /** Winning a level moves the path on; a replay of an earlier one changes nothing (R-MODE-2, R-MODE-3). */
+    @Query("DELETE FROM path_progress")
+    suspend fun deleteProgress()
+
+    @Query("DELETE FROM path_solved")
+    suspend fun deleteSolved()
+
+    /**
+     * Winning a level moves the path on; a replay of an earlier one changes nothing (R-MODE-2, R-MODE-3). Neither does
+     * a level the path has not reached, which the history can offer after a reset.
+     */
     @Transaction
     suspend fun solve(level: Int, solvedAt: Long) {
         val before = progress()
+        if (level > (before?.currentLevel ?: FIRST_LEVEL)) return
         upsert(
             PathProgressEntity(
                 id = ONLY_ROW,
@@ -46,6 +56,13 @@ interface PathDao {
             )
         )
         insert(SolvedLevel(level, solvedAt))
+    }
+
+    /** Back to the first level, with nothing solved (R-STAT-5). */
+    @Transaction
+    suspend fun reset() {
+        deleteProgress()
+        deleteSolved()
     }
 }
 

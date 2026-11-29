@@ -72,6 +72,12 @@ internal class GameSession(private val autosave: GameAutosave?, private val cloc
         game.abandonedAs()?.let { record(game, it) }
     }
 
+    /** Gives [game] up and keeps nothing of it to be resumed. */
+    fun discard(game: GameState) {
+        abandon(game)
+        autosave?.clear()
+    }
+
     private fun record(game: GameState, result: GameResult) {
         val played = PlayTime(startedAt, clock.wall(), time.millis)
         autosave?.record(GameRecord.of(game, origin, played, result))

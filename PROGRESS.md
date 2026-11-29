@@ -36,6 +36,9 @@
 | T6.4 End screen | Done | [#47](https://github.com/qtekfun/UltimateMahjong/pull/47) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
+| T7.2 Statistics screen | Done | — |
+| T7.3 Suggested difficulty | Done | — |
+| T7.4 Reset statistics and path | Done | — |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
 | T9.5 About screen | Done | [#50](https://github.com/qtekfun/UltimateMahjong/pull/50) |
 | T8.1 Export a level | Done | [#51](https://github.com/qtekfun/UltimateMahjong/pull/51) |
@@ -141,6 +144,10 @@
 - T6.3: the home screen leads to the setup, which keeps its choices while the app is open. `NewGame.largeBoards`
   carries the *Large boards* setting, set since T9.1. The *Suggested* chip comes with T7.3.
 - T6.4: replaces the solved notice. `EndScreen` takes `onExport`; Phase 8 passes it and the button wakes up.
+- T7.2: each history entry plays its level again and exports it through `ExportViewModel.record`, where the level can
+  be made again (`GameRecord.canReplay`). The chart is a Compose `Canvas`. T7.2 to T7.4 are one PR.
+- T7.3: the rule of design §9.3 is `suggestedDifficulty` in the engine; it changes no generator output.
+- T7.4: both resets are the *Start over* card of Settings (`ui/settings/ResetSection.kt`), as R-STAT-5 asks.
 
 - Board art (part of T9.2, plus the visual pass in `docs/DECISIONS.md`): tile bodies, felt, Dark and High-contrast themes,
   index labels and dimming as a `BoardStyle`. The settings screen still has to choose them.

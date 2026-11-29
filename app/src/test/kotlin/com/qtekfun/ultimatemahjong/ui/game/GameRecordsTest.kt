@@ -56,6 +56,27 @@ class GameRecordsTest {
     private val results get() = store.records.map { it.result }
 
     @Test
+    fun onlyALeftPathGameIsGivenUpForAResetPath() {
+        val model = model()
+        model.play(solvable, free)
+        model.tap(0, 3)
+        model.exit()
+        model.giveUpPathGame()
+        assertEquals(GameUiState.Idle(canContinue = true), model.state.value)
+
+        model.play(solvable, free.copy(mode = "path", pathLevel = 4))
+        model.tap(0, 3)
+        model.exit()
+        model.giveUpPathGame()
+
+        assertEquals(GameUiState.Idle(), model.state.value)
+        assertNull(store.saved)
+        assertEquals(listOf(GameResult.Exited, GameResult.Exited), results)
+        model.play(solvable, free)
+        assertEquals(2, store.records.size)
+    }
+
+    @Test
     fun aSolvedGameIsRecordedOnceWithAllItsData() {
         val model = model()
         model.play(solvable, free)

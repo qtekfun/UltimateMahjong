@@ -18,6 +18,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+private const val SUGGESTED = 5
+
 /** Saves pictures of the free mode screens, to be looked at. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -31,7 +33,9 @@ class FreeScreensPictureTest {
 
     private fun setup(name: String, setup: FreeSetup = FreeSetup(layoutId = "turtle")) {
         val layout = setup.layoutId?.let(layouts::read)
-        compose.setContent { UltimateMahjongTheme { FreeSetupScreen(setup, layout, actions) } }
+        compose.setContent {
+            UltimateMahjongTheme { FreeSetupScreen(setup, layout, actions, suggested = SUGGESTED) }
+        }
         compose.savePicture("free-$name")
     }
 
