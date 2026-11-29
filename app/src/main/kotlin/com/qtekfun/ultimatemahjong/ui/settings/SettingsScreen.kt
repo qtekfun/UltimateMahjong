@@ -44,13 +44,16 @@ internal typealias SettingsChange = ((AppSettings) -> AppSettings) -> Unit
 internal data class LanguageChoice(val current: AppLanguage, val onSelect: (AppLanguage) -> Unit)
 
 /** Every setting of the app (design §9.1) and its language. Each change applies at once. */
+// A screen takes what it shows and each way out of it; a holder would only move the list.
+@Suppress("LongParameterList")
 @Composable
 internal fun SettingsScreen(
     settings: AppSettings,
     onChange: SettingsChange,
     language: LanguageChoice,
     onBack: () -> Unit,
-    onAbout: () -> Unit
+    onAbout: () -> Unit,
+    resets: Resets = Resets()
 ) {
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding()) {
@@ -63,6 +66,7 @@ internal fun SettingsScreen(
                 second = {
                     AppearanceCard(settings, onChange, language)
                     SoundCard(settings, onChange)
+                    ResetSection(resets)
                     SectionCard(stringResource(R.string.about_title)) {
                         LinkRow(
                             stringResource(R.string.settings_about),

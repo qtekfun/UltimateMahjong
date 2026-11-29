@@ -50,8 +50,17 @@ class FreeSetupTest {
         val typed = NewGame(difficulty = 30, seed = -7, layoutId = "turtle", typedSeed = true)
         val random = NewGame(difficulty = 12, seed = 99)
 
-        assertEquals(FreeSetup("30", "turtle", randomSeed = false, "-7"), FreeSetup.of(typed.origin(), true))
-        assertEquals(FreeSetup("12", null, randomSeed = true, ""), FreeSetup.of(random.origin(), false))
+        val first = FreeSetup("30", "turtle", randomSeed = false, "-7", followsSuggestion = false)
+        assertEquals(first, FreeSetup.of(typed.origin(), true))
+        val second = FreeSetup("12", followsSuggestion = false)
+        assertEquals(second, FreeSetup.of(random.origin(), false))
         assertEquals(FreeSetup(), FreeSetup.of(null, false))
+    }
+
+    @Test
+    fun theSuggestionIsPreselectedUntilThePlayerChooses() {
+        assertEquals("12", FreeSetup().suggesting(12).difficultyText)
+        assertEquals("5", FreeSetup().suggesting(null).difficultyText)
+        assertEquals("3", FreeSetup("3", followsSuggestion = false).suggesting(12).difficultyText)
     }
 }

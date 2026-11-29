@@ -72,6 +72,35 @@ class PathTest {
         assertEquals(2, database.path().progress()?.highestSolved)
     }
 
+    // covers R-STAT-5
+    @Test
+    fun theTwoResetsAreSeparate() = runTest {
+        log.add(record(1, GameResult.Won, 10))
+        log.add(record(2, GameResult.Won, 20))
+
+        database.gameRecords().deleteAll()
+
+        assertEquals(emptyList<GameRecord>(), database.gameRecords().all())
+        assertEquals(3, progress.currentLevel.first())
+        assertEquals(2, progress.solved.first().size)
+
+        log.add(record(null, GameResult.Won, 30))
+        database.path().reset()
+
+        assertEquals(1, progress.currentLevel.first())
+        assertEquals(emptyList<SolvedLevel>(), progress.solved.first())
+        assertEquals(1, database.gameRecords().all().size)
+    }
+
+    @Test
+    fun aLevelThePathHasNotReachedChangesNothing() = runTest {
+        log.add(record(7, GameResult.Won, 10))
+
+        assertEquals(1, progress.currentLevel.first())
+        assertEquals(emptyList<SolvedLevel>(), progress.solved.first())
+        assertEquals(1, database.gameRecords().all().size)
+    }
+
     @Test
     fun thePathGameIsTheOneTheEngineDefines() {
         val source = GeneratedLevels(layouts)

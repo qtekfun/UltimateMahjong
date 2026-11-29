@@ -20,7 +20,9 @@ data class FreeSetup(
     val difficultyText: String = "$DEFAULT_DIFFICULTY",
     val layoutId: String? = null,
     val randomSeed: Boolean = true,
-    val seedText: String = ""
+    val seedText: String = "",
+    /** Whether the difficulty is still the suggested one: the player has not chosen another. */
+    val followsSuggestion: Boolean = true
 ) {
     /** Any whole number from 1 up, or null. */
     val difficulty: Int? get() = difficultyText.toIntOrNull()?.takeIf { it >= 1 }
@@ -29,6 +31,10 @@ data class FreeSetup(
     val typedSeed: Long? get() = parseSeed(seedText.trim()) ?: seedText.trim().toLongOrNull()
 
     val complete: Boolean get() = difficulty != null && (randomSeed || typedSeed != null)
+
+    /** These choices with [suggested] preselected, if the player has not chosen a difficulty. */
+    fun suggesting(suggested: Int?): FreeSetup =
+        if (followsSuggestion && suggested != null) copy(difficultyText = "$suggested") else this
 
     /** The game of these choices, or null while they are incomplete. [newSeed] is asked only for a random seed. */
     fun toGame(newSeed: () -> Long, largeBoards: Boolean = false): NewGame? {
@@ -49,18 +55,21 @@ data class FreeSetup(
                 difficultyText = "${origin?.difficulty ?: DEFAULT_DIFFICULTY}",
                 layoutId = origin?.layout?.takeIf { it.startsWith(CLASSIC_PREFIX) }?.removePrefix(CLASSIC_PREFIX),
                 randomSeed = seed == null,
-                seedText = seed?.toString().orEmpty()
+                seedText = seed?.toString().orEmpty(),
+                // The same parameters again (R-END-3), not whatever is suggested now.
+                followsSuggestion = origin?.difficulty == null
             )
         }
 
         val Saver: Saver<FreeSetup, Any> = listSaver(
-            save = { listOf(it.difficultyText, it.layoutId, it.randomSeed, it.seedText) },
+            save = { listOf(it.difficultyText, it.layoutId, it.randomSeed, it.seedText, it.followsSuggestion) },
             restore = {
                 FreeSetup(
                     difficultyText = it[0] as String,
                     layoutId = it[1] as String?,
                     randomSeed = it[2] as Boolean,
-                    seedText = it[3] as String
+                    seedText = it[3] as String,
+                    followsSuggestion = it[4] as Boolean
                 )
             }
         )

@@ -9,6 +9,7 @@ object Routes {
     const val PATH = "path"
     const val FREE = "free"
     const val LAYOUTS = "layouts"
+    const val STATS = "stats"
     const val GAME = "game"
     const val SETTINGS = "settings"
     const val FILES = "files"

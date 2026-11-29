@@ -31,7 +31,11 @@ private val ART_HEIGHT = 128.dp
 data class PathEntry(val level: Int, val onContinue: () -> Unit, val onList: (() -> Unit)? = null)
 
 /** The other destinations. [onImport] leads to importing and exporting. */
-data class HomeEntries(val onSettings: () -> Unit = {}, val onImport: (() -> Unit)? = null)
+data class HomeEntries(
+    val onSettings: () -> Unit = {},
+    val onImport: (() -> Unit)? = null,
+    val onStatistics: (() -> Unit)? = null
+)
 
 /**
  * The home screen (R-AA-5): no badges, counters or "new" dots, and nothing moves by itself. It offers only what works.
@@ -82,6 +86,9 @@ private fun Welcome() {
 /** The destinations that are not about playing (R-AA-5), quieter than the ways to play. */
 @Composable
 private fun Entries(entries: HomeEntries) {
+    entries.onStatistics?.let { open ->
+        TextButton(onClick = open) { Text(stringResource(R.string.stats_title)) }
+    }
     entries.onImport?.let { open ->
         TextButton(onClick = open) { Text(stringResource(R.string.home_import)) }
     }

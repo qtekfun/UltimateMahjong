@@ -10,6 +10,7 @@
     <string name="free_difficulty">Difficulty</string>
     <string name="free_difficulty_help">The slider goes to 100; you can type any higher number.</string>
     <string name="free_difficulty_error">Type 1 or more.</string>
+    <string name="free_suggested">Suggested: %1$d</string>
     <string name="free_layout">Layout</string>
     <string name="free_layout_procedural">Random shape</string>
     <string name="free_layout_classic">Classic</string>
@@ -174,4 +175,49 @@
         <item quantity="one">%1$d of these levels is already imported.</item>
         <item quantity="other">%1$d of these levels are already imported.</item>
     </plurals>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_tab_overview">Overview</string>
+    <string name="stats_tab_history">History</string>
+    <string name="stats_empty">The games you solve or give up will be listed here.</string>
+    <string name="stats_games">Games</string>
+    <string name="stats_played">Played</string>
+    <string name="stats_solved">Solved</string>
+    <string name="stats_chart_title">Difficulty of solved levels</string>
+    <plurals name="stats_chart_caption">
+        <item quantity="one">The last solved level.</item>
+        <item quantity="other">The last %1$d solved levels, oldest on the left. Tap to read one.</item>
+    </plurals>
+    <string name="stats_chart_point">%1$s: difficulty %2$d</string>
+    <string name="stats_chart_description">Chart of difficulty. Solved levels shown: %1$d, from %2$s to %3$s. Lowest %4$d, highest %5$d, latest %6$d.</string>
+    <string name="stats_chart_empty">Nothing solved yet.</string>
+    <string name="stats_averages">Averages of solved levels</string>
+    <string name="stats_band">Difficulty %1$d to %2$d</string>
+    <string name="stats_band_open">Difficulty %1$d or more</string>
+    <plurals name="stats_band_count">
+        <item quantity="one">%1$d level</item>
+        <item quantity="other">%1$d levels</item>
+    </plurals>
+    <string name="stats_average_time">Time</string>
+    <string name="stats_average_hints">Hints</string>
+    <string name="stats_average_undos">Undos</string>
+    <string name="history_free">Free mode</string>
+    <string name="history_imported">Imported level</string>
+    <string name="history_difficulty">Difficulty %1$d</string>
+    <string name="history_custom_layout">Custom layout</string>
+    <string name="history_won">Solved</string>
+    <string name="history_no_pairs">No pairs left</string>
+    <string name="history_exited">Not finished</string>
+    <string name="history_details">Time %1$s · Hints %2$d · Undos %3$d</string>
+    <string name="history_replay">Play again</string>
+    <string name="history_replay_of">Play again: %1$s, %2$s</string>
+    <string name="history_export">Export</string>
+    <string name="history_export_of">Export: %1$s, %2$s</string>
+    <string name="reset_title">Start over</string>
+    <string name="reset_statistics">Reset statistics</string>
+    <string name="reset_statistics_question">Reset statistics?</string>
+    <string name="reset_statistics_consequences">Every game in the history is deleted, and the suggested difficulty starts over. Your place on the path is kept. This cannot be undone.</string>
+    <string name="reset_path">Reset path progress</string>
+    <string name="reset_path_question">Reset path progress?</string>
+    <string name="reset_path_consequences">The path starts again at level 1 and the list of solved levels is emptied. A path level in progress is given up. The history of games is kept. This cannot be undone.</string>
+    <string name="reset_confirm">Reset</string>
 </resources>

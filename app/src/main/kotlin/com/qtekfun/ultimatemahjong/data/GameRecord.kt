@@ -11,6 +11,7 @@ import androidx.room.Query
 import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
 import com.qtekfun.ultimatemahjong.engine.rules.GameState
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
+import kotlinx.coroutines.flow.Flow
 
 /** How a game was started. */
 enum class GameMode { Path, Free, Imported }
@@ -93,6 +94,21 @@ interface GameRecordDao {
     /** The oldest game first. */
     @Query("SELECT * FROM game_record ORDER BY endedAt, id")
     suspend fun all(): List<GameRecord>
+
+    /** The latest game first, kept up to date. */
+    @Query("SELECT * FROM game_record ORDER BY endedAt DESC, id DESC")
+    fun watchAll(): Flow<List<GameRecord>>
+
+    /** The latest [limit] free games that ended solved or with no pair left (design §9.3), the latest first. */
+    @Query(
+        "SELECT * FROM game_record WHERE mode = 'Free' AND result IN ('Won', 'NoPairs') AND difficulty IS NOT NULL " +
+            "ORDER BY endedAt DESC, id DESC LIMIT :limit"
+    )
+    fun watchFreeOutcomes(limit: Int): Flow<List<GameRecord>>
+
+    /** Resets the statistics (R-STAT-5). */
+    @Query("DELETE FROM game_record")
+    suspend fun deleteAll()
 }
 
 /** Keeps the history of games. */

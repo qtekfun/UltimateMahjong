@@ -37,6 +37,8 @@ import com.qtekfun.ultimatemahjong.ui.io.exportViewModel
 import com.qtekfun.ultimatemahjong.ui.io.files
 import com.qtekfun.ultimatemahjong.ui.path.PathListScreen
 import com.qtekfun.ultimatemahjong.ui.settings.SettingsFlow
+import com.qtekfun.ultimatemahjong.ui.settings.appResets
+import com.qtekfun.ultimatemahjong.ui.stats.statistics
 
 private const val FADE_MILLIS = 220
 
@@ -66,11 +68,14 @@ fun AppNavigation(
     ) {
         home(nav, game, state, currentLevel)
         pathList(nav, game, container)
-        freeMode(nav, setup, container.classicLayouts) { choices ->
+        statistics(nav, GameModels(game, export), container)
+        freeMode(nav, setup, container) { choices ->
             choices.toGame(container::newSeed, current.value.largeBoards)?.let(game::newGame)
         }
         composable(Routes.SETTINGS) {
-            SettingsFlow(current.value, container.settings) { nav.popBackStack(Routes.HOME, inclusive = false) }
+            SettingsFlow(current.value, container.settings, appResets(game, container)) {
+                nav.popBackStack(Routes.HOME, inclusive = false)
+            }
         }
         files(nav, game, container, export)
         composable(Routes.GAME) {
@@ -109,7 +114,8 @@ private fun NavGraphBuilder.home(
         onContinue = game::resume.takeIf { otherGame },
         entries = HomeEntries(
             onImport = { nav.navigate(Routes.FILES) { launchSingleTop = true } },
-            onSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } }
+            onSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
+            onStatistics = { nav.navigate(Routes.STATS) { launchSingleTop = true } }
         ),
         path = level?.let {
             PathEntry(

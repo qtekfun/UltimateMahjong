@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -59,14 +60,15 @@ data class FreeSetupActions(
 
 /**
  * The choices of free mode (R-MODE-4). [layout] is the chosen classic layout, null while the choice is procedural or
- * the layout is still being read.
+ * the layout is still being read. [suggested] is the suggested difficulty, null while it is being worked out.
  */
 @Composable
 fun FreeSetupScreen(
     setup: FreeSetup,
     layout: ClassicLayout?,
     actions: FreeSetupActions,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    suggested: Int? = null
 ) {
     Surface(modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.safeDrawingPadding()) {
@@ -77,7 +79,7 @@ fun FreeSetupScreen(
                 if (landscape) {
                     Row {
                         ScreenColumn(Modifier.weight(1f)) {
-                            Difficulty(setup, actions.change)
+                            Difficulty(setup, suggested, actions.change)
                             Seed(setup, actions.change)
                         }
                         ScreenColumn(Modifier.weight(1f)) {
@@ -87,7 +89,7 @@ fun FreeSetupScreen(
                     }
                 } else {
                     ScreenColumn(Modifier.fillMaxWidth()) {
-                        Difficulty(setup, actions.change)
+                        Difficulty(setup, suggested, actions.change)
                         LayoutChoice(setup, layout, actions)
                         Seed(setup, actions.change)
                         Play(setup, actions.play)
@@ -99,13 +101,15 @@ fun FreeSetupScreen(
 }
 
 @Composable
-private fun Difficulty(setup: FreeSetup, change: (FreeSetup) -> Unit) {
+private fun Difficulty(setup: FreeSetup, suggested: Int?, change: (FreeSetup) -> Unit) {
+    // A difficulty typed or slid to is the player's own choice.
+    fun choose(text: String) = change(setup.copy(difficultyText = text, followsSuggestion = false))
     val title = stringResource(R.string.free_difficulty)
     SectionCard(title) {
         OutlinedTextField(
             value = setup.difficultyText,
             onValueChange = { text ->
-                change(setup.copy(difficultyText = text.filter { it in '0'..'9' }.take(DIFFICULTY_DIGITS)))
+                choose(text.filter { it in '0'..'9' }.take(DIFFICULTY_DIGITS))
             },
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = title },
             singleLine = true,
@@ -124,10 +128,17 @@ private fun Difficulty(setup: FreeSetup, change: (FreeSetup) -> Unit) {
         )
         Slider(
             value = (setup.difficulty ?: 1).toFloat().coerceIn(SLIDER),
-            onValueChange = { change(setup.copy(difficultyText = "${it.roundToInt()}")) },
+            onValueChange = { choose("${it.roundToInt()}") },
             valueRange = SLIDER,
             modifier = Modifier.semantics { contentDescription = title }
         )
+        if (suggested != null) {
+            FilterChip(
+                selected = setup.difficulty == suggested,
+                onClick = { change(setup.copy(difficultyText = "$suggested", followsSuggestion = true)) },
+                label = { Text(stringResource(R.string.free_suggested, suggested)) }
+            )
+        }
     }
 }
 

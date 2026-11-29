@@ -9,6 +9,7 @@
     <string name="free_difficulty">Dificultad</string>
     <string name="free_difficulty_help">El deslizador llega hasta 100; puedes escribir un número mayor.</string>
     <string name="free_difficulty_error">Escribe 1 o más.</string>
+    <string name="free_suggested">Sugerida: %1$d</string>
     <string name="free_layout">Tablero</string>
     <string name="free_layout_procedural">Forma aleatoria</string>
     <string name="free_layout_classic">Clásico</string>
@@ -174,4 +175,51 @@
         <item quantity="many">%1$d de estos niveles ya están importados.</item>
         <item quantity="other">%1$d de estos niveles ya están importados.</item>
     </plurals>
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_tab_overview">Resumen</string>
+    <string name="stats_tab_history">Historial</string>
+    <string name="stats_empty">Aquí aparecerán las partidas que resuelvas o abandones.</string>
+    <string name="stats_games">Partidas</string>
+    <string name="stats_played">Jugadas</string>
+    <string name="stats_solved">Resueltas</string>
+    <string name="stats_chart_title">Dificultad de los niveles resueltos</string>
+    <plurals name="stats_chart_caption">
+        <item quantity="one">El último nivel resuelto.</item>
+        <item quantity="many">Los últimos %1$d niveles resueltos, el más antiguo a la izquierda. Toca para leer uno.</item>
+        <item quantity="other">Los últimos %1$d niveles resueltos, el más antiguo a la izquierda. Toca para leer uno.</item>
+    </plurals>
+    <string name="stats_chart_point">%1$s: dificultad %2$d</string>
+    <string name="stats_chart_description">Gráfico de dificultad. Niveles resueltos que muestra: %1$d, del %2$s al %3$s. Mínima %4$d, máxima %5$d, última %6$d.</string>
+    <string name="stats_chart_empty">Todavía no hay ninguno resuelto.</string>
+    <string name="stats_averages">Medias de los niveles resueltos</string>
+    <string name="stats_band">Dificultad de %1$d a %2$d</string>
+    <string name="stats_band_open">Dificultad %1$d o más</string>
+    <plurals name="stats_band_count">
+        <item quantity="one">%1$d nivel</item>
+        <item quantity="many">%1$d niveles</item>
+        <item quantity="other">%1$d niveles</item>
+    </plurals>
+    <string name="stats_average_time">Tiempo</string>
+    <string name="stats_average_hints">Pistas</string>
+    <string name="stats_average_undos">Deshacer</string>
+    <string name="history_free">Modo libre</string>
+    <string name="history_imported">Nivel importado</string>
+    <string name="history_difficulty">Dificultad %1$d</string>
+    <string name="history_custom_layout">Tablero propio</string>
+    <string name="history_won">Resuelto</string>
+    <string name="history_no_pairs">Sin parejas</string>
+    <string name="history_exited">Sin terminar</string>
+    <string name="history_details">Tiempo %1$s · Pistas %2$d · Deshacer %3$d</string>
+    <string name="history_replay">Jugar otra vez</string>
+    <string name="history_replay_of">Jugar otra vez: %1$s, %2$s</string>
+    <string name="history_export">Exportar</string>
+    <string name="history_export_of">Exportar: %1$s, %2$s</string>
+    <string name="reset_title">Empezar de cero</string>
+    <string name="reset_statistics">Borrar las estadísticas</string>
+    <string name="reset_statistics_question">¿Borrar las estadísticas?</string>
+    <string name="reset_statistics_consequences">Se borran todas las partidas del historial y la dificultad sugerida empieza de nuevo. Se conserva tu sitio en el camino. No se puede deshacer.</string>
+    <string name="reset_path">Reiniciar el camino</string>
+    <string name="reset_path_question">¿Reiniciar el camino?</string>
+    <string name="reset_path_consequences">El camino vuelve al nivel 1 y la lista de niveles resueltos se vacía. Si hay un nivel del camino a medias, se abandona. Se conserva el historial de partidas. No se puede deshacer.</string>
+    <string name="reset_confirm">Confirmar</string>
 </resources>

@@ -60,6 +60,8 @@ sealed interface GameUiState {
 }
 
 /** The game screen on top of the engine's reducer. All rules live in the engine. */
+// One short function for each thing that can be done with a game; splitting them would only share the same state.
+@Suppress("TooManyFunctions")
 class GameViewModel(
     private val levels: LevelSource,
     undoPolicy: UndoPolicy = UndoPolicy.Unlimited,
@@ -140,6 +142,17 @@ class GameViewModel(
         val game = left ?: return
         left = null
         show(game)
+    }
+
+    /**
+     * Gives up a path game that was left, and forgets it. For resetting the path, which that game would otherwise
+     * outlive.
+     */
+    fun giveUpPathGame() {
+        val game = left?.takeIf { session.origin?.pathLevel != null } ?: return
+        session.discard(game)
+        left = null
+        mutableState.value = idle(left, session.origin)
     }
 
     fun exit() {
