@@ -45,7 +45,7 @@
 | T8.2 Export a level pack | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
 | T8.3 Import levels and packs | Done | [#52](https://github.com/qtekfun/UltimateMahjong/pull/52) |
 | T8.4 Import KMahjongg layouts | Done | [#56](https://github.com/qtekfun/UltimateMahjong/pull/56) |
-| T8.5 Backup | Done | — |
+| T8.5 Backup | Done | [#57](https://github.com/qtekfun/UltimateMahjong/pull/57) |
 
 ## Releases
 
