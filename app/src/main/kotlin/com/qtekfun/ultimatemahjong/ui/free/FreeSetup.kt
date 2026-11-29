@@ -5,6 +5,7 @@ package com.qtekfun.ultimatemahjong.ui.free
 
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
+import com.qtekfun.ultimatemahjong.data.CUSTOM_PREFIX
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
 import com.qtekfun.ultimatemahjong.engine.format.parseSeed
@@ -53,12 +54,19 @@ data class FreeSetup(
             val seed = origin?.seed?.let(::parseSeed).takeIf { typed }
             return FreeSetup(
                 difficultyText = "${origin?.difficulty ?: DEFAULT_DIFFICULTY}",
-                layoutId = origin?.layout?.takeIf { it.startsWith(CLASSIC_PREFIX) }?.removePrefix(CLASSIC_PREFIX),
+                layoutId = layoutId(origin?.layout),
                 randomSeed = seed == null,
                 seedText = seed?.toString().orEmpty(),
                 // The same parameters again (R-END-3), not whatever is suggested now.
                 followsSuggestion = origin?.difficulty == null
             )
+        }
+
+        /** The layout of a game as the setup names it: custom ones keep their prefix, null is procedural. */
+        private fun layoutId(layout: String?): String? = when {
+            layout == null -> null
+            layout.startsWith(CLASSIC_PREFIX) -> layout.removePrefix(CLASSIC_PREFIX)
+            else -> layout.takeIf { it.startsWith(CUSTOM_PREFIX) }
         }
 
         val Saver: Saver<FreeSetup, Any> = listSaver(

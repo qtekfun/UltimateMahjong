@@ -19,21 +19,24 @@ import com.qtekfun.ultimatemahjong.ui.Routes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** The free mode setup and its list of classic layouts, sharing the [setup]. [play] starts the game it describes. */
+/** The free mode setup and its list of layouts, sharing the [setup]. [play] starts the game it describes. */
 internal fun NavGraphBuilder.freeMode(
     nav: NavHostController,
     setup: MutableState<FreeSetup>,
     container: AppContainer,
     play: (FreeSetup) -> Unit
 ) {
-    val layouts = container.classicLayouts
+    val layouts = LayoutShelves(container.classicLayouts, container.customLayouts)
     composable(Routes.FREE) {
         var choices by setup
         val suggested by container.suggestedDifficulty.collectAsStateWithLifecycle(null)
         // The suggestion is preselected until the player chooses a difficulty (R-MODE-4).
         val shown = choices.suggesting(suggested)
         val chosen by produceState<ClassicLayout?>(null, choices.layoutId) {
-            value = choices.layoutId?.let { withContext(Dispatchers.IO) { layouts.read(it) } }
+            val id = choices.layoutId
+            value = id?.let { withContext(Dispatchers.IO) { layouts.find(it) } }
+            // A custom layout that has been deleted is no longer a choice.
+            if (id != null && value == null) choices = choices.copy(layoutId = null)
         }
         FreeSetupScreen(
             setup = shown,
@@ -49,9 +52,10 @@ internal fun NavGraphBuilder.freeMode(
     }
     composable(Routes.LAYOUTS) {
         var choices by setup
-        val all by allLayouts(layouts)
+        val all by allLayouts(layouts.classic)
+        val custom by layouts.custom.all.collectAsStateWithLifecycle(emptyList())
         LayoutPickerScreen(
-            layouts = all,
+            layouts = all?.let { custom + it },
             chosen = choices.layoutId,
             onChoose = {
                 choices = choices.copy(layoutId = it)

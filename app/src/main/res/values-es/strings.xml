@@ -222,4 +222,18 @@
     <string name="reset_path_question">¿Reiniciar el camino?</string>
     <string name="reset_path_consequences">El camino vuelve al nivel 1 y la lista de niveles resueltos se vacía. Si hay un nivel del camino a medias, se abandona. Se conserva el historial de partidas. No se puede deshacer.</string>
     <string name="reset_confirm">Confirmar</string>
+    <string name="layout_unnamed">Tablero sin nombre</string>
+    <string name="layout_yours">Tablero tuyo</string>
+    <string name="files_import_layout_help">Los archivos de tablero de KMahjongg (.layout) pasan a ser tus tableros para el modo libre.</string>
+    <string name="files_import_layout">Importar un tablero</string>
+    <string name="files_layouts_title">Tus tableros</string>
+    <string name="import_layout_added">Tablero importado. Está en la lista de tableros del modo libre.</string>
+    <string name="problem_layout_format">No es un archivo de tablero de KMahjongg.</string>
+    <string name="problem_layout_dimension">Un tamaño no es válido, en la línea: %1$d.</string>
+    <string name="problem_layout_no_dimension">Falta el ancho, el alto o la profundidad del tablero.</string>
+    <string name="problem_layout_grid">La cuadrícula no tiene el tamaño indicado (esperado: %1$d, hallado: %2$d).</string>
+    <string name="problem_layout_quarter">Hay una ficha incompleta (línea: %1$d, columna: %2$d).</string>
+    <string name="problem_layout_stray">Hay un trozo que no pertenece a ninguna ficha (línea: %1$d, columna: %2$d).</string>
+    <string name="problem_layout_tiles">Un tablero puede tener hasta 288 fichas. Este tiene: %1$d.</string>
+    <string name="problem_layout_undealable">En este tablero no se puede repartir ningún nivel con solución.</string>
 </resources>

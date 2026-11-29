@@ -5,7 +5,9 @@ package com.qtekfun.ultimatemahjong.ui.io
 
 import android.content.res.Resources
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportProblem
+import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutFileProblem
 import com.qtekfun.ultimatemahjong.engine.layout.LayoutProblem
 
 /** A face id quoted from a file is shown only this far. */
@@ -20,6 +22,30 @@ internal fun Resources.message(failure: ImportFailure): String = when (failure) 
     ImportFailure.Unreadable -> getString(R.string.import_unreadable)
     ImportFailure.FileTooLarge -> getString(R.string.import_file_too_large)
     is ImportFailure.Invalid -> message(failure.problem)
+    is ImportFailure.Layout -> message(failure.problem)
+}
+
+internal fun Resources.message(problem: LayoutFileProblem): String = when (problem) {
+    is LayoutFileProblem.Unparsable -> message(problem.failure)
+    is LayoutFileProblem.Invalid -> message(problem.problem)
+    is LayoutFileProblem.TooManyTiles -> getString(R.string.problem_layout_tiles, problem.count)
+    LayoutFileProblem.CannotBeDealt -> getString(R.string.problem_layout_undealable)
+}
+
+private fun Resources.message(failure: KmahjonggParseResult.Failure): String = when (failure) {
+    KmahjonggParseResult.UnknownFormat -> getString(R.string.problem_layout_format)
+
+    is KmahjonggParseResult.InvalidDimension -> getString(R.string.problem_layout_dimension, failure.line)
+
+    KmahjonggParseResult.MissingDimension -> getString(R.string.problem_layout_no_dimension)
+
+    is KmahjonggParseResult.WrongGridSize ->
+        getString(R.string.problem_layout_grid, failure.expected, failure.actual)
+
+    is KmahjonggParseResult.InconsistentQuarter ->
+        getString(R.string.problem_layout_quarter, failure.line, failure.column)
+
+    is KmahjonggParseResult.StrayQuarter -> getString(R.string.problem_layout_stray, failure.line, failure.column)
 }
 
 // A flat list with one branch for each problem; splitting it would only hide which are covered.

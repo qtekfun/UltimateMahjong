@@ -220,4 +220,18 @@
     <string name="reset_path_question">Reset path progress?</string>
     <string name="reset_path_consequences">The path starts again at level 1 and the list of solved levels is emptied. A path level in progress is given up. The history of games is kept. This cannot be undone.</string>
     <string name="reset_confirm">Reset</string>
+    <string name="layout_unnamed">Unnamed layout</string>
+    <string name="layout_yours">Your layout</string>
+    <string name="files_import_layout_help">KMahjongg layout files (.layout) become your own layouts for free mode.</string>
+    <string name="files_import_layout">Import a layout</string>
+    <string name="files_layouts_title">Your layouts</string>
+    <string name="import_layout_added">Layout imported. It is in the list of layouts of free mode.</string>
+    <string name="problem_layout_format">This is not a KMahjongg layout file.</string>
+    <string name="problem_layout_dimension">A size is not valid, in line: %1$d.</string>
+    <string name="problem_layout_no_dimension">The width, height or depth of the layout is missing.</string>
+    <string name="problem_layout_grid">The grid does not have the stated size (expected: %1$d, found: %2$d).</string>
+    <string name="problem_layout_quarter">A tile is incomplete (line: %1$d, column: %2$d).</string>
+    <string name="problem_layout_stray">A piece belongs to no tile (line: %1$d, column: %2$d).</string>
+    <string name="problem_layout_tiles">A layout can have up to 288 tiles. This one has: %1$d.</string>
+    <string name="problem_layout_undealable">No solvable level can be dealt on this layout.</string>
 </resources>

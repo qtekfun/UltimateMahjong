@@ -61,9 +61,19 @@ class ClassicLayouts(private val assets: AssetManager) {
 }
 
 /** Generates levels, with classic layouts from [layouts]. */
-class GeneratedLevels(private val layouts: ClassicLayouts) : LevelSource {
+class GeneratedLevels(
+    private val layouts: ClassicLayouts,
+    private val custom: (layoutId: String) -> Layout? = { null }
+) : LevelSource {
+    /** Throws [IllegalStateException] if the layout asked for is gone or cannot be dealt. */
     override fun board(game: NewGame): Board {
-        val layout = game.layoutId?.let { layouts.read(it).layout }
+        val layout = game.layoutId?.let { id ->
+            if (id.startsWith(CUSTOM_PREFIX)) {
+                checkNotNull(custom(id)) { "no such layout: $id" }
+            } else {
+                layouts.read(id).layout
+            }
+        }
         val request = LevelRequest(game.seed, game.difficulty, game.largeBoards, layout)
         return LevelGenerator().generate(request).board
     }

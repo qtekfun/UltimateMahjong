@@ -28,6 +28,8 @@ fun ImportDialogs(state: ImportState, duplicates: (replace: Boolean) -> Unit, di
         is ImportState.Duplicates -> DuplicatesDialog(state.duplicates, duplicates, dismiss)
 
         is ImportState.Done -> MessageDialog(summary(state), dismiss)
+
+        is ImportState.LayoutAdded -> MessageDialog(stringResource(R.string.import_layout_added), dismiss)
     }
 }
 

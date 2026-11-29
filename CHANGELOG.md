@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - A new look for the board: thicker tiles with soft shadows, redrawn artwork for all 42 faces, a woven felt that covers
   the whole screen and new controls with icons.
 
+### Added
+
+- Import of KMahjongg `.layout` files as your own layouts, offered in the free mode layout list at any difficulty.
+
 ## [0.8.0] - 2026-11-29
 
 ### Added

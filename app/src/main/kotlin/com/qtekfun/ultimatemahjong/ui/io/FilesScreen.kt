@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -39,8 +40,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.data.ClassicLayout
 import com.qtekfun.ultimatemahjong.data.ImportedItem
 import com.qtekfun.ultimatemahjong.engine.format.isPackRange
+import com.qtekfun.ultimatemahjong.ui.free.LayoutPreview
+import com.qtekfun.ultimatemahjong.ui.free.displayName
 import com.qtekfun.ultimatemahjong.ui.theme.LargeButton
 import com.qtekfun.ultimatemahjong.ui.theme.ScreenHeader
 import com.qtekfun.ultimatemahjong.ui.theme.SectionCard
@@ -55,15 +59,24 @@ private const val LEVEL_DIGITS = 9
 data class FilesActions(
     val back: () -> Unit,
     val importLevels: () -> Unit,
+    val importLayout: () -> Unit,
     val exportPack: (from: Int, to: Int) -> Unit,
     val play: (id: String) -> Unit,
     val export: (id: String) -> Unit,
     val delete: (id: String) -> Unit
 )
 
-/** Importing, exporting packs and the Imported list (R-EXP-2, R-EXP-4). [imported] is null while it is being read. */
+/**
+ * Importing, exporting packs, the Imported list and the custom layouts (R-EXP-2, R-EXP-4, R-EXP-5). [imported] is null
+ * while it is being read.
+ */
 @Composable
-fun FilesScreen(imported: List<ImportedItem>?, actions: FilesActions, modifier: Modifier = Modifier) {
+fun FilesScreen(
+    imported: List<ImportedItem>?,
+    actions: FilesActions,
+    modifier: Modifier = Modifier,
+    layouts: List<ClassicLayout> = emptyList()
+) {
     Surface(modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
             ScreenHeader(stringResource(R.string.files_title), actions.back)
@@ -76,6 +89,7 @@ fun FilesScreen(imported: List<ImportedItem>?, actions: FilesActions, modifier: 
                 item(key = "import") { Import(actions) }
                 item(key = "pack") { Pack(actions.exportPack) }
                 if (imported != null) importedLevels(imported, actions)
+                customLayouts(layouts, actions.delete)
             }
         }
     }
@@ -86,6 +100,8 @@ private fun Import(actions: FilesActions) {
     SectionCard(stringResource(R.string.files_import_title)) {
         Text(stringResource(R.string.files_import_help))
         LargeButton(stringResource(R.string.files_import_levels), actions.importLevels, prominent = false)
+        Text(stringResource(R.string.files_import_layout_help))
+        LargeButton(stringResource(R.string.files_import_layout), actions.importLayout, prominent = false)
     }
 }
 
@@ -177,8 +193,50 @@ private fun Level(level: ImportedItem, actions: FilesActions) {
     }
 }
 
+/** Nothing is shown while there are none. */
+private fun LazyListScope.customLayouts(layouts: List<ClassicLayout>, delete: (id: String) -> Unit) {
+    if (layouts.isEmpty()) return
+    item(key = "layouts") {
+        Text(
+            stringResource(R.string.files_layouts_title),
+            Modifier.contentWidth().semantics { heading() },
+            style = MaterialTheme.typography.titleLarge
+        )
+    }
+    items(layouts, key = { it.id }) { CustomLayout(it, delete) }
+}
+
 @Composable
-internal fun ConfirmDelete(name: String, delete: () -> Unit, close: () -> Unit) {
+private fun CustomLayout(layout: ClassicLayout, delete: (id: String) -> Unit) {
+    val name = layout.displayName()
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    Card(
+        Modifier.contentWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            LayoutPreview(layout.layout, Modifier.size(width = 96.dp, height = 72.dp))
+            Column(Modifier.weight(1f)) {
+                Text(name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    pluralStringResource(R.plurals.tile_count, layout.layout.size, layout.layout.size),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            TextButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.files_delete)) }
+        }
+    }
+    if (confirmDelete) {
+        ConfirmDelete(name, { delete(layout.id) }) { confirmDelete = false }
+    }
+}
+
+@Composable
+private fun ConfirmDelete(name: String, delete: () -> Unit, close: () -> Unit) {
     AlertDialog(
         onDismissRequest = close,
         text = { Text(stringResource(R.string.files_delete_question, name)) },

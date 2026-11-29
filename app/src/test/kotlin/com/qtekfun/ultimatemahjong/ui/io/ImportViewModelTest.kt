@@ -8,6 +8,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
 import com.qtekfun.ultimatemahjong.FakeDocuments
 import com.qtekfun.ultimatemahjong.data.ClassicLayouts
+import com.qtekfun.ultimatemahjong.data.CustomLayouts
 import com.qtekfun.ultimatemahjong.data.Documents
 import com.qtekfun.ultimatemahjong.data.ExportCache
 import com.qtekfun.ultimatemahjong.data.GameDatabase
@@ -15,6 +16,7 @@ import com.qtekfun.ultimatemahjong.data.GeneratedLevels
 import com.qtekfun.ultimatemahjong.data.ImportedLevelEntity
 import com.qtekfun.ultimatemahjong.data.ImportedLevels
 import com.qtekfun.ultimatemahjong.data.LevelExports
+import com.qtekfun.ultimatemahjong.data.Library
 import com.qtekfun.ultimatemahjong.data.NewGame
 import com.qtekfun.ultimatemahjong.data.origin
 import com.qtekfun.ultimatemahjong.engine.format.AppInfo
@@ -52,6 +54,8 @@ class ImportViewModelTest {
     private val database = Room.inMemoryDatabaseBuilder(context, GameDatabase::class.java).build()
     private var now = 1000L
     private val imported = ImportedLevels(database.importedLevels()) { now++ }
+    private val layouts = CustomLayouts(database.customLayouts())
+    private val library = Library(imported, layouts)
     private val documents = Documents(context.contentResolver)
     private val levels = GeneratedLevels(ClassicLayouts(context.assets))
     private val exports = LevelExports(levels, AppInfo("UltimateMahjong", "1.0.0"), { "Named" })
@@ -71,7 +75,7 @@ class ImportViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun model() = ImportViewModel(documents, imported, dispatcher)
+    private fun model() = ImportViewModel(documents, library, dispatcher)
 
     /** Imports [uri] and waits for the outcome. */
     private suspend fun ImportViewModel.importing(uri: Uri): ImportState {
@@ -192,7 +196,7 @@ class ImportViewModelTest {
 
     @Test
     fun aLevelThatCouldNotBeCheckedIsMarked() = runTest(dispatcher) {
-        val model = ImportViewModel(documents, imported, dispatcher, solverBudget = 0)
+        val model = ImportViewModel(documents, library, dispatcher, solverBudget = 0)
         val uri = export("one.json") { level(other, null) }
 
         assertEquals(ImportState.Done(added = 1, skipped = 0, unverified = 1), model.importing(uri))
