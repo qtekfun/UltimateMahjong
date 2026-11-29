@@ -44,7 +44,7 @@ class SavedGameTest {
     @Test
     fun theGameSurvivesTheDatabase() = runTest {
         assertNull(store.load())
-        val saved = SavedGame.of(played, origin, open = true)
+        val saved = SavedGame.of(played, origin, open = true, activeMs = 1234)
 
         store.save(saved)
         store.save(saved.copy(hintsUsed = 2))
@@ -58,6 +58,7 @@ class SavedGameTest {
         assertEquals(1, game.undosUsed)
         assertEquals(2, game.hintsUsed)
         assertEquals(origin, from)
+        assertEquals(1234, loaded.activeMs)
 
         store.clear()
         assertNull(store.load())
@@ -65,7 +66,7 @@ class SavedGameTest {
 
     @Test
     fun aDamagedRecordIsNotRestored() {
-        val saved = SavedGame.of(played, origin, open = true)
+        val saved = SavedGame.of(played, origin, open = true, activeMs = 0)
 
         assertNull(saved.copy(level = "{}").restore())
         assertNull(saved.copy(history = "x").restore())

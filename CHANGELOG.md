@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- The time actually spent on a game is measured while the app is in the foreground and kept with the saved game. It is
+  not shown during play.
+
 ### Fixed
 
 - The tile gallery is no longer part of any build. Debug builds had a second icon for it, and after opening it the

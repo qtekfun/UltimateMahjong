@@ -53,14 +53,13 @@ data class SavedGame(
     }
 
     companion object {
-        fun of(game: GameState, origin: LevelOrigin?, open: Boolean) = SavedGame(
+        fun of(game: GameState, origin: LevelOrigin?, open: Boolean, activeMs: Long) = SavedGame(
             level = levelFile(game.deal.board, origin),
             history = encodeMoves(game.history),
             redo = encodeMoves(game.redo),
             hintsUsed = game.hintsUsed,
             undosUsed = game.undosUsed,
-            // Measured from Phase 6 on (T6.5).
-            activeMs = 0,
+            activeMs = activeMs,
             open = open
         )
 

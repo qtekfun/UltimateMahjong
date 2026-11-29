@@ -3,10 +3,12 @@
 
 package com.qtekfun.ultimatemahjong.ui.game
 
+import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.qtekfun.ultimatemahjong.BuildConfig
+import com.qtekfun.ultimatemahjong.data.ActiveTime
 import com.qtekfun.ultimatemahjong.data.GameAutosave
 import com.qtekfun.ultimatemahjong.data.LevelSource
 import com.qtekfun.ultimatemahjong.data.NewGame
@@ -47,7 +49,9 @@ sealed interface GameUiState {
         val canUndo: Boolean,
         val canRedo: Boolean,
         val undoAllowed: Boolean,
-        val shake: Shake? = null
+        val shake: Shake? = null,
+        /** Set only once the game is solved, so that no time can be shown during play (R-AA-3). */
+        val activeMs: Long? = null
     ) : GameUiState
 }
 
@@ -56,7 +60,8 @@ class GameViewModel(
     private val levels: LevelSource,
     private val undoPolicy: UndoPolicy = UndoPolicy.Unlimited,
     private val background: CoroutineDispatcher = Dispatchers.Default,
-    private val autosave: GameAutosave? = null
+    private val autosave: GameAutosave? = null,
+    clock: () -> Long = SystemClock::elapsedRealtime
 ) : ViewModel() {
     private val mutableState = MutableStateFlow<GameUiState>(
         if (autosave == null) GameUiState.Idle() else GameUiState.Preparing
@@ -66,6 +71,9 @@ class GameViewModel(
     private var preparing: Job? = null
     private var hinting: Job? = null
     private var shakes = 0
+
+    /** Time spent in the open or saved game. */
+    private val time = ActiveTime(clock)
 
     /** The origin of the open or saved game, and the saved game the player has left. */
     private var origin: LevelOrigin? = null
@@ -83,8 +91,10 @@ class GameViewModel(
         val restored = saved?.let { withContext(background) { it.restore() } }
         origin = restored?.second
         val game = restored?.first
+        if (game != null) time.reset(saved.activeMs.coerceAtLeast(0))
         if (game != null && saved.open) {
-            mutableState.value = playing(game)
+            time.inPlay = true
+            mutableState.value = playing(game, undoPolicy)
         } else {
             left = game
             mutableState.value = GameUiState.Idle(canContinue = game != null)
@@ -103,6 +113,7 @@ class GameViewModel(
     fun play(board: Board, from: LevelOrigin? = null) {
         origin = from
         left = null
+        time.reset()
         show(GameState.start(Deal(board)))
     }
 
@@ -119,8 +130,9 @@ class GameViewModel(
         val game = (mutableState.value as? GameUiState.Playing)?.game
         if (game != null && game.status != GameStatus.Won) {
             left = game
-            autosave?.save(SavedGame.of(game, origin, open = false))
+            autosave?.save(SavedGame.of(game, origin, open = false, time.millis))
         }
+        time.inPlay = false
         mutableState.value = GameUiState.Idle(canContinue = left != null)
     }
 
@@ -160,23 +172,40 @@ class GameViewModel(
     fun act(action: GameAction) {
         val current = mutableState.value as? GameUiState.Playing ?: return
         val next = reduce(current.game, action, undoPolicy)
+        // A restart begins a new game, so its time starts again, as its counters do.
+        if (action == GameAction.Restart) time.reset()
         if (next !== current.game) show(next)
+    }
+
+    /**
+     * Follows the activity: time only counts while it is resumed (design §9.4), and pausing saves it, since the system
+     * may close the app without another move.
+     */
+    fun setScreenResumed(resumed: Boolean) {
+        time.screenResumed = resumed
+        val game = (mutableState.value as? GameUiState.Playing)?.game
+        if (!resumed && game != null && game.status != GameStatus.Won) {
+            autosave?.save(SavedGame.of(game, origin, open = true, time.millis))
+        }
     }
 
     /** Shows [game] and saves it; a solved game is not kept (R-GAME-7). */
     private fun show(game: GameState) {
-        mutableState.value = playing(game)
-        if (game.status == GameStatus.Won) {
+        val won = game.status == GameStatus.Won
+        time.inPlay = !won
+        mutableState.value = playing(game, undoPolicy, time.millis.takeIf { won })
+        if (won) {
             autosave?.clear()
         } else {
-            autosave?.save(SavedGame.of(game, origin, open = true))
+            autosave?.save(SavedGame.of(game, origin, open = true, time.millis))
         }
     }
-
-    private fun playing(game: GameState) = GameUiState.Playing(
-        game = game,
-        canUndo = game.canUndo(undoPolicy),
-        canRedo = game.canRedo(undoPolicy),
-        undoAllowed = undoPolicy != UndoPolicy.Off
-    )
 }
+
+private fun playing(game: GameState, undoPolicy: UndoPolicy, activeMs: Long? = null) = GameUiState.Playing(
+    game = game,
+    canUndo = game.canUndo(undoPolicy),
+    canRedo = game.canRedo(undoPolicy),
+    undoAllowed = undoPolicy != UndoPolicy.Off,
+    activeMs = activeMs
+)
