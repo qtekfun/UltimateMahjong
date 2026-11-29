@@ -57,6 +57,8 @@
 - 0.7.0: Phase 6, with the visual pass.
 - 0.8.0: Phase 7, with settings, About and the first part of export and import.
 - 0.10.0: Phases 8 and 9, with the redrawn board. There is no 0.9.0: both phases were finished together.
+- 1.0.0-rc.1: first release candidate (T10.4). Pending before 1.0.0: T10.1, timing generation, hints and frame rate on a
+  phone; see `docs/research/anti-addiction-audit.md` for what is not yet shown to be met.
 
 - 0.1.0: tagged `v0.1.0`. The Release workflow stopped at "Signing secrets missing", as expected. Once the secrets
   exist, re-run it with `gh run rerun 46152460636`.

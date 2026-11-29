@@ -1,0 +1,1 @@
+Versión candidata: icono y ficha nuevos, y sin consulta de fuentes de emoji al arrancar.
