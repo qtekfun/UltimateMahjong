@@ -34,20 +34,20 @@ data class TileColors(
     companion object {
         /** Ivory tiles with a green back. */
         val Classic = TileColors(
-            body = Color(0xFFFEFBF1),
-            bodyShade = Color(0xFFEFE6CC),
-            bevel = Color(0xFFD5C595),
-            side = Color(0xFF2F7655),
-            edge = Color(0xFF5C5138),
-            blue = Color(0xFF1B478F),
-            green = Color(0xFF17703B),
-            red = Color(0xFFAE2018),
+            body = Color(0xFFFDF8EA),
+            bodyShade = Color(0xFFF1E7CB),
+            bevel = Color(0xFFCDB883),
+            side = Color(0xFF17805A),
+            edge = Color(0xFF4A3F28),
+            blue = Color(0xFF15508F),
+            green = Color(0xFF0D7142),
+            red = Color(0xFFB4231B),
             ink = Color(0xFF1D1B17),
-            gold = Color(0xFFC98F00),
+            gold = Color(0xFFD29408),
             selection = Color(0xFFFF8F00),
             hint = Color(0xFF7B1FA2),
-            feltCenter = Color(0xFF247258),
-            feltEdge = Color(0xFF0F3A2C)
+            feltCenter = Color(0xFF1C6B52),
+            feltEdge = Color(0xFF08291F)
         )
 
         /** Slate tiles with light artwork, for playing in the dark. */

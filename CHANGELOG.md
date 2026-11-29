@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- A new look for the board: thicker tiles with soft shadows, redrawn artwork for all 42 faces, a woven felt that covers
+  the whole screen and new controls with icons.
+
 ## [0.8.0] - 2026-11-29
 
 ### Added

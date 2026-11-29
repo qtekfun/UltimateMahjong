@@ -22,8 +22,8 @@ class BoardGeometryTest {
         val geometry = BoardGeometry(Layout(listOf(Position(0, 0, 0), Position(2, 0, 0))), area)
 
         // Two tiles and one side face across: 2.12 tile widths.
-        assertEquals(1000f / 2.12f, geometry.tileWidth, DELTA)
-        assertEquals(geometry.tileWidth * 1.3f, geometry.tileHeight, DELTA)
+        assertEquals(1000f / 2.15f, geometry.tileWidth, DELTA)
+        assertEquals(geometry.tileWidth * 1.32f, geometry.tileHeight, DELTA)
         assertEquals(0f, geometry.front(0).left, DELTA)
         assertEquals(geometry.tileWidth, geometry.front(1).left, DELTA)
         val below = 1000f - geometry.front(0).bottom - geometry.depth

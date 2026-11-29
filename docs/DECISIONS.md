@@ -63,3 +63,6 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 54 | Both resets are a card of their own at the end of Settings. A reset with nothing to erase is disabled. | R-STAT-5 puts them in Settings. |
 | 55 | Resetting the path also gives up a path game in progress: it goes to the history if anything was done in it, and cannot be continued. Other saved games stay. | Continuing and solving it would undo the reset. |
 | 56 | Solving a path level beyond the current one changes neither the progress nor the list of solved levels. Only the history can start such a level, after a reset. | Only the current level moves the path on (R-MODE-2). |
+| 57 | The board is redrawn: thicker tiles with a rounded extruded edge and a blurred shadow, new artwork for the 42 faces (a peacock for B1, a picture for each flower and season) and a woven felt. All of it is drawn by code. | The owner found the board unattractive. No image assets and no new dependency. |
+| 58 | The felt covers the whole game screen and the controls are dark translucent pills with an icon and a label. | One surface instead of a board between two black bars; the same contrast on every felt. |
+| 59 | With index labels on, the whole drawing shrinks below the label and flowers and seasons drop their own number. | Nothing is hidden under the label, which already carries the number. |
