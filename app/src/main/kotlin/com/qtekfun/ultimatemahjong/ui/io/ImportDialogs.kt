@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.ui.theme.DialogText
 
 /** What importing shows: progress, the question about duplicates, and how it ended. */
 @Composable
@@ -51,7 +52,7 @@ private fun summary(done: ImportState.Done): String {
 private fun DuplicatesDialog(count: Int, choose: (replace: Boolean) -> Unit, cancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = cancel,
-        text = { Text(pluralStringResource(R.plurals.import_duplicates, count, count)) },
+        text = { DialogText(pluralStringResource(R.plurals.import_duplicates, count, count)) },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
                 TextButton(onClick = { choose(false) }) { Text(stringResource(R.string.import_duplicates_skip)) }

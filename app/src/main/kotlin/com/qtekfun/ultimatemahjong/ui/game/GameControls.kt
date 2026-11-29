@@ -10,6 +10,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -34,8 +35,8 @@ import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
  * The controls are dark glass pills with ivory writing: they read well on every felt, whatever the colour scheme of
  * the rest of the app.
  */
-private val GLASS = Color(0x73000000)
-private val IVORY = Color(0xFFFDF8EA)
+internal val GLASS = Color(0x73000000)
+internal val IVORY = Color(0xFFFDF8EA)
 private val RIM = BorderStroke(1.dp, Color(0x33FDF8EA))
 private const val FADED = 0.38f
 
@@ -81,7 +82,8 @@ internal fun MenuBar(landscape: Boolean, actions: GameActions, restart: () -> Un
             horizontalAlignment = Alignment.CenterHorizontally
         ) { buttons() }
     } else {
-        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), Arrangement.SpaceBetween) { buttons() }
+        // With a large font the three do not fit in one line.
+        FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), Arrangement.SpaceBetween) { buttons() }
     }
 }
 
@@ -109,6 +111,6 @@ internal fun MoveBar(landscape: Boolean, state: GameUiState.Playing, actions: Ga
             horizontalAlignment = Alignment.CenterHorizontally
         ) { buttons() }
     } else {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 8.dp), Arrangement.SpaceEvenly) { buttons() }
+        FlowRow(Modifier.padding(horizontal = 8.dp, vertical = 8.dp), Arrangement.SpaceEvenly) { buttons() }
     }
 }

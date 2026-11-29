@@ -18,11 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.ui.theme.LargeButton
 import com.qtekfun.ultimatemahjong.ui.theme.ScreenColumn
+import com.qtekfun.ultimatemahjong.ui.theme.WholeWord
 import com.qtekfun.ultimatemahjong.ui.theme.contentWidth
 
 private val ART_HEIGHT = 128.dp
@@ -74,12 +74,11 @@ fun HomeScreen(
 @Composable
 private fun Welcome() {
     HomeArt(Modifier.contentWidth().height(ART_HEIGHT))
-    Text(
+    WholeWord(
         stringResource(R.string.app_name),
-        Modifier.semantics { heading() },
-        style = MaterialTheme.typography.headlineLarge,
-        color = MaterialTheme.colorScheme.primary,
-        textAlign = TextAlign.Center
+        MaterialTheme.typography.headlineLarge,
+        Modifier.contentWidth().semantics { heading() },
+        color = MaterialTheme.colorScheme.primary
     )
 }
 

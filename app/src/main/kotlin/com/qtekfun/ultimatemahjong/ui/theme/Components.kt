@@ -62,6 +62,7 @@ private val CONTENT_WIDTH = 480.dp
 private val TOUCH_TARGET = 48.dp
 private val CHOICE_GAP = 4.dp
 private const val NARROW_COLUMNS = 4
+private val CHOICE_PADDING = 4.dp
 private const val FELT_SHEEN = 0.09f
 
 /** A surface darker than this belongs to a dark theme. */
@@ -102,20 +103,26 @@ fun ScreenHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifie
     }
 }
 
-/** A titled group of related controls. */
+/** A titled group of related controls. [oneWord] keeps a title that is a single long word whole. */
 @Composable
-fun SectionCard(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun SectionCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    oneWord: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit
+) {
     Card(
         modifier.contentWidth(),
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                title,
-                Modifier.padding(horizontal = 4.dp).semantics { heading() },
-                style = MaterialTheme.typography.titleLarge
-            )
+            val heading = Modifier.padding(horizontal = 4.dp).semantics { heading() }
+            if (oneWord) {
+                WholeWord(title, MaterialTheme.typography.titleLarge, heading)
+            } else {
+                Text(title, heading, style = MaterialTheme.typography.titleLarge)
+            }
             content()
         }
     }
@@ -157,7 +164,7 @@ fun LargeButton(
 
 /**
  * One choice among a few [options], as toggle buttons of equal width. They share one row if each keeps a comfortable
- * touch target, and otherwise form a grid. The chosen one changes both colour and shape.
+ * touch target and its words whole, and otherwise form a grid. The chosen one changes both colour and shape.
  */
 @Composable
 fun <T> ChoiceGroup(
@@ -167,9 +174,14 @@ fun <T> ChoiceGroup(
     label: @Composable (T) -> String,
     modifier: Modifier = Modifier
 ) {
+    // Wide enough to hit, and for the longest word of any of them.
+    val word = widestWord(options.map { label(it) }, MaterialTheme.typography.labelLarge)
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val oneRow = maxWidth >= TOUCH_TARGET * options.size + CHOICE_GAP * (options.size - 1)
-        val columns = if (oneRow) options.size else NARROW_COLUMNS
+        val cell = maxOf(TOUCH_TARGET, word + CHOICE_PADDING * 2)
+        val columns = listOf(options.size, NARROW_COLUMNS, 2)
+            .filter { it <= options.size }
+            .firstOrNull { cell * it + CHOICE_GAP * (it - 1) <= maxWidth }
+            ?: 1
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(CHOICE_GAP)) {
             options.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(CHOICE_GAP)) {
@@ -193,7 +205,7 @@ private fun Choice(text: String, selected: Boolean, modifier: Modifier, onSelect
         colors = ToggleButtonDefaults.colors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
         ),
-        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+        contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp)
     ) {
         Text(text, textAlign = TextAlign.Center)
     }

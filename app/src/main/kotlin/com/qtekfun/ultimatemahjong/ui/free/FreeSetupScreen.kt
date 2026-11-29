@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -130,7 +128,9 @@ private fun Difficulty(setup: FreeSetup, suggested: Int?, change: (FreeSetup) ->
             value = (setup.difficulty ?: 1).toFloat().coerceIn(SLIDER),
             onValueChange = { choose("${it.roundToInt()}") },
             valueRange = SLIDER,
-            modifier = Modifier.semantics { contentDescription = title }
+            // The slider reports itself 44 dp high; this makes it a full touch target for screen readers too.
+            modifier = Modifier.heightIn(min = 48.dp)
+                .semantics(mergeDescendants = true) { contentDescription = title }
         )
         if (suggested != null) {
             FilterChip(
@@ -158,29 +158,17 @@ private fun LayoutChoice(setup: FreeSetup, layout: ClassicLayout?, actions: Free
     }
 }
 
-/** The chosen classic layout; tapping it opens the list again. */
+/** The chosen layout; tapping it opens the list again. */
 @Composable
 private fun ChosenLayout(layout: ClassicLayout, change: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = change).heightIn(min = 72.dp).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        LayoutPreview(layout.layout, Modifier.size(width = 96.dp, height = 72.dp))
-        Column(Modifier.weight(1f)) {
-            Text(layout.displayName(), style = MaterialTheme.typography.titleMedium)
-            Text(
-                pluralStringResource(R.plurals.tile_count, layout.layout.size, layout.layout.size),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Text(
-            stringResource(R.string.free_layout_change),
-            color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.labelLarge
-        )
-    }
+    val text = stringResource(R.string.free_layout_change)
+    LayoutRow(
+        layout,
+        RowAction(text, 0.dp) {
+            Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+        },
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = change).heightIn(min = 72.dp).padding(4.dp)
+    )
 }
 
 @Composable

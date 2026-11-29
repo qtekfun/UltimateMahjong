@@ -46,12 +46,15 @@ import com.qtekfun.ultimatemahjong.ui.board.TileColors
 import com.qtekfun.ultimatemahjong.ui.board.drawTileBody
 import com.qtekfun.ultimatemahjong.ui.theme.FeltPanel
 import com.qtekfun.ultimatemahjong.ui.theme.ScreenHeader
+import com.qtekfun.ultimatemahjong.ui.theme.widestWord
 import java.text.Collator
 
 /** The test tag of the grid of layouts. */
 const val LAYOUT_GRID_TAG = "layouts"
 
 private const val PREVIEW_RATIO = 4f / 3f
+private val CARD_WIDTH = 150.dp
+private val CARD_PADDING = 8.dp
 
 /** The name of the layout in the language of the screen. */
 @Composable
@@ -105,8 +108,10 @@ private fun Layouts(layouts: List<ClassicLayout>, chosen: String?, onChoose: (St
     }
     // Opens at the layout already chosen.
     val state: LazyGridState = rememberLazyGridState(sorted.indexOfFirst { it.id == chosen }.coerceAtLeast(0))
+    // A card is never narrower than the longest word of a name, so that large fonts get fewer columns.
+    val words = widestWord(sorted.map { it.name(locale.language) }, MaterialTheme.typography.titleSmall)
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(150.dp),
+        columns = GridCells.Adaptive(maxOf(CARD_WIDTH, words + CARD_PADDING * 2)),
         modifier = Modifier.fillMaxSize().testTag(LAYOUT_GRID_TAG),
         state = state,
         contentPadding = PaddingValues(16.dp),
@@ -125,14 +130,13 @@ private fun LayoutCard(layout: ClassicLayout, isChosen: Boolean, onChoose: () ->
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(3.dp, MaterialTheme.colorScheme.primary).takeIf { isChosen }
     ) {
-        Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.padding(CARD_PADDING), horizontalAlignment = Alignment.CenterHorizontally) {
             LayoutPreview(layout.layout, Modifier.fillMaxWidth().aspectRatio(PREVIEW_RATIO))
             Text(
                 layout.displayName(),
                 Modifier.padding(top = 6.dp),
                 style = MaterialTheme.typography.titleSmall,
-                textAlign = TextAlign.Center,
-                maxLines = 1
+                textAlign = TextAlign.Center
             )
             if (layout.id.startsWith(CUSTOM_PREFIX)) {
                 Text(stringResource(R.string.layout_yours), style = MaterialTheme.typography.labelMedium)

@@ -20,10 +20,10 @@ internal data class Library(val name: String, val by: String, val licence: Licen
  * named after its string resource, is listed apart.
  */
 internal val LIBRARIES = listOf(
-    Library("Kotlin standard library, annotations", "JetBrains", Licence.Apache2),
+    Library("kotlin-stdlib, annotations", "JetBrains", Licence.Apache2),
     Library("kotlinx.coroutines, kotlinx.serialization, atomicfu", "JetBrains", Licence.Apache2),
     Library("Okio", "Square", Licence.Apache2),
-    Library("Protocol Buffers (inside DataStore)", "Google", Licence.Bsd3Protobuf),
+    Library("Protocol Buffers (DataStore)", "Google", Licence.Bsd3Protobuf),
     Library("Guava ListenableFuture", "Google", Licence.Apache2),
     Library("JSpecify", "The JSpecify Authors", Licence.Apache2)
 )

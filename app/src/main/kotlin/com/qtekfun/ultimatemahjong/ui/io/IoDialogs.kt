@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.ui.theme.DialogText
 
 /** Slow work that can be stopped. [total] is 0 while there is nothing to count. */
 @Composable
@@ -38,7 +39,7 @@ internal fun ProgressDialog(title: String, done: Int, total: Int, cancel: () -> 
 internal fun MessageDialog(message: String, dismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = dismiss,
-        text = { Text(message) },
+        text = { DialogText(message) },
         confirmButton = { TextButton(onClick = dismiss) { Text(stringResource(R.string.io_ok)) } }
     )
 }

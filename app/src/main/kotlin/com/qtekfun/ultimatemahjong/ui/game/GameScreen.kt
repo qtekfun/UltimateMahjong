@@ -23,6 +23,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.engine.rules.GameStatus
@@ -31,6 +35,7 @@ import com.qtekfun.ultimatemahjong.ui.board.BoardMarks
 import com.qtekfun.ultimatemahjong.ui.board.BoardStyle
 import com.qtekfun.ultimatemahjong.ui.board.BoardView
 import com.qtekfun.ultimatemahjong.ui.board.felt
+import com.qtekfun.ultimatemahjong.ui.theme.DialogText
 
 /**
  * The board and its controls, with the system bars hidden. No timer, score or counter is shown while playing (R-AA-3).
@@ -68,19 +73,30 @@ private fun Playing(state: GameUiState.Playing, actions: GameActions, style: Boa
         val landscape = maxWidth > maxHeight
         GameLayout(
             landscape = landscape,
-            before = { MenuBar(landscape, actions) { confirmRestart = true } },
-            after = { MoveBar(landscape, state, actions) }
+            // Screen readers walk the menu, then the board, then the moves, in both orientations.
+            before = {
+                Box(Modifier.readAt(0), propagateMinConstraints = true) {
+                    MenuBar(landscape, actions) { confirmRestart = true }
+                }
+            },
+            after = { Box(Modifier.readAt(2), propagateMinConstraints = true) { MoveBar(landscape, state, actions) } }
         ) {
             val game = state.game
             BoardView(
                 BoardContent(game.deal.board, game.present, BoardMarks(game.selected, game.hint, state.shake)),
                 onTap = actions.tap,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().readAt(1),
                 style = style
             )
         }
     }
     GameDialogs(state, actions, confirmRestart) { confirmRestart = false }
+}
+
+/** A part of the screen that a screen reader finishes before going on to the next [place]. */
+private fun Modifier.readAt(place: Int) = semantics {
+    isTraversalGroup = true
+    traversalIndex = place.toFloat()
 }
 
 @Composable
@@ -95,7 +111,7 @@ private fun GameDialogs(
 
         confirmRestart -> AlertDialog(
             onDismissRequest = dismissRestart,
-            text = { Text(stringResource(R.string.game_restart_question)) },
+            text = { DialogText(stringResource(R.string.game_restart_question)) },
             confirmButton = {
                 TextButton(onClick = {
                     dismissRestart()
@@ -112,10 +128,13 @@ private fun GameDialogs(
 /** The only message the game shows by itself, and only with no matchable pair left (R-GAME-4). */
 @Composable
 private fun StuckDialog(canUndo: Boolean, actions: GameActions) {
+    val title = stringResource(R.string.stuck_title)
     AlertDialog(
+        // Screen readers announce the dialog by its name.
+        modifier = Modifier.semantics { paneTitle = title },
         // Dismissing would leave a board with nothing to do, so a choice is needed.
         onDismissRequest = {},
-        title = { Text(stringResource(R.string.stuck_title)) },
+        title = { Text(title) },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
                 if (canUndo) TextButton(onClick = actions.undo) { Text(stringResource(R.string.stuck_undo)) }

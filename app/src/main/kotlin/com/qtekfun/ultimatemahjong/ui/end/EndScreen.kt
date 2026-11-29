@@ -7,6 +7,7 @@ import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -27,8 +29,13 @@ import com.qtekfun.ultimatemahjong.ui.theme.LargeButton
 import com.qtekfun.ultimatemahjong.ui.theme.ScreenColumn
 import com.qtekfun.ultimatemahjong.ui.theme.SectionCard
 import com.qtekfun.ultimatemahjong.ui.theme.contentWidth
+import com.qtekfun.ultimatemahjong.ui.theme.widestWord
 
 private const val MILLIS_PER_SECOND = 1000
+private val BUTTON_GAP = 12.dp
+
+/** What a button of Material keeps free at each side of its text. */
+private val BUTTON_PADDING = 24.dp
 
 /** What a solved level was like. [pathLevel] is null outside the path, [difficulty] where it is not known. */
 data class SolvedSummary(val pathLevel: Int?, val difficulty: Int?, val activeMs: Long, val hints: Int, val undos: Int)
@@ -48,15 +55,17 @@ fun EndScreen(
 ) {
     BackHandler(onBack = onExit)
     val choices = @Composable {
-        Row(Modifier.contentWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            LargeButton(stringResource(R.string.end_continue), onContinue, Modifier.weight(1f), prominent = false)
-            LargeButton(stringResource(R.string.end_exit), onExit, Modifier.weight(1f), prominent = false)
-        }
+        TwoEqual(
+            Choice(stringResource(R.string.end_continue), onContinue),
+            Choice(stringResource(R.string.end_exit), onExit)
+        )
         TextButton(onClick = { onExport?.invoke() }, enabled = onExport != null) {
             Text(stringResource(R.string.end_export))
         }
     }
-    Surface(modifier.fillMaxSize()) {
+    val title = title(summary)
+    // Screen readers announce the end of the game by this name.
+    Surface(modifier.fillMaxSize().semantics { paneTitle = title }) {
         BoxWithConstraints(Modifier.safeDrawingPadding()) {
             if (maxWidth > maxHeight) {
                 Row {
@@ -73,12 +82,37 @@ fun EndScreen(
     }
 }
 
+private data class Choice(val text: String, val onClick: () -> Unit)
+
+/**
+ * The two ways on, of the same size and weight (R-END-2): side by side, or one above the other where a large font would
+ * otherwise break their words.
+ */
+@Composable
+private fun TwoEqual(first: Choice, second: Choice) {
+    val word = widestWord(listOf(first.text, second.text), MaterialTheme.typography.titleMedium)
+    BoxWithConstraints(Modifier.contentWidth()) {
+        val button = @Composable { choice: Choice, modifier: Modifier ->
+            LargeButton(choice.text, choice.onClick, modifier, prominent = false)
+        }
+        if ((word + BUTTON_PADDING * 2) * 2 + BUTTON_GAP <= maxWidth) {
+            Row(horizontalArrangement = Arrangement.spacedBy(BUTTON_GAP)) {
+                button(first, Modifier.weight(1f))
+                button(second, Modifier.weight(1f))
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(BUTTON_GAP)) {
+                button(first, Modifier)
+                button(second, Modifier)
+            }
+        }
+    }
+}
+
 @Composable
 private fun Summary(summary: SolvedSummary) {
-    val title = summary.pathLevel?.let { stringResource(R.string.end_title_path, "$it") }
-        ?: stringResource(R.string.end_title)
     Text(
-        title,
+        title(summary),
         Modifier.semantics { heading() },
         style = MaterialTheme.typography.headlineMedium,
         textAlign = TextAlign.Center
@@ -90,6 +124,10 @@ private fun Summary(summary: SolvedSummary) {
         Fact(stringResource(R.string.end_undos), "${summary.undos}")
     }
 }
+
+@Composable
+private fun title(summary: SolvedSummary): String =
+    summary.pathLevel?.let { stringResource(R.string.end_title_path, "$it") } ?: stringResource(R.string.end_title)
 
 /** A name and its value, read together by screen readers. */
 @Composable

@@ -52,7 +52,7 @@ internal fun AboutScreen(onBack: () -> Unit, onLicence: (Licence) -> Unit) {
 
 @Composable
 private fun AppCard() {
-    SectionCard(stringResource(R.string.app_name)) {
+    SectionCard(stringResource(R.string.app_name), oneWord = true) {
         Note(stringResource(R.string.about_version, BuildConfig.VERSION_NAME))
         Note(stringResource(R.string.about_summary))
     }
