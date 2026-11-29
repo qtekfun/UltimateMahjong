@@ -49,6 +49,7 @@
 | T8.4 Import KMahjongg layouts | Done | [#56](https://github.com/qtekfun/UltimateMahjong/pull/56) |
 | T8.5 Backup | Done | [#59](https://github.com/qtekfun/UltimateMahjong/pull/59) |
 | T10.3 Store metadata, README, privacy | Done; screenshots await the owner's approval | [#63](https://github.com/qtekfun/UltimateMahjong/pull/63) |
+| T10.2 Anti-addiction and requirements audit | Done | [#64](https://github.com/qtekfun/UltimateMahjong/pull/64) |
 
 ## Releases
 

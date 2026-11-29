@@ -11,13 +11,16 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
+import com.qtekfun.ultimatemahjong.engine.model.Face
 import com.qtekfun.ultimatemahjong.ui.board.BOARD_TAG
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
+import com.qtekfun.ultimatemahjong.ui.game.rowOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -52,6 +55,27 @@ class MainActivityTest {
             it.game.tap(pair.second)
         }
         compose.waitForIdle()
+    }
+
+    // covers R-GAME-6
+    @Test
+    fun turningThePhoneKeepsTheGame() {
+        val scenario = ActivityScenario.launch(MainActivity::class.java)
+        waitFor("Free mode")
+        scenario.onActivity { it.game.play(rowOf(Face.B1, Face.D1, Face.D1, Face.B1)) }
+        waitForBoard()
+        scenario.onActivity { it.game.tap(0) }
+        compose.waitForIdle()
+        val before = scenario.playing().game
+
+        RuntimeEnvironment.setQualifiers("+land")
+        scenario.recreate()
+        waitForBoard()
+
+        // The selection too, which is not saved to disk.
+        assertEquals(0, before.selected)
+        assertEquals(before, scenario.playing().game)
+        scenario.close()
     }
 
     @Test
