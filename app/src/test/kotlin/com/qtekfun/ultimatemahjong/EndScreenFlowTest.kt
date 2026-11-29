@@ -5,7 +5,7 @@ package com.qtekfun.ultimatemahjong
 
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -68,7 +68,7 @@ class EndScreenFlowTest {
         finishLevelOne()
 
         assertTwoEqualChoicesWithNoDefault()
-        node("Export level").assertIsNotEnabled()
+        node("Export level").assertIsEnabled()
         node("Hints used").assertIsDisplayed()
         // Nothing starts by itself, however long the player waits.
         ShadowSystemClock.advanceBy(Duration.ofMinutes(10))

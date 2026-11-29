@@ -27,31 +27,37 @@ import com.qtekfun.ultimatemahjong.ui.game.GameUiState
 import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
 import com.qtekfun.ultimatemahjong.ui.game.rememberTileFeedback
 import com.qtekfun.ultimatemahjong.ui.game.withFeedback
+import com.qtekfun.ultimatemahjong.ui.io.ExportViewModel
 
 private const val END_FADE_MILLIS = 300
+
+/** What the game screen works with: the game itself and the export it can start. */
+internal data class GameModels(val game: GameViewModel, val export: ExportViewModel)
 
 /** The game and, once it is solved, its end screen (design §9.2). */
 @Composable
 internal fun GameDestination(
     nav: NavHostController,
-    game: GameViewModel,
+    models: GameModels,
     state: GameUiState,
     setup: MutableState<FreeSetup>,
     settings: AppSettings
 ) {
+    val (game, export) = models
     // Resumed only while this screen is the one in front, so time does not count under another screen (design §9.4).
     LifecycleResumeEffect(game) {
         game.setScreenResumed(true)
         onPauseOrDispose { game.setScreenResumed(false) }
     }
-    val actions = remember(game) {
+    val actions = remember(game, export) {
         GameActions(
             tap = game::tap,
             hint = game::hint,
             undo = { game.act(GameAction.Undo) },
             redo = { game.act(GameAction.Redo) },
             restart = { game.act(GameAction.Restart) },
-            exit = game::exit
+            exit = game::exit,
+            export = { (game.state.value as? GameUiState.Playing)?.let { export.level(it.game.deal.board, it.origin) } }
         )
     }
     // A game that was just left stays as it was while the screen fades out.
@@ -69,7 +75,7 @@ internal fun GameDestination(
         if (solved == null) {
             GameScreen(current, playing, style = settings.boardStyle)
         } else {
-            End(nav, game, solved, setup)
+            End(nav, game, solved, setup) { export.level(solved.game.deal.board, solved.origin) }
         }
     }
 }
@@ -81,7 +87,8 @@ private fun End(
     nav: NavHostController,
     game: GameViewModel,
     solved: GameUiState.Playing,
-    setup: MutableState<FreeSetup>
+    setup: MutableState<FreeSetup>,
+    onExport: () -> Unit
 ) {
     val origin = solved.origin
     val pathLevel = origin?.pathLevel
@@ -108,7 +115,8 @@ private fun End(
                 else -> game.exit()
             }
         },
-        onExit = game::exit
+        onExit = game::exit,
+        onExport = onExport
     )
 }
 

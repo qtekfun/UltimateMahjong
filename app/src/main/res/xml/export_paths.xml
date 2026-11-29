@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  SPDX-FileCopyrightText: UltimateMahjong contributors
+-->
+<!-- Only the folder of files being exported; see ExportCache. -->
+<paths>
+    <cache-path
+        name="exports"
+        path="exports/" />
+</paths>

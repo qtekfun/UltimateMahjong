@@ -104,4 +104,14 @@
     <string name="about_library_jetpack">Android Jetpack, with Compose and Material 3</string>
     <string name="about_font_name" translatable="false">Noto Serif CJK</string>
     <string name="about_library_by" translatable="false">%1$s · %2$s</string>
+    <string name="io_ok">OK</string>
+    <string name="io_progress">%1$d of %2$d</string>
+    <string name="export_title">Export</string>
+    <string name="export_preparing">Preparing the file…</string>
+    <string name="export_save">Save to a file</string>
+    <string name="export_share">Share</string>
+    <string name="export_failed">The file could not be exported.</string>
+    <string name="export_name_free">Free level, difficulty %1$d</string>
+    <string name="export_name_other">Level</string>
+    <string name="game_export">Export</string>
 </resources>

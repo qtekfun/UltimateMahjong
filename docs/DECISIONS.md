@@ -42,3 +42,7 @@ Smaller task-level notes are in `PROGRESS.md`.
 | 33 | Settings is one self-contained destination (`SettingsFlow`), opened from a text button on the home screen. | It is one route of the app navigation, and its pages stay inside it. |
 | 34 | About is reached from Settings. It lists third-party software by publisher, not artifact by artifact, from a hand-written list; each entry opens the full licence text, bundled with the app. | R-UI-6; no licence plugin is in the dependency list. |
 | 35 | The source link opens the project's GitHub page in the browser, and its address is shown for copying where there is none. The app itself stays without network access. | R-UI-6, R-AA-6. |
+| 36 | Export prepares the file first and then offers *Save to a file* or *Share*, the same everywhere it starts. | One button per place stays enough (R-EXP-1, R-END-4). |
+| 37 | The exported file is written to a cache folder, the only one the file provider can show; one file is kept. | Sharing needs no permission, and the save survives the app being closed while the file picker is open. |
+| 38 | A path level in the history can be exported only if it was played with the current generator version. | Path games store no board (design §9.1); an older one would now come out different. |
+| 39 | `androidx.core:core-ktx` is declared, for `FileProvider`. | It is on the dependency list and was already part of the app. |

@@ -35,8 +35,8 @@ data class SolvedSummary(val pathLevel: Int?, val difficulty: Int?, val activeMs
 
 /**
  * The screen after solving a level (R-END). It says what happened and waits: nothing is celebrated, counted down or
- * started by itself, and the two ways on weigh exactly the same, with neither of them focused. [onExport] is null until
- * levels can be exported (Phase 8).
+ * started by itself, and the two ways on weigh exactly the same, with neither of them focused. [onExport] is the
+ * secondary action of R-END-4; without it the button is disabled.
  */
 @Composable
 fun EndScreen(
