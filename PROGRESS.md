@@ -38,7 +38,7 @@
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 | T9.1 Settings screen | Done | [#49](https://github.com/qtekfun/UltimateMahjong/pull/49) |
 | T9.5 About screen | Done | [#50](https://github.com/qtekfun/UltimateMahjong/pull/50) |
-| T8.1 Export a level | Done | — |
+| T8.1 Export a level | Done | [#51](https://github.com/qtekfun/UltimateMahjong/pull/51) |
 
 ## Releases
 
