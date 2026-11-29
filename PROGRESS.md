@@ -33,7 +33,7 @@
 | T6.1 Home screen | Done | [#43](https://github.com/qtekfun/UltimateMahjong/pull/43) |
 | T6.2 Path mode | Done | [#45](https://github.com/qtekfun/UltimateMahjong/pull/45) |
 | T6.3 Free mode setup | Done | [#46](https://github.com/qtekfun/UltimateMahjong/pull/46) |
-| T6.4 End screen | Done | — |
+| T6.4 End screen | Done | [#47](https://github.com/qtekfun/UltimateMahjong/pull/47) |
 | T6.5 Active time | Done | [#41](https://github.com/qtekfun/UltimateMahjong/pull/41) |
 | T7.1 Game records | Done | [#44](https://github.com/qtekfun/UltimateMahjong/pull/44) |
 
