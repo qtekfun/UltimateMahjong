@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - A new look for the board: thicker tiles with soft shadows, redrawn artwork for all 42 faces, a woven felt that covers
   the whole screen and new controls with icons.
+- Flowers and seasons carry a band that shows their group: any two of the same group make a pair.
 
 ### Added
 

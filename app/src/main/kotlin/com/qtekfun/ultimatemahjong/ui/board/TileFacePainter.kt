@@ -28,8 +28,6 @@ private const val WINDS = "東南西北"
 private const val RED_DRAGON = "中"
 private const val GREEN_DRAGON = "發"
 
-/** Where the glyph of a flower or season sits, below its picture. */
-private const val GLYPH_BELOW = 0.8f
 private const val FLOWERS = "梅蘭菊竹"
 private const val SEASONS = "春夏秋冬"
 
@@ -156,8 +154,8 @@ class TileFacePainter(private val glyphs: Typeface) {
             2 -> chrysanthemum(above, colors)
             else -> bambooSpray(above, colors)
         }
-        val ink = listOf(colors.red, colors.blue, colors.red, colors.green)[index]
-        glyph(FLOWERS[index].toString(), area.at(0.5f, GLYPH_BELOW), area.width * 0.5f, ink)
+        seal(area, colors.red, round = true)
+        glyph(FLOWERS[index].toString(), area.at(0.5f, SEAL_CENTER), area.width * 0.42f, colors.body)
     }
 
     private fun DrawScope.season(index: Int, area: Rect, colors: TileColors) {
@@ -168,8 +166,8 @@ class TileFacePainter(private val glyphs: Typeface) {
             2 -> autumn(above, colors)
             else -> winter(above, colors)
         }
-        val ink = listOf(colors.green, colors.red, colors.ink, colors.blue)[index]
-        glyph(SEASONS[index].toString(), area.at(0.5f, GLYPH_BELOW), area.width * 0.5f, ink)
+        seal(area, colors.blue, round = false)
+        glyph(SEASONS[index].toString(), area.at(0.5f, SEAL_CENTER), area.width * 0.42f, colors.body)
     }
 }
 
