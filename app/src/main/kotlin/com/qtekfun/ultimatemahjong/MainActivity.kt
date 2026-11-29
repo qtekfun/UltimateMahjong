@@ -18,7 +18,7 @@ import com.qtekfun.ultimatemahjong.ui.game.GameActions
 import com.qtekfun.ultimatemahjong.ui.game.GameScreen
 import com.qtekfun.ultimatemahjong.ui.game.GameUiState
 import com.qtekfun.ultimatemahjong.ui.game.GameViewModel
-import com.qtekfun.ultimatemahjong.ui.start.StartScreen
+import com.qtekfun.ultimatemahjong.ui.home.HomeScreen
 import com.qtekfun.ultimatemahjong.ui.theme.UltimateMahjongTheme
 
 class MainActivity : ComponentActivity() {
@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
                 val state by game.state.collectAsStateWithLifecycle()
                 val idle = state as? GameUiState.Idle
                 if (idle != null) {
-                    StartScreen(
+                    HomeScreen(
                         onStart = { difficulty, layoutId ->
                             game.newGame(NewGame(difficulty, container.newSeed(), layoutId))
                         },
