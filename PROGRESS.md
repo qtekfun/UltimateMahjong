@@ -185,8 +185,9 @@
 
 ## Open questions
 
-- `ImportViewModelTest.anExportedLevelComesBackAsItWas` failed once in CI (pull request 57) and not in 25 local runs.
-  Cause not found; CI does not keep the test report, so the failing assertion is unknown.
+- Fixed two unreliable tests that did not wait: `ImportViewModelTest` imported a file before it was written (failed twice
+  in CI) and `StatisticsFlowTest` clicked a reset button before it was enabled. The app was not affected. Failed tests
+  now print their whole trace.
 
 - T6.5: should *Restart* really reset the active time? The spec does not say. Since T7.1 each attempt is recorded
   with its own time before it is reset, so statistics lose nothing; the end screen shows the last attempt.

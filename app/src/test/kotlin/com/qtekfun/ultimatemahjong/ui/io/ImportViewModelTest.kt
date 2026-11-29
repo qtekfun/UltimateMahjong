@@ -5,6 +5,7 @@ package com.qtekfun.ultimatemahjong.ui.io
 
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import com.qtekfun.ultimatemahjong.FakeDocuments
 import com.qtekfun.ultimatemahjong.data.ClassicLayouts
@@ -29,6 +30,8 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -94,6 +97,8 @@ class ImportViewModelTest {
         val uri = FakeDocuments.uri(name)
         FakeDocuments.file(uri).createNewFile()
         model.save(uri)
+        // The write is a coroutine of its own: importing before it ends would read an empty document.
+        model.viewModelScope.coroutineContext.job.children.toList().joinAll()
         return uri
     }
 

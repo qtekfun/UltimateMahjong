@@ -6,6 +6,7 @@ package com.qtekfun.ultimatemahjong
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -92,7 +93,14 @@ class StatisticsFlowTest {
     }
 
     private fun reset(button: String) {
+        // Disabled until the data it would erase has been read: a click before that does nothing.
+        compose.waitUntil(timeoutMillis = 30_000) {
+            compose.onAllNodes(hasText(button) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
         click(button)
+        compose.waitUntil(timeoutMillis = 30_000) {
+            compose.onAllNodes(hasText("Reset")).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText("Reset").performClick()
         compose.waitUntil(timeoutMillis = 30_000) {
             compose.onAllNodes(hasText(button) and isNotEnabled()).fetchSemanticsNodes().isNotEmpty()
