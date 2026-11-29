@@ -43,6 +43,9 @@ interface ImportedLevelDao {
     suspend fun delete(id: String)
 }
 
+/** Everything the player has imported. */
+class Library(val levels: ImportedLevels, val layouts: CustomLayouts)
+
 /** One entry of the Imported list. [name] is empty for a level that came without one. */
 data class ImportedItem(
     val id: String,

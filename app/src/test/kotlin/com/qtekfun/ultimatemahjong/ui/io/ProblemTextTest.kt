@@ -3,7 +3,9 @@
 
 package com.qtekfun.ultimatemahjong.ui.io
 
+import com.qtekfun.ultimatemahjong.engine.format.KmahjonggParseResult
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportProblem
+import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutFileProblem
 import com.qtekfun.ultimatemahjong.engine.layout.LayoutProblem
 import com.qtekfun.ultimatemahjong.engine.model.Face
 import org.junit.Assert.assertEquals
@@ -16,6 +18,9 @@ import org.robolectric.annotation.Config
 private fun invalid(problem: ImportProblem) = ImportFailure.Invalid(problem)
 
 private fun layout(problem: LayoutProblem) = invalid(ImportProblem.BadLayout(problem))
+
+private fun unparsable(failure: KmahjonggParseResult.Failure) =
+    ImportFailure.Layout(LayoutFileProblem.Unparsable(failure))
 
 /** Every way a file can be refused, with the message in English and in Spanish. */
 private val MESSAGES = listOf(
@@ -98,6 +103,51 @@ private val MESSAGES = listOf(
         invalid(ImportProblem.InPack(1, ImportProblem.Unsolvable)),
         "Level 2 of the pack: This level cannot be solved.",
         "Nivel 2 del paquete: Este nivel no tiene solución."
+    ),
+    Triple(
+        unparsable(KmahjonggParseResult.UnknownFormat),
+        "This is not a KMahjongg layout file.",
+        "No es un archivo de tablero de KMahjongg."
+    ),
+    Triple(
+        unparsable(KmahjonggParseResult.InvalidDimension(2)),
+        "A size is not valid, in line: 2.",
+        "Un tamaño no es válido, en la línea: 2."
+    ),
+    Triple(
+        unparsable(KmahjonggParseResult.MissingDimension),
+        "The width, height or depth of the layout is missing.",
+        "Falta el ancho, el alto o la profundidad del tablero."
+    ),
+    Triple(
+        unparsable(KmahjonggParseResult.WrongGridSize(10, 9)),
+        "The grid does not have the stated size (expected: 10, found: 9).",
+        "La cuadrícula no tiene el tamaño indicado (esperado: 10, hallado: 9)."
+    ),
+    Triple(
+        unparsable(KmahjonggParseResult.InconsistentQuarter(4, 5, '2', null)),
+        "A tile is incomplete (line: 4, column: 5).",
+        "Hay una ficha incompleta (línea: 4, columna: 5)."
+    ),
+    Triple(
+        unparsable(KmahjonggParseResult.StrayQuarter(4, 5, '3')),
+        "A piece belongs to no tile (line: 4, column: 5).",
+        "Hay un trozo que no pertenece a ninguna ficha (línea: 4, columna: 5)."
+    ),
+    Triple(
+        ImportFailure.Layout(LayoutFileProblem.Invalid(LayoutProblem.BadTileCount(3))),
+        "The number of tiles must be even, from 2 to 576. It is 3.",
+        "El número de fichas debe ser par, entre 2 y 576. Es 3."
+    ),
+    Triple(
+        ImportFailure.Layout(LayoutFileProblem.TooManyTiles(300)),
+        "A layout can have up to 288 tiles. This one has: 300.",
+        "Un tablero puede tener hasta 288 fichas. Este tiene: 300."
+    ),
+    Triple(
+        ImportFailure.Layout(LayoutFileProblem.CannotBeDealt),
+        "No solvable level can be dealt on this layout.",
+        "En este tablero no se puede repartir ningún nivel con solución."
     )
 )
 

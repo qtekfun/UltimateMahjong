@@ -12,6 +12,7 @@ import androidx.room.Room
 import com.qtekfun.ultimatemahjong.BuildConfig
 import com.qtekfun.ultimatemahjong.R
 import com.qtekfun.ultimatemahjong.data.ClassicLayouts
+import com.qtekfun.ultimatemahjong.data.CustomLayouts
 import com.qtekfun.ultimatemahjong.data.Documents
 import com.qtekfun.ultimatemahjong.data.ExportCache
 import com.qtekfun.ultimatemahjong.data.GameAutosave
@@ -39,7 +40,7 @@ class AppContainer(context: Context) {
 
     val classicLayouts = ClassicLayouts(application.assets)
 
-    val levels: LevelSource = GeneratedLevels(classicLayouts)
+    val levels: LevelSource = GeneratedLevels(classicLayouts) { customLayouts.find(it)?.layout }
 
     private val database = Room.databaseBuilder(application, GameDatabase::class.java, GameDatabase.NAME)
         .addMigrations(MIGRATION_1_2)
@@ -71,6 +72,8 @@ class AppContainer(context: Context) {
     )
 
     val imported = ImportedLevels(database.importedLevels())
+
+    val customLayouts = CustomLayouts(database.customLayouts())
 
     val documents = Documents(application.contentResolver)
 

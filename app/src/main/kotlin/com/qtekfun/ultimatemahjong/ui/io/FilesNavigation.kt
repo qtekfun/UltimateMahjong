@@ -5,6 +5,7 @@ package com.qtekfun.ultimatemahjong.ui.io
 
 import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,27 +43,32 @@ private fun FilesDestination(
     val import = importViewModel(container)
     val state by import.state.collectAsStateWithLifecycle()
     val imported by container.imported.items.collectAsStateWithLifecycle(null)
+    val layouts by container.customLayouts.all.collectAsStateWithLifecycle(emptyList())
     val levelPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(), import::levels)
+    val layoutPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(), import::layout)
     val resources = LocalResources.current
+    val choose = { picker: ActivityResultLauncher<Array<String>> ->
+        try {
+            picker.launch(ANY_TYPE)
+        } catch (_: ActivityNotFoundException) {
+            // A device without a file picker has nothing to import from.
+            import.unavailable()
+        }
+    }
     FilesScreen(
         imported,
         FilesActions(
             back = { nav.popBackStack(Routes.HOME, inclusive = false) },
-            importLevels = {
-                try {
-                    levelPicker.launch(ANY_TYPE)
-                } catch (_: ActivityNotFoundException) {
-                    // A device without a file picker has nothing to import from.
-                    import.unavailable()
-                }
-            },
+            importLevels = { choose(levelPicker) },
+            importLayout = { choose(layoutPicker) },
             exportPack = { from, to ->
                 export.pack(from, to, resources.getString(R.string.files_pack_name, from, to))
             },
             play = { id -> import.open(id) { board, origin -> game.play(board, origin) } },
             export = { id -> export.stored { container.imported.file(id) } },
             delete = import::delete
-        )
+        ),
+        layouts = layouts
     )
     ImportDialogs(state, import::duplicates, import::dismiss)
 }

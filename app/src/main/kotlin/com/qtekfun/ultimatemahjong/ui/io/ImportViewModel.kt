@@ -6,14 +6,20 @@ package com.qtekfun.ultimatemahjong.ui.io
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.qtekfun.ultimatemahjong.data.CUSTOM_PREFIX
+import com.qtekfun.ultimatemahjong.data.CustomLayouts
 import com.qtekfun.ultimatemahjong.data.Documents
-import com.qtekfun.ultimatemahjong.data.ImportedLevels
+import com.qtekfun.ultimatemahjong.data.Library
 import com.qtekfun.ultimatemahjong.data.ReadResult
 import com.qtekfun.ultimatemahjong.engine.format.LevelOrigin
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportProblem
 import com.qtekfun.ultimatemahjong.engine.format.validation.ImportedLevel
+import com.qtekfun.ultimatemahjong.engine.format.validation.KmahjonggImport
+import com.qtekfun.ultimatemahjong.engine.format.validation.KmahjonggImportResult
+import com.qtekfun.ultimatemahjong.engine.format.validation.LayoutFileProblem
 import com.qtekfun.ultimatemahjong.engine.format.validation.LevelImport
 import com.qtekfun.ultimatemahjong.engine.format.validation.LevelImportResult
+import com.qtekfun.ultimatemahjong.engine.format.validation.cleanName
 import com.qtekfun.ultimatemahjong.engine.model.Board
 import com.qtekfun.ultimatemahjong.engine.solve.NodeBudget
 import kotlinx.coroutines.CoroutineDispatcher
@@ -29,6 +35,11 @@ import kotlinx.coroutines.withContext
 /** The largest level or pack file read: well above a pack of the 2000 levels that are accepted. */
 internal const val MAX_LEVEL_FILE_BYTES = 16 * 1024 * 1024
 
+/** The largest layout file read: twice the largest grid the parser accepts. */
+internal const val MAX_LAYOUT_FILE_BYTES = 2 * 1024 * 1024
+
+private const val LAYOUT_SUFFIX = ".layout"
+
 /** Why a file was not imported. */
 sealed interface ImportFailure {
     data object Unreadable : ImportFailure
@@ -36,6 +47,9 @@ sealed interface ImportFailure {
     data object FileTooLarge : ImportFailure
 
     data class Invalid(val problem: ImportProblem) : ImportFailure
+
+    /** A KMahjongg layout file. */
+    data class Layout(val problem: LayoutFileProblem) : ImportFailure
 }
 
 sealed interface ImportState {
@@ -55,12 +69,16 @@ sealed interface ImportState {
     ) : ImportState
 
     data class Done(val added: Int, val skipped: Int, val unverified: Int) : ImportState
+
+    data class LayoutAdded(val tiles: Int) : ImportState
 }
 
-/** Importing level and pack files (R-EXP-4). The files come from anywhere: nothing in them is trusted. */
+/**
+ * Importing level, pack and layout files (R-EXP-4, R-EXP-5). The files come from anywhere: nothing in them is trusted.
+ */
 class ImportViewModel(
     private val documents: Documents,
-    private val imported: ImportedLevels,
+    private val library: Library,
     private val background: CoroutineDispatcher = Dispatchers.Default,
     private val solverBudget: Int = NodeBudget.IMPORT
 ) : ViewModel() {
@@ -82,7 +100,7 @@ class ImportViewModel(
     }
 
     private suspend fun check(text: String): ImportState {
-        val existing = imported.ids()
+        val existing = library.levels.ids()
         val result = withContext(background) {
             LevelImport(solverBudget).read(text, existing) { done, total ->
                 // Cancelling stops between two levels.
@@ -113,8 +131,13 @@ class ImportViewModel(
     private suspend fun keep(levels: List<ImportedLevel>, packName: String?, skip: Set<String>): ImportState {
         val distinct = levels.distinctBy { it.id }
         val kept = distinct.filterNot { it.id in skip }
-        imported.add(kept, packName)
+        library.levels.add(kept, packName)
         return ImportState.Done(kept.size, distinct.size - kept.size, kept.count { !it.verified })
+    }
+
+    /** A KMahjongg layout file chosen in the file picker, or null if the picker was left. */
+    fun layout(uri: Uri?) {
+        if (uri != null) run { importLayout(documents, library.layouts, uri, background) }
     }
 
     /** There is no file picker to choose from. */
@@ -128,14 +151,17 @@ class ImportViewModel(
         mutableState.value = ImportState.Idle
     }
 
+    /** Deletes an imported level, or a custom layout if [id] names one. */
     fun delete(id: String) {
-        viewModelScope.launch { imported.delete(id) }
+        viewModelScope.launch {
+            if (id.startsWith(CUSTOM_PREFIX)) library.layouts.delete(id) else library.levels.delete(id)
+        }
     }
 
     /** Hands the deal of an imported level to [play]. */
     fun open(id: String, play: (Board, LevelOrigin) -> Unit) {
         viewModelScope.launch {
-            val level = withContext(background) { imported.open(id) }
+            val level = withContext(background) { library.levels.open(id) }
             level?.let { play(it.first, it.second) }
         }
     }
@@ -144,5 +170,30 @@ class ImportViewModel(
         job?.cancel()
         mutableState.value = ImportState.Working()
         job = viewModelScope.launch { mutableState.value = work() }
+    }
+}
+
+/** Reads, checks and keeps a KMahjongg layout file (design §8). */
+private suspend fun importLayout(
+    documents: Documents,
+    layouts: CustomLayouts,
+    uri: Uri,
+    background: CoroutineDispatcher
+): ImportState {
+    val (read, file) = withContext(background) { documents.read(uri, MAX_LAYOUT_FILE_BYTES) to documents.name(uri) }
+    return when (read) {
+        ReadResult.Unreadable -> ImportState.Failed(ImportFailure.Unreadable)
+
+        ReadResult.TooLarge -> ImportState.Failed(ImportFailure.FileTooLarge)
+
+        is ReadResult.Text -> when (val result = withContext(background) { KmahjonggImport.read(read.text) }) {
+            is KmahjonggImportResult.Rejected -> ImportState.Failed(ImportFailure.Layout(result.problem))
+
+            is KmahjonggImportResult.Success -> {
+                // The layout is called like its file.
+                layouts.add(result.layout, cleanName(file?.removeSuffix(LAYOUT_SUFFIX)))
+                ImportState.LayoutAdded(result.layout.size)
+            }
+        }
     }
 }

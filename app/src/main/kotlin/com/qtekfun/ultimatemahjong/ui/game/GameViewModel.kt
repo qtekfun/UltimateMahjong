@@ -121,11 +121,12 @@ class GameViewModel(
         }
         mutableState.value = GameUiState.Preparing
         preparing = viewModelScope.launch {
-            val (board, origin) = withContext(background) {
-                val resolved = levels.resolve(choice)
-                levels.board(resolved) to resolved.origin()
+            val level = withContext(background) { generate(levels, choice) }
+            if (level == null) {
+                mutableState.value = idle(left, session.origin)
+            } else {
+                play(level.first, level.second, choice.typedSeed)
             }
-            play(board, origin, choice.typedSeed)
         }
     }
 
@@ -229,6 +230,15 @@ class GameViewModel(
         mutableState.value = session.describe(playing(game, undoPolicy, activeMs))
         if (won) session.solved(game) else session.save(game, open = true)
     }
+}
+
+/** The deal of [choice], or null if it cannot be made, as with a custom layout that has been deleted. */
+private fun generate(levels: LevelSource, choice: NewGame): Pair<Board, LevelOrigin>? = try {
+    val resolved = levels.resolve(choice)
+    levels.board(resolved) to resolved.origin()
+} catch (failure: IllegalStateException) {
+    Log.w(TAG, "no level for this choice", failure)
+    null
 }
 
 /** No game open; [left] is the one that can be continued, with the [origin] it came from. */

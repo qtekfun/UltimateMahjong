@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatemahjong.R
+import com.qtekfun.ultimatemahjong.data.CUSTOM_PREFIX
 import com.qtekfun.ultimatemahjong.data.ClassicLayout
 import com.qtekfun.ultimatemahjong.engine.model.Layout
 import com.qtekfun.ultimatemahjong.ui.board.BoardGeometry
@@ -54,7 +55,8 @@ private const val PREVIEW_RATIO = 4f / 3f
 
 /** The name of the layout in the language of the screen. */
 @Composable
-internal fun ClassicLayout.displayName(): String = name(LocalConfiguration.current.locales[0].language)
+internal fun ClassicLayout.displayName(): String =
+    name(LocalConfiguration.current.locales[0].language).ifEmpty { stringResource(R.string.layout_unnamed) }
 
 /** The shape of a layout, as blank tiles on felt. It is decoration only: its name says which layout it is. */
 @Composable
@@ -67,7 +69,10 @@ internal fun LayoutPreview(layout: Layout, modifier: Modifier = Modifier) {
     }
 }
 
-/** The classic layouts, by name (R-MODE-5). [layouts] is null while they are being read. */
+/**
+ * The layouts, by name: first those the player imported (R-EXP-5), then the classic ones (R-MODE-5). [layouts] is null
+ * while they are being read.
+ */
 @Composable
 fun LayoutPickerScreen(
     layouts: List<ClassicLayout>?,
@@ -93,7 +98,10 @@ private fun Layouts(layouts: List<ClassicLayout>, chosen: String?, onChoose: (St
     val locale = LocalConfiguration.current.locales[0]
     val sorted = remember(layouts, locale) {
         val collator = Collator.getInstance(locale)
-        layouts.sortedWith { a, b -> collator.compare(a.name(locale.language), b.name(locale.language)) }
+        layouts.sortedWith { a, b ->
+            val mine = b.id.startsWith(CUSTOM_PREFIX).compareTo(a.id.startsWith(CUSTOM_PREFIX))
+            if (mine != 0) mine else collator.compare(a.name(locale.language), b.name(locale.language))
+        }
     }
     // Opens at the layout already chosen.
     val state: LazyGridState = rememberLazyGridState(sorted.indexOfFirst { it.id == chosen }.coerceAtLeast(0))
@@ -126,6 +134,9 @@ private fun LayoutCard(layout: ClassicLayout, isChosen: Boolean, onChoose: () ->
                 textAlign = TextAlign.Center,
                 maxLines = 1
             )
+            if (layout.id.startsWith(CUSTOM_PREFIX)) {
+                Text(stringResource(R.string.layout_yours), style = MaterialTheme.typography.labelMedium)
+            }
             Text(
                 pluralStringResource(R.plurals.tile_count, layout.layout.size, layout.layout.size),
                 style = MaterialTheme.typography.bodySmall,

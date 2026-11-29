@@ -26,7 +26,8 @@ fun NewGame.origin() = LevelOrigin(
     difficulty = difficulty,
     mode = if (pathLevel == null) "free" else "path",
     pathLevel = pathLevel,
-    layout = layoutId?.let { "classic:$it" } ?: "procedural"
+    // A custom layout already says what it is.
+    layout = layoutId?.let { if (it.startsWith(CUSTOM_PREFIX)) it else "classic:$it" } ?: "procedural"
 )
 
 /**
