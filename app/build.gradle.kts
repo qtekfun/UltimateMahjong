@@ -88,6 +88,8 @@ android {
         warningsAsErrors = true
         abortOnError = true
         checkDependencies = true
+        // Dependabot owns version bumps; a new upstream release must not turn CI red.
+        disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
         // Every string exists in every language of the app (T9.4).
         error += "MissingTranslation"
     }
