@@ -2,10 +2,10 @@
 
 - [ ] Create the signing key and the four repository secrets listed in `docs/RELEASING.md`, following your private key
       notes. Needed before a signed release.
-- [ ] After the CI checks have run once on `main`, protect the branch:
+- [ ] After the CI checks have run once on `master`, protect the branch:
 
 ```bash
-gh api -X PUT repos/qtekfun/UltimateMahjong/branches/main/protection --input - <<'JSON'
+gh api -X PUT repos/qtekfun/UltimateMahjong/branches/master/protection --input - <<'JSON'
 {
   "required_status_checks": {
     "strict": true,

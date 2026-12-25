@@ -52,7 +52,7 @@ Needs Android 12 or later. Google services are not required.
 2. Optionally check the download: `sha256sum -c SHA256SUMS.txt`.
 3. Open the APK on the phone and allow the installation when Android asks.
 
-The app does not update itself; install newer releases over the old one. This page describes the `main` branch, which
+The app does not update itself; install newer releases over the old one. This page describes the `master` branch, which
 may be ahead of the latest release: the [changelog](CHANGELOG.md) says what each version holds.
 
 ## Build

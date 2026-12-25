@@ -12,12 +12,12 @@ So `1.0.0-rc.1` (1000001) sorts before `1.0.0` (1000099). `Y` and `Z` stay below
 
 ## Steps
 
-1. `git checkout main && git pull`, then create `chore/release-X.Y.Z`.
+1. `git checkout master && git pull`, then create `chore/release-X.Y.Z`.
 2. In `CHANGELOG.md`, move `[Unreleased]` under `## [X.Y.Z] - YYYY-MM-DD` and update the compare links.
 3. Copy the notes into `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and the `es-ES` equivalent.
 4. Set `appVersion=X.Y.Z` in `gradle.properties`.
 5. Open the PR `chore: release X.Y.Z`; squash-merge when every check is green.
-6. `git checkout main && git pull && git tag vX.Y.Z && git push origin vX.Y.Z`.
+6. `git checkout master && git pull && git tag vX.Y.Z && git push origin vX.Y.Z`.
 7. `gh run watch` the Release workflow.
 
 ## Signing
