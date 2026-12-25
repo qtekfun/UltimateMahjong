@@ -13,7 +13,7 @@ Same model as the other Ultimate apps (UltimateKeys/UltimateGallery/UltimateAlar
 
 ## 2. `ci.yml`
 
-Triggers: `pull_request` (all branches), `push` to `main`.
+Triggers: `pull_request` (all branches), `push` to `master`.
 
 Jobs:
 
@@ -24,7 +24,7 @@ Jobs:
 5. **permissions** (needs build): run `apkanalyzer manifest permissions` (from the Android SDK cmdline-tools on the runner) on the release APK and fail if the output contains any of: `android.permission.INTERNET`, `android.permission.ACCESS_NETWORK_STATE`, `android.permission.ACCESS_WIFI_STATE`, `android.permission.POST_NOTIFICATIONS`. Print the full permission list in the log.
 6. **bench-smoke** (needs test): `./gradlew :tools:bench:run --args="--from 1 --to 40 --samples 3 --out build/bench"`; fails on monotonicity violation; uploads `report.md`.
 
-Branch protection on `main` requires all six checks (the owner enables it; the `gh api` command for it is in `docs/HUMAN_TASKS.md`).
+Branch protection on `master` requires all six checks (the owner enables it; the `gh api` command for it is in `docs/HUMAN_TASKS.md`).
 
 ## 3. `bench.yml`
 
@@ -85,11 +85,11 @@ Trigger: `push` of tags `v*`. `permissions: contents: write`.
 
 ## 6. Making a release (end of every phase)
 
-1. `git checkout main && git pull`, then create branch `chore/release-X.Y.Z`.
+1. `git checkout master && git pull`, then create branch `chore/release-X.Y.Z`.
 2. Move `[Unreleased]` in `CHANGELOG.md` (Keep a Changelog format) under `## [X.Y.Z] - YYYY-MM-DD`; update compare links. Mirror the notes into `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `es-ES/…`.
 3. Set `appVersion=X.Y.Z` in `gradle.properties`.
 4. PR `chore: release X.Y.Z` → all checks green → squash-merge.
-5. `git checkout main && git pull && git tag vX.Y.Z && git push origin vX.Y.Z`.
+5. `git checkout master && git pull && git tag vX.Y.Z && git push origin vX.Y.Z`.
 6. `gh run watch` the Release workflow. If it fails only because signing secrets are missing, note it in `PROGRESS.md` and continue; when the owner confirms the secrets exist, `gh run rerun <id>`.
 7. Keep `RELEASING.md` in sync with this procedure.
 
